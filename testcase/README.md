@@ -66,7 +66,7 @@ Sau đó:
 | `npm run test:p0` | Chỉ `@p0` |
 | `npm run test:report` | Mở báo cáo HTML của lần chạy gần nhất |
 
-Kết quả mong đợi (2026-12-22): **388/388 đạt**. Mỗi kịch bản chạy ở 2 khung: `phone-portrait` 390×844 (ưu tiên) và `desktop` 1280×800. Mỗi khung có 181 test chạy đúng và 13 test `@known-bug` thất bại đúng như dự kiến.
+Kết quả mong đợi (2026-12-22): **400/400 đạt**. Mỗi kịch bản chạy ở 2 khung: `phone-portrait` 390×844 (ưu tiên) và `desktop` 1280×800. Mỗi khung có 189 test chạy đúng và 11 test `@known-bug` thất bại đúng như dự kiến.
 
 Mã nguồn test:
 ```

@@ -163,6 +163,7 @@ function renderSidebar(){
   list.querySelectorAll('[data-viewer]').forEach(el=>el.addEventListener('click',()=>{if(!isGM())return; state.viewer=el.dataset.viewer; if(!state.gmMode)render();}));
   document.getElementById('gmMode').checked=gmView();
   document.querySelector('.switch-row').style.display=isGM()?'':'none';
+  document.getElementById('newGameBtn').style.display=isGM()?'':'none';
 }
 
 function applySession(){
@@ -206,6 +207,20 @@ function initMobileNav(){
   document.addEventListener('keydown',e=>{if(e.key==='Escape')setDrawer(false)});
   mobileMQ.addEventListener('change',()=>{placeTopActions();if(!mobileMQ.matches)setDrawer(false)});
   placeTopActions();setView('cards');
+}
+
+// Ván mới (chỉ GM): úp lại mọi thẻ, vòng về Tổng quan, xoá ghi chú và toàn bộ phiếu của phòng. Giữ tên người chơi.
+function startNewGame(){
+  if(!isGM())return;
+  state.opened={};state.round=0;state.notes=[];state.forms={};state.answers={};
+  saveState();
+  // Xoá phiếu kín trên server để máy người chơi cũng trống phiếu.
+  players.forEach(p=>{pushPrivate(formRowKey(state.roomCode,p.id),{});pushPrivate(answerRowKey(state.roomCode,p.id),{answer:''})});
+  setDrawer(false);setView('cards');window.activeForm='a';render();toast('Đã bắt đầu ván mới');
+}
+function initNewGame(){
+  document.getElementById('newGameBtn').onclick=()=>{if(!isGM())return;document.getElementById('confirmRoom').textContent=state.roomCode;document.getElementById('confirmDialog').showModal()};
+  document.getElementById('confirmNewGame').onclick=()=>{document.getElementById('confirmDialog').close();startNewGame()};
 }
 
 function renderNotes(){
@@ -272,10 +287,12 @@ function openCard(id){
   const c=getCard(id); if(!c||!isVisible(c))return; const gm=gmView();
   if(!isOpen(c)&&gm){state.opened[id]=true;saveState();render();}
   const open=isOpen(c); const revealed=gm||open; const assigned=c.assignedTo?getPlayers().find(p=>p.id===c.assignedTo)?.name:'';
-  document.getElementById('dialogContent').innerHTML=`<div class="modal-inner"><button class="close" data-close="cardDialog">×</button><div class="section-kicker">${c.id} · ${kindNames[c.kind]}</div><h3>${escapeHtml(c.title)}</h3><div class="detail-meta"><span>${roundNames[c.round]}</span>${assigned?`<span>Trao cho ${escapeHtml(assigned)}</span>`:''}${c.sample?`<span>${c.sample}</span>`:''}</div>${revealed&&cardImage(c)?`<figure class="detail-figure${c.map?' is-map':''}"><img src="${cardImage(c)}" alt="${escapeHtml(c.title)}" data-zoom="${cardImage(c)}"><figcaption><button class="ghost zoom-open" data-zoom="${cardImage(c)}">⤢ Phóng to</button></figcaption></figure>`:''}<div class="detail-body">${revealed?escapeHtml(c.body):'Thẻ này đang đóng. GM hãy mở thẻ hoặc trao đúng người chơi.'}</div>${revealed&&gm&&c.note?`<div class="detail-note">${escapeHtml(c.note)}</div>`:''}${gm&&c.trigger?`<div class="detail-note">${escapeHtml(c.trigger)}</div>`:''}<div class="dialog-actions">${gm&&!open?`<button class="primary" id="revealInDialog">Mở thẻ</button>`:''}<button class="ghost" data-close="cardDialog">Đóng</button></div></div>`;
+  document.getElementById('dialogContent').innerHTML=`<div class="modal-inner"><button class="close" data-close="cardDialog">×</button><div class="section-kicker">${c.id} · ${kindNames[c.kind]}</div><h3>${escapeHtml(c.title)}</h3><div class="detail-meta"><span>${roundNames[c.round]}</span>${assigned?`<span>Trao cho ${escapeHtml(assigned)}</span>`:''}${c.sample?`<span>${c.sample}</span>`:''}</div>${revealed&&cardImage(c)?`<figure class="detail-figure${c.map?' is-map':''}"><img src="${cardImage(c)}" alt="${escapeHtml(c.title)}" data-zoom="${cardImage(c)}"><figcaption><button class="ghost zoom-open" data-zoom="${cardImage(c)}">⤢ Phóng to</button></figcaption></figure>`:''}<div class="detail-body">${revealed?escapeHtml(c.body):'Thẻ này đang đóng. GM hãy mở thẻ hoặc trao đúng người chơi.'}</div>${revealed&&gm&&c.note?`<div class="detail-note">${escapeHtml(c.note)}</div>`:''}${gm&&c.trigger?`<div class="detail-note">${escapeHtml(c.trigger)}</div>`:''}<div class="dialog-actions">${gm&&!open?`<button class="primary" id="revealInDialog">Mở thẻ</button>`:''}${gm&&open?`<button class="ghost" id="unopenCard">Úp thẻ lại</button>`:''}<button class="ghost" data-close="cardDialog">Đóng</button></div></div>`;
   document.getElementById('cardDialog').showModal();
   document.querySelectorAll('[data-close]').forEach(x=>x.onclick=()=>document.getElementById(x.dataset.close).close());
   document.getElementById('revealInDialog')?.addEventListener('click',()=>{state.opened[id]=true;saveState();document.getElementById('cardDialog').close();render();openCard(id)});
+  // Úp lại thẻ lỡ mở nhầm: người chơi không đọc được nữa cho tới khi GM mở lại.
+  document.getElementById('unopenCard')?.addEventListener('click',()=>{delete state.opened[id];saveState();document.getElementById('cardDialog').close();render();toast(`Đã úp lại thẻ ${id}`)});
   document.querySelectorAll('#dialogContent [data-zoom]').forEach(x=>x.addEventListener('click',()=>openViewer(x.dataset.zoom,c.title)));
 }
 
@@ -382,7 +399,8 @@ function renderForms(active='a'){
 
 function render(){renderSidebar();renderStats();renderCards();renderNotes();
   // Đang gõ trong khu phiếu thì không vẽ lại, để cập nhật từ máy khác không xoá chữ (KI-10).
-  if(!document.activeElement?.closest?.('#formArea'))renderForms(window.activeForm||'a');}
+  const f=document.activeElement; const typing=f?.closest?.('#formArea')&&/^(TEXTAREA|INPUT|SELECT)$/.test(f.tagName)&&!f.readOnly&&!f.disabled;
+  if(!typing)renderForms(window.activeForm||'a');}
 function escapeHtml(s=''){return String(s).replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]))}
 function toast(msg){const old=document.querySelector('.toast');old?.remove();const t=document.createElement('div');t.className='toast';t.textContent=msg;document.body.append(t);setTimeout(()=>t.remove(),2200)}
 
@@ -401,4 +419,4 @@ document.getElementById('copyRoom').onclick=()=>navigator.clipboard?.writeText(d
 document.getElementById('logoutBtn').onclick=()=>{state.session=null;saveLocal();applySession();render();};
 document.getElementById('printBtn').onclick=()=>window.print();
 document.getElementById('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='tro-tan-tra-mang-trang-thai.json';a.click();URL.revokeObjectURL(a.href)};
-initMobileNav();initViewer();initAuth();applySession();render();initRealtime();
+initMobileNav();initViewer();initNewGame();initAuth();applySession();render();initRealtime();

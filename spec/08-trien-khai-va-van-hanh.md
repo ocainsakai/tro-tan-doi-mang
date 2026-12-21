@@ -43,7 +43,7 @@ Lưu ý gói Free: project bị tạm dừng sau một thời gian không hoạt
 - [ ] Mở link production, thấy "Đã nối mạng".
 - [ ] Đổi PIN trong `app.js` nếu người chơi đã từng thấy PIN cũ (KI-06); push lại và đợi Pages build xong.
 - [ ] Thống nhất mã phòng (xem [07 §5](07-phan-quyen-va-bao-mat.md)).
-- [ ] GM đăng nhập, để vòng "Tổng quan", kiểm tra chưa có thẻ nào bị mở từ buổi trước. Nếu còn, tạm thời xóa dòng của phòng trong bảng `room_states` trên Supabase (cho tới khi có FR-IO-05).
+- [ ] GM đăng nhập, để vòng "Tổng quan", kiểm tra chưa có thẻ nào bị mở từ buổi trước. Nếu còn, bấm "Ván mới" (GM) để úp lại mọi thẻ và xoá phiếu của ván trước.
 - [ ] Gửi link và mã phòng cho 6 người chơi; từng người đăng nhập bằng PIN của mình.
 - [ ] Kiểm tra trên một máy người chơi: thẻ chưa mở đang bị khóa.
 - [ ] Chuẩn bị đạo cụ vật lý: 4 mẫu tro, SỚ-3B và ổ khóa 6 vòng, chiếc đèn đen (đáy kép ĐÈN-01), thẻ V3-02 và V5-01.

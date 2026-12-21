@@ -119,13 +119,32 @@ Feature: Mở thẻ, trao thẻ kín và cửa sổ chi tiết
     And tôi đã đăng nhập là "havu"
     Then số liệu "Thẻ kín" là "0"
 
-  @known-bug @KI-09 @FR-CARD-13
-  Scenario: GM đóng lại được thẻ mở nhầm
+  @KI-09 @FR-CARD-13
+  Scenario: GM úp lại được thẻ mở nhầm
     Given tôi đã đăng nhập là "gm"
     And GM đã mở các thẻ "V4-01"
     When tôi bấm nút trên thẻ "V4-01"
-    And tôi bấm nút "Đóng thẻ" trong cửa sổ chi tiết
+    And tôi bấm nút "Úp thẻ lại" trong cửa sổ chi tiết
     Then thẻ "V4-01" chưa mở
+    And thông báo nhanh "Đã úp lại thẻ V4-01" hiện ra
+    And nút trên thẻ "V4-01" ghi "Mở thẻ"
+
+  @KI-09 @FR-CARD-13
+  Scenario: Thẻ đã úp lại thì người chơi không đọc được nữa
+    Given GM đã mở các thẻ "V2-04"
+    And tôi đã đăng nhập là "gm"
+    And tôi bấm nút trên thẻ "V2-04"
+    And tôi bấm nút "Úp thẻ lại" trong cửa sổ chi tiết
+    When tôi bấm Đăng xuất
+    And tôi đăng nhập là "havu"
+    Then thẻ "V2-04" đang khóa
+
+  @FR-CARD-13
+  Scenario: Người chơi không có nút úp thẻ
+    Given GM đã mở các thẻ "V1-01"
+    And tôi đã đăng nhập là "havu"
+    When tôi bấm nút trên thẻ "V1-01"
+    Then nút "Úp thẻ lại" không hiển thị
 
   @known-bug @KI-08 @FR-CARD-23
   Scenario: GM thấy mặt sau của thẻ GM giữ

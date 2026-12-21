@@ -66,9 +66,4 @@ Feature: Lưu trên máy, xuất trạng thái và in thẻ
     Given tôi đã đăng nhập là "gm"
     Then nút "Nhập trạng thái" đang hiển thị
 
-  @known-bug @KI-09 @FR-IO-05
-  Scenario: GM bắt đầu ván mới thì mọi thẻ đóng lại
-    Given tôi đã đăng nhập là "gm"
-    And GM đã mở các thẻ "V1-01, V1-02"
-    When tôi bấm nút "Ván mới"
-    Then các thẻ đã mở là ""
+  # Kịch bản "Ván mới" (KI-09, FR-IO-05) nằm ở 13-van-moi.feature.

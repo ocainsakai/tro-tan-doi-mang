@@ -88,6 +88,7 @@ Từ khóa `And` và `But` dùng lại câu của bước đứng trước. Mộ
 | W36 | `tôi bấm nút phóng to {số} lần` | Bấm `#zoomIn` n lần (mỗi lần ×1,6, tối đa 800%). |
 | W37 | `tôi bấm vừa khung` | Bấm `#zoomReset`. |
 | W38 | `tôi đóng khung xem ảnh` | Bấm `#viewerClose`. |
+| W39 | `tôi xác nhận {chuỗi}` | Bấm nút có chữ đúng bằng chuỗi trong `#confirmDialog` (`Bắt đầu ván mới` hoặc `Huỷ`). Không đóng hộp thoại trước khi bấm. |
 | W29 | `tôi đợi đồng bộ xong` | Đợi tới khi server giả lập hết yêu cầu đang xử lý và mọi page đã nhận hết sự kiện (hoặc tối đa 2 giây). |
 
 ## 3. Kiểm tra (thường dùng với Then)
@@ -146,7 +147,7 @@ Từ khóa `And` và `But` dùng lại câu của bước đứng trước. Mộ
 | T60 | `server không nhận lần ghi nào` | Server giả lập: `upserts.length === 0` kể từ đầu kịch bản. |
 | T61 | `server nhận {số} lần ghi cho phòng {chuỗi}` | Đếm số upsert có `room_code` đúng phòng đó. |
 | T62 | `trên server, phòng {chuỗi} có các thẻ đã mở là {chuỗi}` | Tập khóa của `rooms[room].opened`. |
-| T63 | `trên server, phòng {chuỗi} có trường {chuỗi} bằng:` + JSON | So khớp sâu theo đường dẫn. |
+| T63 | `trên server, phòng {chuỗi} có trường {chuỗi} bằng:` + JSON | So khớp sâu theo đường dẫn. Trường không có được coi là `null`. |
 | T64 | `trên server, phòng {chuỗi} không chứa trường {chuỗi}` | Trường đó không có trong `rooms[room]`. |
 | T70 | `một file được tải về tên {chuỗi}` | Tên gợi ý của download đúng bằng chuỗi. |
 | T71 | `file tải về là JSON có trường {chuỗi} bằng:` + JSON | Đọc file, parse, so khớp sâu. |
@@ -182,6 +183,7 @@ Từ khóa `And` và `But` dùng lại câu của bước đứng trước. Mộ
 | T106 | `mức phóng là {chuỗi}` | `#zoomLevel` có chữ đúng bằng chuỗi (ví dụ `256%`). |
 | T107 | `ảnh trong khung xem rộng gấp ít nhất {số} lần khung` | Chiều rộng `#viewerImg` / chiều rộng `#viewerStage` ≥ n. |
 | T108 | `mọi ảnh thẻ trên lưới đều tải được` | Lấy `src` của mọi `img.card-img` trên lưới, `fetch` từng cái: phải trả 200 và kiểu `image/svg+xml`. |
+| T109 | `hộp xác nhận ván mới đang mở` | `#confirmDialog` có thuộc tính `open`. |
 | T83 | `trang có thuộc tính ngôn ngữ {chuỗi}` | `document.documentElement.lang`. |
 | T84 | `tiêu đề tab là {chuỗi}` | `document.title`. |
 | T85 | `lưới thẻ hiển thị {số} cột` | Đếm số giá trị `offsetLeft` khác nhau của các thẻ trên lưới. |

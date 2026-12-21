@@ -59,7 +59,7 @@ Trạng thái: ✅ đã có · ⚠️ có nhưng lệch (xem KI ở [09](09-van-
 | FR-CARD-10 | Ở Chế độ GM, bấm nút trên thẻ chưa mở thì thẻ được đánh dấu đã mở ngay (`opened[id] = true`), lưu lại, đồng bộ, rồi mở cửa sổ chi tiết. | ✅ |
 | FR-CARD-11 | Mở một thẻ `secret` chính là trao nó: sau đó chỉ người trong `assignedTo` đọc được. | ✅ |
 | FR-CARD-12 | Người chơi **KHÔNG ĐƯỢC** mở thẻ. Với thẻ chưa mở, cửa sổ chi tiết của người chơi **PHẢI** hiện "Thẻ này đang đóng…". Thẻ không được phép xem thì không mở được cửa sổ chi tiết. | ✅ (đã sửa KI-04) |
-| FR-CARD-13 | GM **NÊN** đóng lại được một thẻ đã mở (khi mở nhầm). | ⏳ KI-09 |
+| FR-CARD-13 | GM úp lại được một thẻ đã mở (khi mở nhầm) bằng nút "Úp thẻ lại" trong cửa sổ chi tiết. Người chơi không có nút này. | ✅ (đã sửa KI-09) |
 
 ### Cửa sổ chi tiết thẻ
 
@@ -112,7 +112,7 @@ Trạng thái: ✅ đã có · ⚠️ có nhưng lệch (xem KI ở [09](09-van-
 | FR-FORM-05 | **Phiếu kín:** người chơi chỉ thấy và sửa phiếu của chính mình. Không thấy phiếu A, B, PNL hay kết quả GM của người khác, kể cả trên máy dùng chung (đăng nhập thì bỏ phiếu của người khác còn sót trên máy). Ô "GM trả kết quả kín" chỉ đọc với người chơi. | ✅ (đã sửa KI-13) |
 | FR-FORM-06 | Lưu phiếu thì hiện thông báo ("Đã lưu Phiếu A", "Đã lưu Phiếu B", "Đã lưu PNL"). | ✅ |
 | FR-FORM-08 | GM có dãy nút chọn người chơi để xem phiếu của từng người. Phiếu A, B và 3 ô đầu của PNL là chỉ đọc; GM chỉ điền ô "GM trả kết quả kín" rồi bấm "Gửi kết quả cho <tên>", lưu vào `answers[<id>]`. | ✅ |
-| FR-FORM-07 | Nội dung đang gõ **KHÔNG ĐƯỢC** mất khi thiết bị khác cập nhật: khi đang gõ trong khu phiếu, app không vẽ lại khu phiếu. | ✅ (đã sửa KI-10) |
+| FR-FORM-07 | Nội dung đang gõ **KHÔNG ĐƯỢC** mất khi thiết bị khác cập nhật: khi con trỏ đang ở một ô nhập sửa được trong khu phiếu, app không vẽ lại khu phiếu (con trỏ ở nút thì vẫn vẽ lại). | ✅ (đã sửa KI-10) |
 
 ## IO — Xuất, in, lưu
 
@@ -122,7 +122,7 @@ Trạng thái: ✅ đã có · ⚠️ có nhưng lệch (xem KI ở [09](09-van-
 | FR-IO-02 | "In thẻ" mở hộp thoại in của trình duyệt. Bản in chỉ có lưới thẻ, 2 cột, nền trắng (xem [04 §6](04-giao-dien.md)). | ✅ |
 | FR-IO-03 | Mọi thay đổi trạng thái **PHẢI** được lưu vào localStorage ngay; nhãn "Đã lưu HH:MM" hiện khoảng 1,8 giây rồi trở về "Đã lưu cục bộ". | ✅ |
 | FR-IO-04 | **NÊN** nhập lại được file JSON đã xuất, để khôi phục. | ⏳ |
-| FR-IO-05 | GM **NÊN** có nút "Bắt đầu ván mới" để xóa trạng thái của phòng. | ⏳ KI-09 |
+| FR-IO-05 | GM có nút "Ván mới" (khối Phòng chơi; trên điện thoại ở ngăn "Thêm"), kèm hộp xác nhận. Xác nhận thì: úp lại mọi thẻ, vòng về Tổng quan, xoá ghi chú, phiếu và kết quả PNL của 6 người chơi (cả trên server), giữ tên người chơi. "Huỷ" thì không thay đổi gì. | ✅ (đã sửa KI-09) |
 
 ## SYNC — Đồng bộ nhiều thiết bị
 

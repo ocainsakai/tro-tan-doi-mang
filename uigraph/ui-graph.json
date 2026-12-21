@@ -1,7 +1,7 @@
 {
   "meta": {
     "app": "Tro tàn trả mạng — Bàn thẻ manh mối",
-    "version": "2026-12-22c",
+    "version": "2026-12-22d",
     "primaryViewport": {
       "name": "phone-portrait",
       "width": 390,
@@ -830,6 +830,23 @@
             "T103",
             "T108"
           ]
+        },
+        {
+          "id": "E.room.newGame",
+          "selector": "#newGameBtn",
+          "kind": "button",
+          "label": "Ván mới",
+          "roles": [
+            "gm",
+            "gm-preview"
+          ],
+          "portrait": "trong ngăn Thêm",
+          "steps": [
+            "W31"
+          ],
+          "asserts": [
+            "T57"
+          ]
         }
       ],
       "spec": [
@@ -995,6 +1012,22 @@
           "steps": [
             "W35"
           ]
+        },
+        {
+          "id": "E.dlg.unopen",
+          "selector": "#unopenCard",
+          "kind": "button",
+          "label": "Úp thẻ lại",
+          "roles": [
+            "gm"
+          ],
+          "dynamic": true,
+          "steps": [
+            "W30"
+          ],
+          "asserts": [
+            "T57"
+          ]
         }
       ],
       "spec": [
@@ -1071,6 +1104,47 @@
       "spec": [
         "FR-NOTE-01",
         "FR-NOTE-02"
+      ]
+    },
+    {
+      "id": "D-CONFIRM",
+      "name": "Xác nhận ván mới",
+      "kind": "dialog",
+      "root": "#confirmDialog",
+      "modal": true,
+      "roles": [
+        "gm"
+      ],
+      "elements": [
+        {
+          "id": "E.confirm.room",
+          "selector": "#confirmRoom",
+          "kind": "text"
+        },
+        {
+          "id": "E.confirm.ok",
+          "selector": "#confirmNewGame",
+          "kind": "button",
+          "label": "Bắt đầu ván mới",
+          "steps": [
+            "W39"
+          ]
+        },
+        {
+          "id": "E.confirm.cancel",
+          "selector": "#confirmDialog button.ghost[data-close=\"confirmDialog\"]",
+          "kind": "button",
+          "label": "Huỷ",
+          "steps": [
+            "W39"
+          ]
+        }
+      ],
+      "asserts": [
+        "T109"
+      ],
+      "spec": [
+        "FR-IO-05"
       ]
     },
     {
@@ -1905,7 +1979,7 @@
         "trộn phần chung, giữ session/viewer/gmMode",
         "render() toàn bộ",
         "bản ghi riêng: cập nhật forms/answers nếu người đang dùng được phép xem",
-        "đang gõ trong khu phiếu thì không vẽ lại khu phiếu (KI-10)"
+        "đang gõ trong ô nhập của khu phiếu (textarea/input sửa được) thì không vẽ lại khu phiếu (KI-10)"
       ],
       "sync": "pull",
       "steps": [
@@ -2143,6 +2217,123 @@
       ],
       "spec": [
         "FR-IMG-04"
+      ]
+    },
+    {
+      "id": "TR-37",
+      "from": "S-BOARD",
+      "to": "D-CONFIRM",
+      "trigger": {
+        "element": "E.room.newGame",
+        "event": "click"
+      },
+      "roles": [
+        "gm"
+      ],
+      "guard": "isGM()",
+      "sync": "none",
+      "steps": [
+        "W31"
+      ],
+      "asserts": [
+        "T109"
+      ],
+      "spec": [
+        "FR-IO-05"
+      ],
+      "portrait": "qua ngăn Thêm"
+    },
+    {
+      "id": "TR-38",
+      "from": "D-CONFIRM",
+      "to": "S-BOARD",
+      "trigger": {
+        "element": "E.confirm.ok",
+        "event": "click"
+      },
+      "roles": [
+        "gm"
+      ],
+      "effects": [
+        "opened = {}",
+        "round = 0",
+        "notes = []",
+        "forms = {}",
+        "answers = {}",
+        "giữ playerNames",
+        "về mục Thẻ",
+        "toast 'Đã bắt đầu ván mới'"
+      ],
+      "sync": "push bản ghi chung + 12 bản ghi phiếu kín (trống)",
+      "steps": [
+        "W39"
+      ],
+      "asserts": [
+        "T30",
+        "T45",
+        "T33",
+        "T49"
+      ],
+      "spec": [
+        "FR-IO-05"
+      ],
+      "ki": [
+        "KI-09"
+      ]
+    },
+    {
+      "id": "TR-39",
+      "from": "D-CONFIRM",
+      "to": "S-BOARD",
+      "trigger": {
+        "element": "E.confirm.cancel",
+        "event": "click",
+        "alt": [
+          "Esc"
+        ]
+      },
+      "effects": [],
+      "sync": "none",
+      "steps": [
+        "W39"
+      ],
+      "asserts": [
+        "T30"
+      ],
+      "spec": [
+        "FR-IO-05"
+      ]
+    },
+    {
+      "id": "TR-40",
+      "from": "D-CARD",
+      "to": "S-BOARD",
+      "trigger": {
+        "element": "E.dlg.unopen",
+        "event": "click"
+      },
+      "roles": [
+        "gm"
+      ],
+      "guard": "opened[id]",
+      "effects": [
+        "delete opened[id]",
+        "toast 'Đã úp lại thẻ …'"
+      ],
+      "sync": "push",
+      "steps": [
+        "W30"
+      ],
+      "asserts": [
+        "T32",
+        "T49",
+        "T17"
+      ],
+      "spec": [
+        "FR-CARD-13"
+      ],
+      "ki": [
+        "KI-09"
       ]
     }
   ],

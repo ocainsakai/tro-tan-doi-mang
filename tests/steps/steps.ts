@@ -338,7 +338,7 @@ step('trên server, phòng {string} có các thẻ đã mở là {string}', asyn
   expect(Object.keys(ctx.server.rooms[room].opened || {}).sort()).toEqual(list(s).sort());
 });
 step('trên server, phòng {string} có trường {string} bằng:', async (ctx, _p, room: string, path: string, json: string) => // T63
-  expect(getPath(ctx.server.rooms[room], path)).toEqual(JSON.parse(json)));
+  expect(getPath(ctx.server.rooms[room], path) ?? null).toEqual(JSON.parse(json)));
 step('trên server, phòng {string} không chứa trường {string}', async (ctx, _p, room: string, f: string) => { // T64
   expect(ctx.server.rooms[room], `phòng ${room} chưa có trên server`).toBeTruthy();
   expect(Object.keys(ctx.server.rooms[room])).not.toContain(f);
@@ -474,3 +474,8 @@ step('mọi ảnh thẻ trên lưới đều tải được', async (_c, page) =
   }, srcs);
   expect(bad).toEqual([]);
 });
+
+// ======================= 7. Ván mới =======================
+step('tôi xác nhận {string}', async (_c, page, label: string) =>                                         // W39
+  page.locator('#confirmDialog button').filter({ hasText: exact(label) }).click());
+step('hộp xác nhận ván mới đang mở', async (_c, page) => expect(page.locator('#confirmDialog')).toHaveAttribute('open', '')); // T109

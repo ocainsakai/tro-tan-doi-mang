@@ -15,7 +15,7 @@ Vị trí: dòng trong `app.js` ở bản `main` hiện tại.
 | KI-06 | 🔴 | Nội dung thẻ, PIN và mã khóa nằm trong JS phía client, trên repo công khai. | `app.js` | Lộ trình P3 (mục 2). |
 | KI-07 | ✅ Đã sửa 2026-12-22 (trước đó 🟠) | Ghi chú bàn chơi được lưu nhưng không hiển thị ở đâu; không sửa hay xóa được. | dòng 207 | Thêm khối danh sách ghi chú. |
 | KI-08 | 🟢 | Trường `back` và `note` của thẻ không hiển thị. | `openCard` | Hiện trong cửa sổ chi tiết (chỉ GM). |
-| KI-09 | 🟠 | Không đóng lại được thẻ đã mở; không có nút làm lại ván mới. | — | Thêm "Đóng thẻ" (GM) và "Ván mới" có hộp xác nhận. |
+| KI-09 | ✅ Đã sửa 2026-12-22 (trước đó 🟠) | Không đóng lại được thẻ đã mở; không có nút làm lại ván mới. | — | Thêm "Đóng thẻ" (GM) và "Ván mới" có hộp xác nhận. |
 | KI-10 | ✅ Đã sửa 2026-12-22 (trước đó 🟠) | Mỗi lần nhận cập nhật từ máy khác, `render()` dựng lại khu phiếu nên **mất chữ đang gõ** chưa lưu. | `render` → `renderForms` | Không vẽ lại khu phiếu khi đang focus; hoặc chỉ cập nhật giá trị các ô. |
 | KI-11 | 🟠 | Upsert cả state, ai ghi sau thắng: thay đổi gần như đồng thời của hai máy sẽ đè nhau. Từ 2026-12-22 phiếu đã tách ra bản ghi riêng nên không còn bị ảnh hưởng; vẫn còn với thẻ đã mở, vòng, tên, ghi chú. | `pushRemote` | Ghi theo phần nhỏ (06 §5) hoặc dùng phiên bản và trộn khi xung đột. |
 | KI-12 | ✅ Đã sửa 2026-12-22 (trước đó 🟠) | Màn hình ≤ 600px ẩn mọi nút ghost, nên trên điện thoại không có nút Đăng xuất, Xuất, In. | `styles.css` | Gom các nút vào menu ⋯ trên di động. |
@@ -41,7 +41,7 @@ KI-01, KI-02, KI-03, KI-04, KI-05, KI-21. Người chơi bình thường giờ k
 - Kết quả của một lần kết nối cũ có thể ghi đè phòng mới khi đăng nhập ngay sau lúc tải trang (giờ có bộ đếm `realtimeGen`, và bỏ qua cập nhật realtime của phòng khác).
 
 ### P1 — Trải nghiệm GM
-✅ KI-07, KI-12, KI-22, KI-23, KI-24, KI-25 (bố cục điện thoại dọc — xong 2026-12-22). ✅ KI-10, KI-13 (phiếu kín theo từng người — xong 2026-12-22). Còn lại: KI-09 (đóng thẻ, ván mới), KI-14, FR-IO-04 (nhập JSON).
+✅ KI-07, KI-12, KI-22, KI-23, KI-24, KI-25 (bố cục điện thoại dọc — xong 2026-12-22). ✅ KI-10, KI-13 (phiếu kín theo từng người — xong 2026-12-22). ✅ KI-09 (Úp thẻ lại, Ván mới — xong 2026-12-22). Còn lại: KI-14, FR-IO-04 (nhập JSON).
 
 ### P2 — Chất lượng
 KI-08, KI-15, KI-16, KI-18, KI-19, KI-20. Thêm hẹn giờ vòng chơi (Phiếu A 4 phút, Phiếu B 3 phút).

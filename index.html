@@ -52,6 +52,7 @@
         <div class="room-code-row"><strong id="roomCode">TRO-130409</strong><button class="icon-btn" id="copyRoom" title="Sao chép mã phòng">⧉</button></div>
         <label class="switch-row"><input id="gmMode" type="checkbox" checked /><span class="switch"></span><span>Chế độ GM</span></label>
         <p class="muted">Bản MVP lưu dữ liệu trên trình duyệt này. Phù hợp cho GM điều phối hoặc trình chiếu chung.</p>
+        <button class="ghost wide" id="newGameBtn">Ván mới</button>
       </section>
 
       <section class="players-panel">
@@ -138,6 +139,7 @@
   </nav>
 
   <dialog id="cardDialog" class="modal"><div id="dialogContent"></div></dialog>
+  <dialog id="confirmDialog" class="modal" aria-labelledby="confirmTitle"><div class="modal-inner"><h3 id="confirmTitle">Bắt đầu ván mới?</h3><p class="muted">Phòng <strong id="confirmRoom"></strong>: mọi thẻ đã mở sẽ úp lại, vòng về Tổng quan, xoá ghi chú bàn chơi cùng toàn bộ phiếu và kết quả PNL của 6 người chơi. Tên người chơi được giữ lại.</p><p class="muted"><strong>Không hoàn tác được.</strong> Muốn giữ kết quả ván này, hãy bấm "Xuất trạng thái" trước.</p><div class="dialog-actions"><button class="ghost" data-close="confirmDialog">Huỷ</button><button class="primary" id="confirmNewGame">Bắt đầu ván mới</button></div></div></dialog>
   <dialog id="imageViewer" class="viewer" aria-label="Xem ảnh phóng to">
     <div class="viewer-stage" id="viewerStage"><img id="viewerImg" alt="" draggable="false"></div>
     <div class="viewer-bar">

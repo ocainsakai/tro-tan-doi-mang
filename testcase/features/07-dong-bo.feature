@@ -182,17 +182,86 @@ Feature: Đồng bộ trạng thái phòng giữa nhiều thiết bị
     And trên thiết bị "Hạ Vũ", thẻ "V4-04" hiện nội dung
     And trên thiết bị "Hạ Vũ", lưới thẻ không có thẻ "KÍN-NA"
 
-  @multi @FR-SYNC-04
-  Scenario: Phiếu do người chơi lưu đến được máy GM
-    Given thiết bị "GM" đã đăng nhập là "gm" vào phòng "PHONG-C"
-    And thiết bị "Kiều Nhiên" đã đăng nhập là "kieunhien" vào phòng "PHONG-C"
-    When trên thiết bị "Kiều Nhiên", tôi mở tab phiếu "B"
-    And trên thiết bị "Kiều Nhiên", tôi chọn hướng 3 ở Phiếu B
-    And trên thiết bị "Kiều Nhiên", tôi bấm nút lưu phiếu
+  # ---------- Phiếu kín (bản ghi riêng từng người chơi) ----------
+
+  @smoke @p0 @KI-13 @FR-FORM-05 @FR-SYNC-08
+  Scenario: Phiếu của người chơi lưu vào bản ghi riêng, không vào phần chung của phòng
+    Given phòng "PHONG-P" trên server có trạng thái:
+      """
+      {}
+      """
+    And tôi đã đăng nhập là "havu" vào phòng "PHONG-P"
+    When tôi mở tab phiếu "B"
+    And tôi chọn hướng 2 ở Phiếu B
+    And tôi bấm nút lưu phiếu
     And tôi đợi đồng bộ xong
-    Then trên thiết bị "GM", máy này lưu trường "formB" bằng:
+    Then trên server, phòng "PHONG-P:p:havu" có trường "b" bằng:
+      """
+      "2"
+      """
+    And trên server, phòng "PHONG-P" không chứa trường "forms"
+    And trên server, phòng "PHONG-P" không chứa trường "formB"
+
+  @smoke @p0 @multi @KI-13 @FR-FORM-05 @FR-SYNC-08
+  Scenario: Phiếu đến máy GM nhưng không đến máy người chơi khác
+    Given thiết bị "GM" đã đăng nhập là "gm" vào phòng "PHONG-Q"
+    And thiết bị "Hạ Vũ" đã đăng nhập là "havu" vào phòng "PHONG-Q"
+    And thiết bị "Bạch Sa" đã đăng nhập là "bachsa" vào phòng "PHONG-Q"
+    When trên thiết bị "Hạ Vũ", tôi điền Phiếu A câu 1 là "Hạc Văn Thanh"
+    And trên thiết bị "Hạ Vũ", tôi bấm nút lưu phiếu
+    And tôi đợi đồng bộ xong
+    Then trên thiết bị "GM", máy này lưu trường "forms.havu.a.0" bằng:
+      """
+      "Hạc Văn Thanh"
+      """
+    And trên thiết bị "Bạch Sa", máy này không lưu phiếu của "havu"
+
+  @p0 @multi @KI-13 @FR-FORM-05 @FR-SYNC-08
+  Scenario: Kết quả GM trả chỉ đến đúng người chơi đó
+    Given thiết bị "GM" đã đăng nhập là "gm" vào phòng "PHONG-R"
+    And thiết bị "Ninh An" đã đăng nhập là "ninan" vào phòng "PHONG-R"
+    And thiết bị "Hạ Vũ" đã đăng nhập là "havu" vào phòng "PHONG-R"
+    When trên thiết bị "GM", tôi mở tab phiếu "PNL"
+    And trên thiết bị "GM", tôi chọn xem phiếu của người chơi "ninan"
+    And trên thiết bị "GM", tôi điền PNL ô "answer" là "Xút công nghiệp"
+    And trên thiết bị "GM", tôi bấm nút lưu phiếu
+    And tôi đợi đồng bộ xong
+    And trên thiết bị "Ninh An", tôi mở tab phiếu "PNL"
+    Then trên thiết bị "Ninh An", ô PNL "answer" có chữ "Xút công nghiệp"
+    And trên thiết bị "Hạ Vũ", máy này không lưu phiếu của "ninan"
+
+  @FR-SYNC-08
+  Scenario: Người chơi vào phòng thì nhận lại phiếu của mình từ server
+    Given trên server có bản ghi "PHONG-S:p:lamtich":
+      """
+      {"a":{"0":"Viết từ máy khác"}}
+      """
+    And trên server có bản ghi "PHONG-S:p:havu":
+      """
+      {"a":{"0":"Của Hạ Vũ"}}
+      """
+    And tôi đã đăng nhập là "lamtich" vào phòng "PHONG-S"
+    Then Phiếu A câu 1 đang có chữ "Viết từ máy khác"
+    And máy này không lưu phiếu của "havu"
+
+  @FR-SYNC-08
+  Scenario: GM vào phòng thì nhận phiếu của mọi người chơi
+    Given trên server có bản ghi "PHONG-T:p:havu":
+      """
+      {"b":"3"}
+      """
+    And trên server có bản ghi "PHONG-T:p:thamdo":
+      """
+      {"b":"1"}
+      """
+    And tôi đã đăng nhập là "gm" vào phòng "PHONG-T"
+    Then máy này lưu trường "forms.havu.b" bằng:
       """
       "3"
+      """
+    And máy này lưu trường "forms.thamdo.b" bằng:
+      """
+      "1"
       """
 
   @multi @FR-SYNC-05
@@ -222,17 +291,15 @@ Feature: Đồng bộ trạng thái phòng giữa nhiều thiết bị
     And thiết bị "Bạch Sa" đã đăng nhập là "bachsa" vào phòng "PHONG-F"
     And server giả lập trì hoãn phát sự kiện 3000 ms
     When trên thiết bị "GM", tôi bấm nút trên thẻ "V1-01"
-    And trên thiết bị "Bạch Sa", tôi mở tab phiếu "B"
-    And trên thiết bị "Bạch Sa", tôi chọn hướng 1 ở Phiếu B
-    And trên thiết bị "Bạch Sa", tôi bấm nút lưu phiếu
+    And trên thiết bị "Bạch Sa", tôi thêm ghi chú tiêu đề "Nghi Hạ Vũ" nội dung "x"
     And tôi đợi đồng bộ xong
     Then trên server, phòng "PHONG-F" có các thẻ đã mở là "V1-01"
-    And trên server, phòng "PHONG-F" có trường "formB" bằng:
+    And trên server, phòng "PHONG-F" có trường "notes.0.title" bằng:
       """
-      "1"
+      "Nghi Hạ Vũ"
       """
 
-  @known-bug @KI-10 @FR-FORM-07
+  @p0 @KI-10 @FR-FORM-07
   Scenario: Đang gõ dở thì cập nhật từ máy khác không xoá chữ
     Given tôi đã đăng nhập là "havu" vào phòng "PHIEU-1"
     When tôi gõ "Đang viết dở" vào Phiếu A câu 4 nhưng chưa lưu

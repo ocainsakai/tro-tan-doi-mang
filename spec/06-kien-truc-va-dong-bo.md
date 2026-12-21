@@ -61,6 +61,12 @@ tải trang
 5. Trạng thái kênh: `SUBSCRIBED` → "Đã nối mạng"; `CHANNEL_ERROR` → "Lỗi kênh mạng".
 6. Có exception → hiện "Lỗi cấu hình", ghi `console.warn`.
 
+### 4.1b Phiếu kín — bản ghi riêng
+- Sau khi theo dõi bản ghi chung, `initRealtime()` tính `privateRowKeys(room)`: với người chơi là `<phòng>:p:<mình>` và `<phòng>:gm:<mình>`; với GM là 12 khoá của 6 người.
+- Đọc một lần bằng `select('room_code,state').in('room_code', keys)`, rồi theo dõi bằng kênh `room-private-…` với filter `room_code=in.(…)`.
+- `applyPrivateRow` chỉ nhận bản ghi mà người đang dùng được phép xem (GM: mọi người; người chơi: chính mình).
+- Người chơi lưu phiếu → `pushPrivate('<phòng>:p:<mình>', forms[mình])`. GM gửi kết quả → `pushPrivate('<phòng>:gm:<id>', {answer})`. Hai loại ghi này không đụng vào bản ghi chung, nên không đè nhau với việc mở thẻ hay đổi vòng.
+
 ### 4.2 Đẩy lên — `pushRemote()`
 - Gọi sau mỗi `saveState()`, trừ khi đang áp dụng dữ liệu từ server (cờ `applyingRemote`).
 - Upsert `{room_code, state: sharedState(), updated_at: now}`.

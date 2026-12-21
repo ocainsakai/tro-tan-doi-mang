@@ -13,9 +13,11 @@
 | Mở hoặc trao thẻ | ✔ | ✘ | ✘ (đã sửa KI-02) |
 | Đổi vòng chung | ✔ | ✘ | ⚠️ được (KI-14) |
 | Đổi tên người chơi | ✔ | ✘ | ⚠️ được (KI-14) |
-| Điền Phiếu A, Phiếu B | ✔ | ✔ | ✔ |
-| Điền PNL của mình | ✔ | ✔ | ✔ |
-| Xem hoặc sửa PNL của người khác, kể cả ô kết quả GM | ✔ | ✘ | ⚠️ được (KI-13) |
+| Điền Phiếu A, Phiếu B của mình | — | ✔ | ✔ |
+| Xem Phiếu A, B của người khác | ✔ (chỉ đọc) | ✘ | ✘ (đã sửa KI-13) |
+| Điền PNL của mình (vòng, mục tiêu, câu hỏi) | — | ✔ | ✔ |
+| Trả kết quả PNL | ✔ | ✘ | ✘ (ô chỉ đọc) |
+| Xem hoặc sửa PNL của người khác, kể cả ô kết quả GM | ✔ (chỉ sửa ô kết quả) | ✘ | ✘ (đã sửa KI-13) |
 | Thêm ghi chú | ✔ | ✔ | ✔ |
 
 ## 2. Dữ liệu nhạy cảm và nơi nằm
@@ -26,6 +28,7 @@
 | PIN của 7 tài khoản | `app.js` (nút hiện PIN đã bị bỏ — KI-05) | **Bất kỳ ai đọc source** (KI-06) |
 | Mã ổ khóa Hòm phụ 3B | `app.js` (`note` của SỚ-3B); trùng với PIN GM và mã phòng mặc định | **Bất kỳ ai** |
 | Supabase publishable key | `supabase-config.js` | Bất kỳ ai. Không sao, vì key này được thiết kế để công khai; quyền thật nằm ở RLS |
+| Phiếu của từng người chơi | Bản ghi `<phòng>:p:<id>`, `<phòng>:gm:<id>` | Trên app: chỉ chủ phiếu và GM. Ai có key vẫn truy vấn trực tiếp được (KI-17) |
 | Trạng thái mọi phòng | Bảng `room_states` | Bất kỳ ai có key: đọc, ghi, liệt kê được mọi phòng (KI-17) |
 
 ## 3. Mô hình đe dọa

@@ -116,7 +116,9 @@ Cột: **ID** · **Vòng** · **Loại** · **Tiêu đề** · **Trường phụ
 
 ## 6. Các phiếu chốt vụ án
 
-### Phiếu A — Khôi phục vụ án (cả nhóm thống nhất, 4 phút)
+> **Phiếu kín (2026-12-22):** cả 3 phiếu đều là phiếu riêng của từng người chơi. Chỉ chính người đó và GM xem được. GM xem từng phiếu và trả kết quả PNL.
+
+### Phiếu A — Khôi phục vụ án (mỗi người tự điền, 4 phút)
 
 5 câu tự luận và 1 ô đánh dấu:
 
@@ -126,9 +128,9 @@ Cột: **ID** · **Vòng** · **Loại** · **Tiêu đề** · **Trường phụ
 4. Vai trò thật của Thẩm Độ trong đêm biến cố 13 năm trước là gì?
 5. Lễ Trả Tro thật sự là gì? Bóng trong chiếc đèn đen là ai — và điều người đó thật sự muốn nhất là gì?
 
-- ☐ Chốt bắt buộc: gọi tên thật "Hạ Miên" (`formA.callHami`).
+- ☐ Chốt bắt buộc: gọi tên thật "Hạ Miên" (`forms[id].a.callHami`).
 
-### Phiếu B — Quyết định của những người ở lại (cả bàn chọn 1 hướng, 3 phút)
+### Phiếu B — Quyết định của những người ở lại (mỗi người tự chọn 1 hướng, 3 phút)
 
 | Giá trị | Hướng |
 |---------|-------|
@@ -147,7 +149,7 @@ Mỗi nhân vật có một phiếu gồm 4 trường văn bản:
 | `question` | Câu hỏi cụ thể | Người chơi |
 | `answer` | GM trả kết quả kín | GM |
 
-Mỗi nhân vật chỉ có một bản ghi PNL. App không lưu riêng từng vòng: phiếu bị ghi đè mỗi lần lưu.
+Ô `answer` lưu riêng ở `answers[id]`, do GM ghi. Mỗi nhân vật chỉ có một bản ghi PNL. App không lưu riêng từng vòng: phiếu bị ghi đè mỗi lần lưu.
 
 ## 7. Mã phòng
 

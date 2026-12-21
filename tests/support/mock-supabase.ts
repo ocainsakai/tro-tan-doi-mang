@@ -4,7 +4,7 @@
 import type { Page } from '@playwright/test';
 
 export const SHARED_DEFAULT = {
-  roomCode: 'TRO-130409', opened: {}, round: 0, playerNames: {}, notes: [], formA: {}, formB: '', pnl: {},
+  roomCode: 'TRO-130409', opened: {}, round: 0, playerNames: {}, notes: [],
 };
 
 /** Script thay cho thư viện supabase-js tải từ CDN. */
@@ -14,16 +14,25 @@ export const MOCK_CLIENT_JS = `
   window.__mockEmit = (id, payload) => { const c = channels[id]; if (c && c.cb) c.cb(payload); };
   window.supabase = { createClient() { return {
     from() { return {
-      select() { return { eq(_k, room) { return { maybeSingle: () => window.__mockCall({ op: 'select', room }) }; } }; },
+      select() { return {
+        eq(_k, room) { return { maybeSingle: () => window.__mockCall({ op: 'select', room }) }; },
+        in(_k, keys) { return window.__mockCall({ op: 'selectIn', keys }); },
+      }; },
       upsert(row) { return window.__mockCall({ op: 'upsert', row }); },
     }; },
     channel() {
       const id = 'c' + (++seq) + '-' + Math.random().toString(36).slice(2, 7);
       const ch = {
         id,
-        on(_type, opts, cb) { ch.room = String(opts.filter || '').split('eq.')[1]; ch.cb = cb; return ch; },
+        on(_type, opts, cb) {
+          // filter: 'room_code=eq.X' hoặc 'room_code=in.(a,b,c)'
+          const f = String(opts.filter || '');
+          const at = f.indexOf('=in.(');
+          ch.rooms = at >= 0 ? f.slice(at + 5, f.lastIndexOf(')')).split(',') : [f.split('eq.')[1]];
+          ch.cb = cb; return ch;
+        },
         subscribe(statusCb) {
-          window.__mockCall({ op: 'subscribe', id, room: ch.room }).then(r => statusCb && statusCb(r.status));
+          window.__mockCall({ op: 'subscribe', id, rooms: ch.rooms }).then(r => statusCb && statusCb(r.status));
           return ch;
         },
       };
@@ -37,7 +46,7 @@ export const MOCK_CLIENT_JS = `
 export const MOCK_CONFIG_JS = `window.SUPABASE_URL='https://mock.local'; window.SUPABASE_ANON_KEY='mock-key';`;
 export const EMPTY_CONFIG_JS = `window.SUPABASE_URL=''; window.SUPABASE_ANON_KEY='';`;
 
-type Channel = { page: Page; id: string; room: string };
+type Channel = { page: Page; id: string; rooms: string[] };
 const clone = <T>(v: T): T => JSON.parse(JSON.stringify(v));
 
 export class MockSupabaseServer {
@@ -53,6 +62,11 @@ export class MockSupabaseServer {
       case 'select':
         if (this.flags.read) return { data: null, error: { message: 'mock read error' } };
         return { data: this.rooms[arg.room] ? { state: clone(this.rooms[arg.room]) } : null, error: null };
+      case 'selectIn': {
+        if (this.flags.read) return { data: null, error: { message: 'mock read error' } };
+        const data = (arg.keys as string[]).filter(k => this.rooms[k]).map(k => ({ room_code: k, state: clone(this.rooms[k]) }));
+        return { data, error: null };
+      }
       case 'upsert': {
         if (this.flags.write) return { error: { message: 'mock write error' } };
         const row = clone(arg.row);
@@ -62,7 +76,7 @@ export class MockSupabaseServer {
         return { error: null };
       }
       case 'subscribe':
-        this.channels.push({ page, id: arg.id, room: arg.room });
+        this.channels.push({ page, id: arg.id, rooms: arg.rooms });
         return { status: this.flags.channel ? 'CHANNEL_ERROR' : 'SUBSCRIBED' };
       case 'unsubscribe':
         this.channels = this.channels.filter(c => !(c.page === page && c.id === arg.id));
@@ -75,7 +89,7 @@ export class MockSupabaseServer {
   broadcast(room: string) {
     const state = clone(this.rooms[room]);
     const payload = { new: { room_code: room, state, updated_at: new Date().toISOString() } };
-    const targets = this.channels.filter(c => c.room === room);
+    const targets = this.channels.filter(c => c.rooms.includes(room));
     const job = (async () => {
       if (this.emitDelayMs) await new Promise(r => setTimeout(r, this.emitDelayMs));
       await Promise.all(targets.map(c =>

@@ -63,18 +63,44 @@ const roundNames = {0:'Tổng quan',1:'Vòng 1 · Tro còn ấm',2:'Vòng 2 · C
 const kindNames = {public:'CÔNG KHAI',secret:'THẺ KÍN',gm:'GM GIỮ',prop:'ĐẠO CỤ'};
 const kindColors = {public:'var(--public)',secret:'var(--secret)',gm:'var(--gm)',prop:'var(--prop)'};
 const stateKey = 'tro-tan-tra-mang-state-v1';
-const defaultState = {opened:{}, round:0, filter:'all', viewer:'kieunhien', gmMode:true, playerNames:{}, notes:[], formA:{}, formB:'', pnl:{}, session:null, roomCode:'TRO-130409'};
+const defaultState = {opened:{}, round:0, filter:'all', viewer:'kieunhien', gmMode:true, playerNames:{}, notes:[], forms:{}, answers:{}, formsViewing:'kieunhien', session:null, roomCode:'TRO-130409'};
 let state = loadState();
 let supabaseClient = null;
 let syncChannel = null;
+let privateChannel = null;
 let applyingRemote = false;
 let realtimeGen = 0;
 
 // Luôn tạo bản sao mới, để không sửa nhầm các object lồng nhau (opened, notes…) của defaultState.
 function freshState(){return JSON.parse(JSON.stringify(defaultState))}
-function loadState(){try{return {...freshState(),...JSON.parse(localStorage.getItem(stateKey)||'{}')}}catch{return freshState()}}
+// Bỏ các trường phiếu dùng chung của bản cũ (formA/formB/pnl): giờ mỗi người chơi có phiếu riêng.
+function stripLegacy(s){delete s.formA;delete s.formB;delete s.pnl;return s}
+function loadState(){try{return stripLegacy({...freshState(),...JSON.parse(localStorage.getItem(stateKey)||'{}')})}catch{return freshState()}}
 function setSync(text, cls=''){const el=document.getElementById('syncState');if(el){el.textContent=text;el.className=`sync-state ${cls}`}}
-function sharedState(){const {session,gmMode,viewer,filter,...shared}=state;return shared}
+// Phần chung của phòng (bản ghi room_code = mã phòng). Phiếu KHÔNG nằm ở đây.
+const SHARED_KEYS=['roomCode','opened','round','playerNames','notes'];
+function sharedState(){return Object.fromEntries(SHARED_KEYS.map(k=>[k,state[k]]))}
+// Phiếu kín: mỗi người chơi một bản ghi riêng "<phòng>:p:<id>" (chính người đó ghi) và
+// "<phòng>:gm:<id>" (kết quả GM trả PNL, GM ghi). Máy người chơi chỉ tải 2 bản ghi của mình; GM tải hết.
+const formRowKey=(room,pid)=>`${room}:p:${pid}`;
+const answerRowKey=(room,pid)=>`${room}:gm:${pid}`;
+function privateRowKeys(room){
+  const ids=isGM()?players.map(p=>p.id):state.session?.role==='player'?[state.session.id]:[];
+  return ids.flatMap(id=>[formRowKey(room,id),answerRowKey(room,id)]);
+}
+function applyPrivateRow(room,key,data){
+  const m=String(key).match(/^(.*):(p|gm):([a-z]+)$/); if(!m||m[1]!==room)return false;
+  const kind=m[2],pid=m[3]; if(!isGM()&&state.session?.id!==pid)return false;
+  if(kind==='p')state.forms[pid]=data||{}; else state.answers[pid]=data?.answer||'';
+  return true;
+}
+async function pushPrivate(key,data){
+  if(!supabaseClient)return;
+  setSync('Đang đồng bộ…','busy');
+  const {error}=await supabaseClient.from('room_states').upsert({room_code:key,state:data,updated_at:new Date().toISOString()},{onConflict:'room_code'});
+  if(error)setSync('Lỗi đồng bộ','');else setSync('Đã đồng bộ','online');
+}
+function markSaved(){const el=document.getElementById('saveState'); if(el){el.textContent='Đã lưu '+new Date().toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'}); setTimeout(()=>el.textContent='Đã lưu cục bộ',1800)}}
 async function pushRemote(){
   if(!supabaseClient||applyingRemote)return;
   setSync('Đang đồng bộ…','busy');
@@ -83,22 +109,36 @@ async function pushRemote(){
 }
 // Chỉ ghi máy này, không đẩy lên phòng (dùng cho trạng thái riêng: phiên, chế độ GM).
 function saveLocal(){localStorage.setItem(stateKey,JSON.stringify(state))}
-function saveState(){localStorage.setItem(stateKey,JSON.stringify(state)); const el=document.getElementById('saveState'); if(el){el.textContent='Đã lưu '+new Date().toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'}); setTimeout(()=>el.textContent='Đã lưu cục bộ',1800)} if(!applyingRemote)pushRemote()}
+function saveState(){localStorage.setItem(stateKey,JSON.stringify(state)); markSaved(); if(!applyingRemote)pushRemote()}
 async function initRealtime(){
   if(!window.supabase||!window.SUPABASE_URL||!window.SUPABASE_ANON_KEY){setSync('Chưa nối mạng','');return}
   const gen=++realtimeGen; const room=state.roomCode||'TRO-130409';
   try{
     if(syncChannel&&supabaseClient){const old=syncChannel;syncChannel=null;await supabaseClient.removeChannel(old)}
+    if(privateChannel&&supabaseClient){const old=privateChannel;privateChannel=null;await supabaseClient.removeChannel(old)}
     if(gen!==realtimeGen)return;
     supabaseClient=window.supabase.createClient(window.SUPABASE_URL,window.SUPABASE_ANON_KEY);
     const {data,error}=await supabaseClient.from('room_states').select('state').eq('room_code',room).maybeSingle();
     if(gen!==realtimeGen)return; // Đã có lần kết nối mới hơn (ví dụ vừa đăng nhập phòng khác).
     if(error)throw error;
-    if(data?.state){const session=state.session;const viewer=state.viewer;const gmMode=state.gmMode;state={...state,...data.state,session,viewer,gmMode,roomCode:room};localStorage.setItem(stateKey,JSON.stringify(state));render()}
+    if(data?.state){const session=state.session;const viewer=state.viewer;const gmMode=state.gmMode;state=stripLegacy({...state,...data.state,session,viewer,gmMode,roomCode:room});localStorage.setItem(stateKey,JSON.stringify(state));render()}
     else if(state.session?.id==='gm')await pushRemote();
     syncChannel=supabaseClient.channel(`room-state-${room}`).on('postgres_changes',{event:'*',schema:'public',table:'room_states',filter:`room_code=eq.${room}`},payload=>{
-      if(!payload.new?.state||room!==state.roomCode)return; applyingRemote=true; const session=state.session;const viewer=state.viewer;const gmMode=state.gmMode;state={...state,...payload.new.state,session,viewer,gmMode,roomCode:room};localStorage.setItem(stateKey,JSON.stringify(state));render();applyingRemote=false;
+      if(!payload.new?.state||room!==state.roomCode)return; applyingRemote=true; const session=state.session;const viewer=state.viewer;const gmMode=state.gmMode;state=stripLegacy({...state,...payload.new.state,session,viewer,gmMode,roomCode:room});localStorage.setItem(stateKey,JSON.stringify(state));render();applyingRemote=false;
     }).subscribe(status=>{if(status==='SUBSCRIBED')setSync('Đã nối mạng','online');else if(status==='CHANNEL_ERROR')setSync('Lỗi kênh mạng','')});
+    // Phiếu kín: chỉ tải và theo dõi các bản ghi phiếu mà người đang đăng nhập được phép xem.
+    const keys=privateRowKeys(room);
+    if(keys.length){
+      const res=await supabaseClient.from('room_states').select('room_code,state').in('room_code',keys);
+      if(gen!==realtimeGen)return;
+      if(res.error)throw res.error;
+      let changed=false;(res.data||[]).forEach(r=>{changed=applyPrivateRow(room,r.room_code,r.state)||changed});
+      if(changed){saveLocal();render()}
+      privateChannel=supabaseClient.channel(`room-private-${room}-${state.session?.id}`).on('postgres_changes',{event:'*',schema:'public',table:'room_states',filter:`room_code=in.(${keys.join(',')})`},payload=>{
+        if(!payload.new||room!==state.roomCode)return;
+        if(applyPrivateRow(room,payload.new.room_code,payload.new.state)){saveLocal();render()}
+      }).subscribe();
+    }
   }catch(err){console.warn('Supabase sync unavailable',err);setSync('Lỗi cấu hình','')}
 }
 function getPlayers(){return players.map(p=>({...p,name:state.playerNames[p.id]||p.name}))}
@@ -180,7 +220,10 @@ function initAuth(){
     document.getElementById('pinHelp').hidden=true;document.getElementById('authPin').value='';
     // Vào phòng khác thì bỏ dữ liệu của phòng cũ để không mang sang phòng mới.
     if(room!==state.roomCode)state={...freshState(),filter:state.filter,viewer:state.viewer};
-    state.roomCode=room;state.session={id:account.id,role:account.id==='gm'?'gm':'player'};state.viewer=account.id==='gm'?state.viewer:account.id;state.gmMode=account.id==='gm';
+    state.roomCode=room;state.session={id:account.id,role:account.id==='gm'?'gm':'player'};
+    // Máy dùng chung: người chơi đăng nhập thì bỏ phiếu của người khác còn sót trên máy.
+    if(account.id!=='gm'){state.forms={[account.id]:state.forms?.[account.id]||{}};state.answers={[account.id]:state.answers?.[account.id]||''}}
+    state.viewer=account.id==='gm'?state.viewer:account.id;state.gmMode=account.id==='gm';
     // Chỉ lưu trên máy; initRealtime lấy trạng thái phòng từ server trước, không đẩy đè lên.
     saveLocal();applySession();render();initRealtime();
   };
@@ -229,23 +272,49 @@ function openCard(id){
   document.getElementById('revealInDialog')?.addEventListener('click',()=>{state.opened[id]=true;saveState();document.getElementById('cardDialog').close();render();openCard(id)});
 }
 
+const formQuestionsA=['Người chết trong Miếu Tro là ai? Vì sao hắn chết trước khi bị thiêu?','Hạc Văn Thịnh chết ở đâu và bằng cơ chế nào?','Ai đã gài chốt hãm cửa xả ngoài? Chiếc chuông bị phá ra sao để tạo khoảng lặng?','Vai trò thật của Thẩm Độ trong đêm biến cố 13 năm trước là gì?','Lễ Trả Tro thật sự là gì? Bóng trong chiếc đèn đen là ai — và điều người đó thật sự muốn nhất là gì?'];
+const formChoicesB=['GIAO NỘP: Công khai tội của Hạc Văn Thịnh và đưa Hạ Vũ ra trước pháp luật; bốn mắt xích che đậy năm xưa có thể vẫn tiếp tục im lặng.','CHE GIẤU: Công khai tội của Hạc Văn Thịnh, trả lại tên thật cho nạn nhân cũ, nhưng giữ kín hành động của Hạ Vũ trong bóng đêm.','PHÁN XÉT: Trải phẳng toàn bộ hồ sơ ra trước công luận — Hạc Văn Thịnh, Hạ Vũ, Lâm Tích, Bạch Sa, Ninh An và Thẩm Độ đều phải đối diện phần trách nhiệm của chính mình.'];
+// Chủ phiếu đang hiện: người chơi luôn là chính mình; GM chọn xem phiếu của từng người.
+function formOwner(){if(isGM())return state.formsViewing||'kieunhien';if(state.session?.role==='player')return state.session.id;return null}
+function playerName(pid){return getPlayers().find(p=>p.id===pid)?.name||pid}
+// Lưu phiếu của chính người chơi: ghi máy này + bản ghi riêng trên server (không đụng phần chung của phòng).
+function savePrivateForm(pid,patch,msg){
+  state.forms[pid]={...(state.forms[pid]||{}),...patch};
+  saveLocal();markSaved();pushPrivate(formRowKey(state.roomCode,pid),state.forms[pid]);toast(msg);
+}
 function renderForms(active='a'){
   document.querySelectorAll('.form-tab').forEach(b=>b.classList.toggle('active',b.dataset.form===active)); const area=document.getElementById('formArea');
+  const owner=formOwner();
+  if(!owner){area.innerHTML='<div class="form-panel muted">Đăng nhập để điền phiếu.</div>';return}
+  const gm=isGM(); const ro=gm?'readonly':''; const dis=gm?'disabled':'';
+  const f=state.forms[owner]||{}; const a=f.a||{}; const pnl=f.pnl||{}; const name=escapeHtml(playerName(owner));
+  const head=gm
+    ?`<div class="form-owner"><div class="muted">GM đang xem phiếu của <strong>${name}</strong></div><div class="pnl-select">${getPlayers().map(p=>`<button data-form-player="${p.id}" class="${owner===p.id?'active':''}">${escapeHtml(p.name)}</button>`).join('')}</div></div>`
+    :`<p class="form-privacy">🔒 Phiếu riêng của ${name}. Chỉ bạn và GM xem được.</p>`;
+  let body='';
   if(active==='a'){
-    const qs=['Người chết trong Miếu Tro là ai? Vì sao hắn chết trước khi bị thiêu?','Hạc Văn Thịnh chết ở đâu và bằng cơ chế nào?','Ai đã gài chốt hãm cửa xả ngoài? Chiếc chuông bị phá ra sao để tạo khoảng lặng?','Vai trò thật của Thẩm Độ trong đêm biến cố 13 năm trước là gì?','Lễ Trả Tro thật sự là gì? Bóng trong chiếc đèn đen là ai — và điều người đó thật sự muốn nhất là gì?'];
-    area.innerHTML=`<div class="form-panel"><div class="form-head"><h3>Phiếu A — Khôi phục vụ án</h3><span class="muted">Cả nhóm thống nhất · 4 phút</span></div>${qs.map((q,i)=>`<div class="question"><label>${i+1}. ${q}</label><textarea data-a="${i}" rows="2">${escapeHtml(state.formA[i]||'')}</textarea></div>`).join('')}<label class="choice"><input type="checkbox" id="callHami" ${state.formA.callHami?'checked':''}/> Chốt bắt buộc: gọi tên thật “Hạ Miên”</label><button class="primary save-form" id="saveFormA">Lưu Phiếu A</button></div>`;
-    document.getElementById('saveFormA').onclick=()=>{document.querySelectorAll('[data-a]').forEach(x=>state.formA[x.dataset.a]=x.value);state.formA.callHami=document.getElementById('callHami').checked;saveState();toast('Đã lưu Phiếu A');};
+    body=`<div class="form-panel" data-form-owner="${owner}"><div class="form-head"><h3>Phiếu A — Khôi phục vụ án</h3><span class="muted">Mỗi người tự điền · 4 phút</span></div>${formQuestionsA.map((q,i)=>`<div class="question"><label>${i+1}. ${q}</label><textarea data-a="${i}" rows="2" ${ro}>${escapeHtml(a[i]||'')}</textarea></div>`).join('')}<label class="choice"><input type="checkbox" id="callHami" ${a.callHami?'checked':''} ${dis}/> Chốt bắt buộc: gọi tên thật “Hạ Miên”</label>${gm?'':'<button class="primary save-form" id="saveFormA">Lưu Phiếu A</button>'}</div>`;
   } else if(active==='b'){
-    area.innerHTML=`<div class="form-panel"><div class="form-head"><h3>Phiếu B — Quyết định của những người ở lại</h3><span class="muted">Cả bàn chọn 1 hướng · 3 phút</span></div><div class="choice-row">${['GIAO NỘP: Công khai tội của Hạc Văn Thịnh và đưa Hạ Vũ ra trước pháp luật; bốn mắt xích che đậy năm xưa có thể vẫn tiếp tục im lặng.','CHE GIẤU: Công khai tội của Hạc Văn Thịnh, trả lại tên thật cho nạn nhân cũ, nhưng giữ kín hành động của Hạ Vũ trong bóng đêm.','PHÁN XÉT: Trải phẳng toàn bộ hồ sơ ra trước công luận — Hạc Văn Thịnh, Hạ Vũ, Lâm Tích, Bạch Sa, Ninh An và Thẩm Độ đều phải đối diện phần trách nhiệm của chính mình.'].map((x,i)=>`<label class="choice"><input type="radio" name="choiceB" value="${i+1}" ${state.formB==i+1?'checked':''}/> ${i+1} — ${x}</label>`).join('')}</div><button class="primary save-form" id="saveFormB">Lưu quyết định</button></div>`;
-    document.getElementById('saveFormB').onclick=()=>{state.formB=document.querySelector('input[name=choiceB]:checked')?.value||'';saveState();toast('Đã lưu Phiếu B');};
+    body=`<div class="form-panel" data-form-owner="${owner}"><div class="form-head"><h3>Phiếu B — Quyết định của những người ở lại</h3><span class="muted">Mỗi người tự chọn 1 hướng · 3 phút</span></div><div class="choice-row">${formChoicesB.map((x,i)=>`<label class="choice"><input type="radio" name="choiceB" value="${i+1}" ${f.b==i+1?'checked':''} ${dis}/> ${i+1} — ${x}</label>`).join('')}</div>${gm?'':'<button class="primary save-form" id="saveFormB">Lưu quyết định</button>'}</div>`;
   } else {
-    area.innerHTML=`<div class="form-panel"><div class="form-head"><h3>Phiếu năng lực</h3><span class="muted">6 người × 5 vòng</span></div><div class="pnl-select">${getPlayers().map(p=>`<button data-pnl="${p.id}" class="${(state.pnl.player||'kieunhien')===p.id?'active':''}">${escapeHtml(p.name)}</button>`).join('')}</div><div id="pnlBox"></div></div>`;
-    area.querySelectorAll('[data-pnl]').forEach(b=>b.onclick=()=>{state.pnl.player=b.dataset.pnl;saveState();renderForms('pnl')}); renderPnlBox();
+    const answer=state.answers[owner]||'';
+    body=`<div class="form-panel" data-form-owner="${owner}"><div class="form-head"><h3>Phiếu năng lực</h3><span class="muted">${gm?'GM trả kết quả kín cho từng người':'Gửi câu hỏi cho GM · 5 vòng'}</span></div><div class="pnl-box"><label>Vòng hiện tại<textarea id="pnlRound" placeholder="Vòng 1 / Vòng 2…" ${ro}>${escapeHtml(pnl.round||'')}</textarea></label><label>Mục tiêu / Cặp / Mẫu tro<textarea id="pnlGoal" placeholder="Ghi mục tiêu kín…" ${ro}>${escapeHtml(pnl.goal||'')}</textarea></label><label>Câu hỏi cụ thể<textarea id="pnlQuestion" placeholder="Câu hỏi muốn đem về bàn…" ${ro}>${escapeHtml(pnl.question||'')}</textarea></label><label>GM trả kết quả kín<textarea id="pnlAnswer" placeholder="${gm?'GM điền kết quả cho người này…':'GM chưa trả kết quả.'}" ${gm?'':'readonly'}>${escapeHtml(answer)}</textarea></label></div>${gm?`<button class="primary save-form" id="savePnlAnswer">Gửi kết quả cho ${name}</button>`:'<button class="primary save-form" id="savePnl">Lưu Phiếu năng lực</button>'}</div>`;
   }
+  area.innerHTML=head+body;
+  area.querySelectorAll('[data-form-player]').forEach(b=>b.onclick=()=>{state.formsViewing=b.dataset.formPlayer;saveLocal();renderForms(active)});
+  const me=state.session?.id;
+  document.getElementById('saveFormA')?.addEventListener('click',()=>{const next={};document.querySelectorAll('[data-a]').forEach(x=>next[x.dataset.a]=x.value);next.callHami=document.getElementById('callHami').checked;savePrivateForm(me,{a:next},'Đã lưu Phiếu A')});
+  document.getElementById('saveFormB')?.addEventListener('click',()=>savePrivateForm(me,{b:document.querySelector('input[name=choiceB]:checked')?.value||''},'Đã lưu Phiếu B'));
+  document.getElementById('savePnl')?.addEventListener('click',()=>savePrivateForm(me,{pnl:{round:document.getElementById('pnlRound').value,goal:document.getElementById('pnlGoal').value,question:document.getElementById('pnlQuestion').value}},'Đã lưu PNL'));
+  document.getElementById('savePnlAnswer')?.addEventListener('click',()=>{
+    const v=document.getElementById('pnlAnswer').value; state.answers[owner]=v;
+    saveLocal();markSaved();pushPrivate(answerRowKey(state.roomCode,owner),{answer:v});toast(`Đã gửi kết quả cho ${playerName(owner)}`);
+  });
 }
-function renderPnlBox(){const box=document.getElementById('pnlBox');if(!box)return;const pid=state.pnl.player||'kieunhien';const val=state.pnl[pid]||{};box.innerHTML=`<div class="pnl-box"><label>Vòng hiện tại<textarea id="pnlRound" placeholder="Vòng 1 / Vòng 2…">${escapeHtml(val.round||'')}</textarea></label><label>Mục tiêu / Cặp / Mẫu tro<textarea id="pnlGoal" placeholder="Ghi mục tiêu kín…">${escapeHtml(val.goal||'')}</textarea></label><label>Câu hỏi cụ thể<textarea id="pnlQuestion" placeholder="Câu hỏi muốn đem về bàn…">${escapeHtml(val.question||'')}</textarea></label><label>GM trả kết quả kín<textarea id="pnlAnswer" placeholder="GM điền sau khi trả kết quả…">${escapeHtml(val.answer||'')}</textarea></label></div><button class="primary save-form" id="savePnl">Lưu Phiếu năng lực</button>`;document.getElementById('savePnl').onclick=()=>{state.pnl[pid]={round:document.getElementById('pnlRound').value,goal:document.getElementById('pnlGoal').value,question:document.getElementById('pnlQuestion').value,answer:document.getElementById('pnlAnswer').value};saveState();toast('Đã lưu PNL');}}
 
-function render(){renderSidebar();renderStats();renderCards();renderNotes();renderForms(window.activeForm||'a');}
+function render(){renderSidebar();renderStats();renderCards();renderNotes();
+  // Đang gõ trong khu phiếu thì không vẽ lại, để cập nhật từ máy khác không xoá chữ (KI-10).
+  if(!document.activeElement?.closest?.('#formArea'))renderForms(window.activeForm||'a');}
 function escapeHtml(s=''){return String(s).replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]))}
 function toast(msg){const old=document.querySelector('.toast');old?.remove();const t=document.createElement('div');t.className='toast';t.textContent=msg;document.body.append(t);setTimeout(()=>t.remove(),2200)}
 

@@ -105,13 +105,14 @@ Trạng thái: ✅ đã có · ⚠️ có nhưng lệch (xem KI ở [09](09-van-
 
 | Mã | Yêu cầu | TT |
 |----|---------|----|
-| FR-FORM-01 | Có 3 tab: Phiếu A, Phiếu B, Phiếu năng lực. Tab đang chọn được giữ khi giao diện vẽ lại, nhưng không được lưu. | ✅ |
-| FR-FORM-02 | Phiếu A có 5 ô văn bản theo câu hỏi trong [02 §6](02-noi-dung-tro-choi.md) và ô "gọi tên thật Hạ Miên". Nút "Lưu Phiếu A" lưu tất cả. | ✅ |
-| FR-FORM-03 | Phiếu B có 3 lựa chọn (chọn một). Nút "Lưu quyết định" lưu giá trị 1–3, hoặc chuỗi rỗng nếu chưa chọn. | ✅ |
-| FR-FORM-04 | PNL có 6 nút chọn nhân vật (mặc định Kiều Nhiên) và 4 ô văn bản; nút lưu ghi đè bản ghi của nhân vật đó. | ✅ |
-| FR-FORM-05 | Ô "GM trả kết quả kín" của PNL **PHẢI** chỉ GM và chính nhân vật đó thấy. | ⏳ KI-13 |
+| FR-FORM-01 | Có 3 tab: Phiếu A, Phiếu B, Phiếu năng lực. Tab đang chọn được giữ khi giao diện vẽ lại, nhưng không được lưu. **Mỗi người chơi có bộ 3 phiếu riêng**; chưa đăng nhập thì không điền được. | ✅ |
+| FR-FORM-02 | Phiếu A (của chính người chơi) có 5 ô văn bản theo câu hỏi trong [02 §6](02-noi-dung-tro-choi.md) và ô "gọi tên thật Hạ Miên". Nút "Lưu Phiếu A" lưu vào `forms[<mình>].a`. | ✅ |
+| FR-FORM-03 | Phiếu B (của chính người chơi) có 3 lựa chọn (chọn một). Nút "Lưu quyết định" lưu `forms[<mình>].b` = 1–3, hoặc chuỗi rỗng nếu chưa chọn. | ✅ |
+| FR-FORM-04 | PNL của người chơi có 3 ô: Vòng hiện tại, Mục tiêu, Câu hỏi. Nút "Lưu Phiếu năng lực" ghi đè `forms[<mình>].pnl`. | ✅ |
+| FR-FORM-05 | **Phiếu kín:** người chơi chỉ thấy và sửa phiếu của chính mình. Không thấy phiếu A, B, PNL hay kết quả GM của người khác, kể cả trên máy dùng chung (đăng nhập thì bỏ phiếu của người khác còn sót trên máy). Ô "GM trả kết quả kín" chỉ đọc với người chơi. | ✅ (đã sửa KI-13) |
 | FR-FORM-06 | Lưu phiếu thì hiện thông báo ("Đã lưu Phiếu A", "Đã lưu Phiếu B", "Đã lưu PNL"). | ✅ |
-| FR-FORM-07 | Nội dung đang gõ **KHÔNG ĐƯỢC** mất khi thiết bị khác cập nhật. | ⏳ KI-10 |
+| FR-FORM-08 | GM có dãy nút chọn người chơi để xem phiếu của từng người. Phiếu A, B và 3 ô đầu của PNL là chỉ đọc; GM chỉ điền ô "GM trả kết quả kín" rồi bấm "Gửi kết quả cho <tên>", lưu vào `answers[<id>]`. | ✅ |
+| FR-FORM-07 | Nội dung đang gõ **KHÔNG ĐƯỢC** mất khi thiết bị khác cập nhật: khi đang gõ trong khu phiếu, app không vẽ lại khu phiếu. | ✅ (đã sửa KI-10) |
 
 ## IO — Xuất, in, lưu
 
@@ -133,6 +134,7 @@ Trạng thái: ✅ đã có · ⚠️ có nhưng lệch (xem KI ở [09](09-van-
 | FR-SYNC-04 | Mọi thay đổi trạng thái chung đều đẩy lên server (upsert theo `room_code`). | ✅ |
 | FR-SYNC-05 | Khi nhận thay đổi từ server, thiết bị cập nhật và vẽ lại giao diện, nhưng giữ nguyên `session`, `viewer`, `gmMode` của chính mình. | ✅ |
 | FR-SYNC-06 | Nhãn trạng thái mạng hiện một trong các giá trị: Chưa nối mạng / Đang đồng bộ… / Đã đồng bộ / Đã nối mạng / Lỗi đồng bộ / Lỗi kênh mạng / Lỗi cấu hình (chi tiết ở [06 §4](06-kien-truc-va-dong-bo.md)). | ✅ |
+| FR-SYNC-08 | Phiếu không nằm trong bản ghi chung của phòng. Mỗi người chơi có bản ghi `<phòng>:p:<id>` (phiếu, do người đó ghi) và `<phòng>:gm:<id>` (kết quả GM trả, do GM ghi). Máy người chơi chỉ tải và theo dõi 2 bản ghi của mình; máy GM tải và theo dõi cả 12. | ✅ |
 | FR-SYNC-07 | Không có cấu hình hoặc không có mạng thì app vẫn chạy cục bộ đầy đủ. | ✅ |
 
 ## NAV — Điều hướng trên điện thoại dọc (≤760px)

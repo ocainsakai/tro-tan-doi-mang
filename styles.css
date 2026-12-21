@@ -31,6 +31,14 @@ body,button,input,textarea{font-family:'Momo Trust Sans',Inter,ui-sans-serif,sys
 .notes-list .empty{padding:24px}
 .round-name{white-space:nowrap}
 
+/* ===== Phiếu kín theo từng người chơi ===== */
+.form-privacy{margin:0 0 12px;padding:10px 12px;border:1px solid #4a3732;border-radius:10px;background:#211a19;color:#d9c4ac;font-size:13px}
+.form-owner{margin-bottom:12px}
+.form-owner .muted{margin-bottom:8px}
+.form-owner strong{color:var(--ink)}
+.form-panel textarea[readonly],.form-panel input:disabled{opacity:.8;cursor:default}
+.form-panel textarea[readonly]{background:#1b1514}
+
 /* Chỉ dùng trên điện thoại */
 .drawer-head,.drawer-backdrop,.bottom-nav{display:none}
 .drawer-actions:empty{display:none}

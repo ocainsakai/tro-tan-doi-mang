@@ -184,7 +184,7 @@ step('tôi điền Phiếu A câu {int} là {string}', async (_c, page, n: numbe
 step('tôi đánh dấu gọi tên thật Hạ Miên', async (_c, page) => { await reveal(page, '#callHami'); await page.check('#callHami'); });                  // W16
 step('tôi bấm nút lưu phiếu', async (_c, page) => click(page, '#formArea .save-form')); // W17
 step('tôi chọn hướng {int} ở Phiếu B', async (_c, page, n: number) => { const sel = `input[name=choiceB][value="${n}"]`; await reveal(page, sel); await page.check(sel); }); // W18
-step('tôi chọn nhân vật PNL {string}', async (_c, page, id: string) => click(page, `[data-pnl="${id}"]`));   // W19
+step('tôi chọn xem phiếu của người chơi {string}', async (_c, page, id: string) => click(page, `[data-form-player="${id}"]`)); // W19 (GM)
 const PNL: Record<string, string> = { round: '#pnlRound', goal: '#pnlGoal', question: '#pnlQuestion', answer: '#pnlAnswer' };
 step('tôi điền PNL ô {string} là {string}', async (_c, page, f: string, s: string) => fill(page, PNL[f], s)); // W20
 step('tôi bấm Đăng xuất', async (_c, page) => click(page, '#logoutBtn')); // W21
@@ -414,3 +414,22 @@ step('khu {string} đang hiển thị', async (_c, page, s: string) =>          
 step('khu {string} bị ẩn', async (_c, page, s: string) =>                                                 // T94b
   expect(page.locator(`.content [data-panel="${navKey(s)}"]`)).toBeHidden());
 step('ngăn Thêm hiện tên {string}', async (_c, page, s: string) => expect(page.locator('#drawerWho')).toHaveText(s)); // T95
+
+// ======================= 5. Phiếu kín theo từng người chơi =======================
+step('trên server có bản ghi {string}:', async (ctx, _p, key: string, json: string) => {                // G19
+  ctx.server.rooms[key] = JSON.parse(json);
+});
+step('không có nút lưu phiếu', async (_c, page) => expect(page.locator('#formArea .save-form')).toHaveCount(0)); // T96
+step('Phiếu A câu {int} không sửa được', async (_c, page, n: number) =>                                  // T97
+  expect(page.locator(`textarea[data-a="${n - 1}"]`)).toHaveAttribute('readonly', ''));
+step('khu phiếu đang hiện phiếu của {string}', async (_c, page, id: string) =>                          // T98
+  expect(page.locator('#formArea [data-form-owner]')).toHaveAttribute('data-form-owner', id));
+step('máy này không lưu phiếu của {string}', async (_c, page, id: string) => {                           // T99
+  const ls = await readLS(page);
+  expect(ls.forms?.[id], `forms.${id}`).toBeUndefined();
+  expect(ls.answers?.[id], `answers.${id}`).toBeUndefined();
+});
+step('ô PNL {string} có chữ {string}', async (_c, page, f: string, v: string) =>                         // T100
+  expect(page.locator(PNL[f])).toHaveValue(v));
+step('khu phiếu không có nút chọn người chơi', async (_c, page) =>                                       // T101
+  expect(page.locator('#formArea [data-form-player]')).toHaveCount(0));

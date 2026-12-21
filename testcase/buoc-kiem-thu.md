@@ -44,6 +44,7 @@ Từ khóa `And` và `But` dùng lại câu của bước đứng trước. Mộ
 | G16 | `server giả lập trì hoãn phát sự kiện {số} ms` | Server giả lập vẫn lưu upsert ngay, nhưng chờ đủ số ms rồi mới phát `postgres_changes` cho các kênh. Dùng để tái hiện ghi đè đồng thời. |
 | G17 | `server giả lập hết lỗi` | Tắt mọi cờ lỗi của G14. |
 | G18 | `máy này đang lưu chuỗi thô:` + khối văn bản | `addInitScript` ghi LS đúng bằng chuỗi đó (không parse, không trộn), để giả lập dữ liệu bị hỏng. |
+| G19 | `trên server có bản ghi {chuỗi}:` + khối JSON | Server giả lập: `rooms[khoá] = JSON` đúng nguyên văn, không trộn mặc định. Dùng cho bản ghi phiếu riêng `<phòng>:p:<id>` và `<phòng>:gm:<id>`. |
 | G13 | `hàm in và clipboard được theo dõi` | `addInitScript`: thay `window.print` bằng hàm đếm số lần gọi (`window.__printCalls`); thay `navigator.clipboard.writeText` bằng hàm lưu chuỗi vào `window.__clipboard`. |
 
 ## 2. Thao tác (thường dùng với When)
@@ -68,7 +69,7 @@ Từ khóa `And` và `But` dùng lại câu của bước đứng trước. Mộ
 | W16 | `tôi đánh dấu gọi tên thật Hạ Miên` | Tích `#callHami`. |
 | W17 | `tôi bấm nút lưu phiếu` | Bấm `#formArea .save-form`. |
 | W18 | `tôi chọn hướng {số} ở Phiếu B` | Tích `input[name=choiceB][value="n"]`. |
-| W19 | `tôi chọn nhân vật PNL {chuỗi}` | Bấm `[data-pnl="id"]`. |
+| W19 | `tôi chọn xem phiếu của người chơi {chuỗi}` | GM: bấm `[data-form-player="id"]` trong khu phiếu. Người chơi không có các nút này. |
 | W20 | `tôi điền PNL ô {chuỗi} là {chuỗi}` | Ô `round` / `goal` / `question` / `answer` tương ứng `#pnlRound` / `#pnlGoal` / `#pnlQuestion` / `#pnlAnswer`. |
 | W21 | `tôi bấm Đăng xuất` | Bấm `#logoutBtn`. |
 | W22 | `tôi bấm Xuất trạng thái` | Chờ sự kiện `download`, bấm `#exportBtn`, rồi lưu file tải về để kiểm. |
@@ -162,6 +163,12 @@ Từ khóa `And` và `But` dùng lại câu của bước đứng trước. Mộ
 | T94 | `khu {chuỗi} đang hiển thị` | `.content [data-panel=…]` (bảng ở W32) hiển thị. |
 | T94b | `khu {chuỗi} bị ẩn` | Như T94 nhưng không hiển thị. |
 | T95 | `ngăn Thêm hiện tên {chuỗi}` | `#drawerWho` có chữ đúng bằng chuỗi. |
+| T96 | `không có nút lưu phiếu` | Không có `#formArea .save-form` (GM xem phiếu A/B của người chơi). |
+| T97 | `Phiếu A câu {số} không sửa được` | `textarea[data-a=n-1]` có thuộc tính `readonly`. |
+| T98 | `khu phiếu đang hiện phiếu của {chuỗi}` | `#formArea [data-form-owner]` có giá trị bằng id. |
+| T99 | `máy này không lưu phiếu của {chuỗi}` | Trong LS, `forms[id]` và `answers[id]` đều không có. |
+| T100 | `ô PNL {chuỗi} có chữ {chuỗi}` | Ô theo bảng W20 có value bằng chuỗi. |
+| T101 | `khu phiếu không có nút chọn người chơi` | Không có `#formArea [data-form-player]`. |
 | T83 | `trang có thuộc tính ngôn ngữ {chuỗi}` | `document.documentElement.lang`. |
 | T84 | `tiêu đề tab là {chuỗi}` | `document.title`. |
 | T85 | `lưới thẻ hiển thị {số} cột` | Đếm số giá trị `offsetLeft` khác nhau của các thẻ trên lưới. |

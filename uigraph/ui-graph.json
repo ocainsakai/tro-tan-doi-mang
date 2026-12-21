@@ -1,7 +1,7 @@
 {
   "meta": {
     "app": "Tro tàn trả mạng — Bàn thẻ manh mối",
-    "version": "2026-12-22",
+    "version": "2026-12-22b",
     "primaryViewport": {
       "name": "phone-portrait",
       "width": 390,
@@ -107,25 +107,30 @@
       "scope": "room",
       "persist": "localStorage + server"
     },
-    "formA": {
-      "type": "object",
-      "scope": "room",
-      "persist": "localStorage + server"
-    },
-    "formB": {
-      "type": "''|'1'|'2'|'3'",
-      "scope": "room",
-      "persist": "localStorage + server"
-    },
-    "pnl": {
-      "type": "object (gồm pnl.player)",
-      "scope": "room",
-      "persist": "localStorage + server"
-    },
     "openDialog": {
       "type": "none|card|players|note",
       "scope": "device",
       "persist": "không"
+    },
+    "forms": {
+      "type": "Record<PlayerId, {a, b, pnl:{round,goal,question}}>",
+      "scope": "private",
+      "persist": "localStorage + bản ghi riêng \"<phòng>:p:<id>\" (chỉ chủ phiếu ghi; chỉ chủ phiếu và GM đọc)"
+    },
+    "answers": {
+      "type": "Record<PlayerId, string>",
+      "scope": "private",
+      "persist": "localStorage + bản ghi riêng \"<phòng>:gm:<id>\" (chỉ GM ghi; chỉ người đó và GM đọc)"
+    },
+    "formsViewing": {
+      "type": "PlayerId",
+      "scope": "device",
+      "persist": "localStorage (GM đang xem phiếu của ai)"
+    },
+    "view": {
+      "type": "cards|forms|notes",
+      "scope": "device",
+      "persist": "không (body.dataset.view)"
     }
   },
   "screens": [
@@ -682,8 +687,10 @@
             "W28"
           ],
           "asserts": [
-            "T56"
-          ]
+            "T56",
+            "T97"
+          ],
+          "note": "GM: readonly"
         },
         {
           "id": "E.formA.callHami",
@@ -692,7 +699,8 @@
           "dynamic": true,
           "steps": [
             "W16"
-          ]
+          ],
+          "note": "GM: disabled"
         },
         {
           "id": "E.formB.choice",
@@ -702,15 +710,24 @@
           "dynamic": true,
           "steps": [
             "W18"
-          ]
+          ],
+          "note": "GM: disabled"
         },
         {
-          "id": "E.pnl.player",
-          "selector": "[data-pnl=\"{id}\"]",
+          "id": "E.form.player",
+          "selector": "[data-form-player=\"{id}\"]",
           "kind": "button",
           "dynamic": true,
           "steps": [
             "W19"
+          ],
+          "roles": [
+            "gm"
+          ],
+          "label": "tên người chơi",
+          "note": "GM chọn xem phiếu của ai (A, B, PNL)",
+          "asserts": [
+            "T101"
           ]
         },
         {
@@ -724,8 +741,10 @@
           "asserts": [
             "T54",
             "T54b",
-            "T55"
-          ]
+            "T55",
+            "T100"
+          ],
+          "note": "Người chơi: round/goal/question sửa được, answer readonly. GM: ngược lại."
         },
         {
           "id": "E.form.save",
@@ -734,7 +753,11 @@
           "dynamic": true,
           "steps": [
             "W17"
-          ]
+          ],
+          "asserts": [
+            "T96"
+          ],
+          "note": "Người chơi: Lưu Phiếu A / Lưu quyết định / Lưu Phiếu năng lực. GM: chỉ có \"Gửi kết quả cho …\" ở PNL."
         },
         {
           "id": "E.nav.item",
@@ -784,6 +807,16 @@
             "T53"
           ],
           "note": "Mới nhất trước; rỗng thì hiện \"Chưa có ghi chú nào.\""
+        },
+        {
+          "id": "E.form.owner",
+          "selector": "#formArea [data-form-owner]",
+          "kind": "region",
+          "dynamic": true,
+          "asserts": [
+            "T98"
+          ],
+          "note": "data-form-owner = chủ phiếu đang hiện"
         }
       ],
       "spec": [
@@ -1111,7 +1144,8 @@
         "roomCode khác ⇒ freshState()",
         "session = {gm}",
         "gmMode = true",
-        "xoá ô PIN"
+        "xoá ô PIN",
+        "kéo phiếu của mọi người chơi (12 bản ghi riêng)"
       ],
       "sync": "pull (initRealtime); chỉ push nếu phòng chưa có",
       "steps": [
@@ -1148,7 +1182,9 @@
         "roomCode khác ⇒ freshState()",
         "session = {player}",
         "gmMode = false",
-        "viewer = session.id"
+        "viewer = session.id",
+        "bỏ phiếu của người khác còn trên máy",
+        "kéo 2 bản ghi riêng của mình"
       ],
       "sync": "pull (initRealtime); không push",
       "steps": [
@@ -1554,10 +1590,10 @@
       },
       "guard": "activeForm = a",
       "effects": [
-        "formA = 5 câu + callHami",
+        "forms[me].a = 5 câu + callHami",
         "toast 'Đã lưu Phiếu A'"
       ],
-      "sync": "push",
+      "sync": "push bản ghi riêng <phòng>:p:<me>",
       "steps": [
         "W15",
         "W16",
@@ -1574,6 +1610,9 @@
       ],
       "ki": [
         "KI-10"
+      ],
+      "roles": [
+        "player"
       ]
     },
     {
@@ -1586,10 +1625,10 @@
       },
       "guard": "activeForm = b",
       "effects": [
-        "formB = '1'|'2'|'3'|''",
+        "forms[me].b = '1'|'2'|'3'|''",
         "toast 'Đã lưu Phiếu B'"
       ],
-      "sync": "push",
+      "sync": "push bản ghi riêng <phòng>:p:<me>",
       "steps": [
         "W18",
         "W17"
@@ -1600,6 +1639,9 @@
       ],
       "spec": [
         "FR-FORM-03"
+      ],
+      "roles": [
+        "player"
       ]
     },
     {
@@ -1607,21 +1649,26 @@
       "from": "S-BOARD",
       "to": "S-BOARD",
       "trigger": {
-        "element": "E.pnl.player",
+        "element": "E.form.player",
         "event": "click"
       },
       "effects": [
-        "pnl.player = id"
+        "formsViewing = id"
       ],
-      "sync": "push",
+      "sync": "none",
       "steps": [
         "W19"
       ],
       "spec": [
-        "FR-FORM-04"
+        "FR-FORM-08"
       ],
-      "ki": [
-        "KI-13"
+      "ki": [],
+      "roles": [
+        "gm"
+      ],
+      "guard": "isGM()",
+      "asserts": [
+        "T98"
       ]
     },
     {
@@ -1632,12 +1679,12 @@
         "element": "E.form.save",
         "event": "click"
       },
-      "guard": "activeForm = pnl",
+      "guard": "activeForm = pnl && role = player",
       "effects": [
-        "pnl[id] = {round, goal, question, answer}",
+        "forms[me].pnl = {round, goal, question}",
         "toast 'Đã lưu PNL'"
       ],
-      "sync": "push",
+      "sync": "push bản ghi riêng <phòng>:p:<me>",
       "steps": [
         "W20",
         "W17"
@@ -1645,7 +1692,6 @@
       "asserts": [
         "T33",
         "T49",
-        "T54",
         "T55"
       ],
       "spec": [
@@ -1654,6 +1700,9 @@
       ],
       "ki": [
         "KI-13"
+      ],
+      "roles": [
+        "player"
       ]
     },
     {
@@ -1727,7 +1776,9 @@
       "trigger": "server phát postgres_changes cho phòng hiện tại",
       "effects": [
         "trộn phần chung, giữ session/viewer/gmMode",
-        "render() toàn bộ"
+        "render() toàn bộ",
+        "bản ghi riêng: cập nhật forms/answers nếu người đang dùng được phép xem",
+        "đang gõ trong khu phiếu thì không vẽ lại khu phiếu (KI-10)"
       ],
       "sync": "pull",
       "steps": [
@@ -1854,6 +1905,40 @@
         "FR-NAV-03",
         "FR-NOTE-01"
       ]
+    },
+    {
+      "id": "TR-33",
+      "from": "S-BOARD",
+      "to": "S-BOARD",
+      "trigger": {
+        "element": "E.form.save",
+        "event": "click"
+      },
+      "roles": [
+        "gm"
+      ],
+      "guard": "activeForm = pnl && isGM()",
+      "effects": [
+        "answers[formsViewing] = text",
+        "toast 'Đã gửi kết quả cho …'"
+      ],
+      "sync": "push bản ghi riêng <phòng>:gm:<id>",
+      "steps": [
+        "W20",
+        "W17"
+      ],
+      "asserts": [
+        "T33",
+        "T49",
+        "T100"
+      ],
+      "spec": [
+        "FR-FORM-05",
+        "FR-FORM-08"
+      ],
+      "ki": [
+        "KI-13"
+      ]
     }
   ],
   "syncMachine": {
@@ -1976,7 +2061,8 @@
       "T87": "chữ trên màn đăng nhập",
       "T88": "nội dung script đã tải",
       "T89": "điện thoại dọc: thẻ đầu tiên trong màn hình đầu (MP-01)",
-      "T90": "điện thoại dọc: vùng bấm ≥ 44×44 (MP-05)"
+      "T90": "điện thoại dọc: vùng bấm ≥ 44×44 (MP-05)",
+      "T99": "máy này không giữ phiếu của người khác (phiếu kín)"
     }
   },
   "portraitFindings": [
@@ -2043,5 +2129,33 @@
       "fixedOn": "2026-12-22",
       "after": "Rule giới hạn thành .player-row .online."
     }
-  ]
+  ],
+  "privateRows": {
+    "description": "Phiếu kín: mỗi người chơi có 2 bản ghi riêng trên bảng room_states, tách khỏi bản ghi chung của phòng.",
+    "rows": [
+      {
+        "key": "<phòng>",
+        "content": "opened, round, playerNames, notes, roomCode",
+        "writers": "mọi máy",
+        "readers": "mọi máy"
+      },
+      {
+        "key": "<phòng>:p:<id>",
+        "content": "{a, b, pnl:{round,goal,question}}",
+        "writers": "người chơi <id>",
+        "readers": "người chơi <id>, GM"
+      },
+      {
+        "key": "<phòng>:gm:<id>",
+        "content": "{answer}",
+        "writers": "GM",
+        "readers": "người chơi <id>, GM"
+      }
+    ],
+    "limitation": "Kín ở tầng ứng dụng: máy người chơi không tải bản ghi của người khác. RLS hiện mở (KI-17) nên ai có key vẫn truy vấn trực tiếp được — cần P3.",
+    "spec": [
+      "FR-SYNC-08",
+      "FR-FORM-05"
+    ]
+  }
 }

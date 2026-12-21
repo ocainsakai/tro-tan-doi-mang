@@ -36,13 +36,19 @@ Feature: Chống chèn mã và rò rỉ thông tin
     Then không có đoạn mã lạ nào được chạy
 
   @NFR-05
-  Scenario: Ghi chú và phiếu chứa HTML không chạy được
-    Given tôi đã đăng nhập là "gm"
+  Scenario: Ghi chú và phiếu chứa HTML không chạy được, kể cả khi GM xem lại
+    Given tôi đã đăng nhập là "havu"
     When tôi thêm ghi chú tiêu đề "<svg onload=window.__xss=1>" nội dung "x"
     And tôi điền Phiếu A câu 1 là "</textarea><img src=x onerror=window.__xss=1>"
     And tôi bấm nút lưu phiếu
     And tôi tải lại trang
     Then không có đoạn mã lạ nào được chạy
+    When tôi bấm Đăng xuất
+    And tôi đăng nhập là "gm"
+    And tôi mở tab phiếu "A"
+    And tôi chọn xem phiếu của người chơi "havu"
+    Then không có đoạn mã lạ nào được chạy
+    And Phiếu A câu 1 đang có chữ "</textarea><img src=x onerror=window.__xss=1>"
 
   @p0 @KI-05
   Scenario: Mã nguồn trang đăng nhập không hiện PIN

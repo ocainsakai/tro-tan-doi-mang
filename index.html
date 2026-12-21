@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tro tàn trả mạng — Bàn thẻ manh mối</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="grain"></div>
+  <section id="authScreen" class="auth-screen">
+    <div class="auth-card">
+      <div class="brand-mark auth-mark">✦</div>
+      <div class="eyebrow">PHÒNG CHƠI 6 NGƯỜI</div>
+      <h1>Tro tàn trả mạng</h1>
+      <p class="muted">Đăng nhập bằng tài khoản nhân vật để nhận đúng thẻ kín của mình.</p>
+      <label>Mã phòng<input id="authRoom" value="TRO-130409" autocomplete="off" /></label>
+      <label>Vai trò / nhân vật<select id="authAccount"></select></label>
+      <label>PIN<input id="authPin" type="password" inputmode="numeric" placeholder="Nhập PIN" autocomplete="off" /></label>
+      <button class="primary wide" id="loginBtn">Vào phòng</button>
+      <button class="ghost wide" id="showPinsBtn">Hiện tài khoản bản thử</button>
+      <div id="pinHelp" class="pin-help" hidden></div>
+      <p class="auth-foot">Bản hiện tại là lớp đăng nhập MVP trên trình duyệt. Khi nối máy chủ, GM có thể đổi PIN và đồng bộ sáu thiết bị.</p>
+    </div>
+  </section>
+  <header class="topbar">
+    <div class="brand-mark">✦</div>
+    <div>
+      <div class="eyebrow">BÀN ĐIỀU PHỐI MANH MỐI</div>
+      <h1>Tro tàn trả mạng</h1>
+    </div>
+    <div class="top-actions">
+      <span id="saveState" class="save-state">Đã lưu cục bộ</span>
+      <span id="syncState" class="sync-state">Chưa nối mạng</span>
+      <span id="sessionLabel" class="session-label"></span>
+      <button class="ghost" id="logoutBtn">Đăng xuất</button>
+      <button class="ghost" id="exportBtn">Xuất trạng thái</button>
+      <button class="ghost" id="printBtn">In thẻ</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <aside class="sidebar">
+      <section class="room-card">
+        <div class="section-kicker">PHÒNG CHƠI</div>
+        <div class="room-code-row"><strong id="roomCode">TRO-130409</strong><button class="icon-btn" id="copyRoom" title="Sao chép mã phòng">⧉</button></div>
+        <label class="switch-row"><input id="gmMode" type="checkbox" checked /><span class="switch"></span><span>Chế độ GM</span></label>
+        <p class="muted">Bản MVP lưu dữ liệu trên trình duyệt này. Phù hợp cho GM điều phối hoặc trình chiếu chung.</p>
+      </section>
+
+      <nav class="round-nav">
+        <div class="section-kicker">TIẾN TRÌNH</div>
+        <button class="round active" data-round="0"><span class="round-dot">⌂</span><span>Tổng quan</span><b id="countAll">35</b></button>
+        <button class="round" data-round="1"><span class="round-dot">I</span><span>Vòng 1 · Tro còn ấm</span><b>8</b></button>
+        <button class="round" data-round="2"><span class="round-dot">II</span><span>Vòng 2 · Chuông thiếu một tiếng</span><b>6</b></button>
+        <button class="round" data-round="3"><span class="round-dot">III</span><span>Hòm phụ 3B &amp; Vòng 3</span><b>8</b></button>
+        <button class="round" data-round="4"><span class="round-dot">IV</span><span>Vòng 4 · Đường tro</span><b>12</b></button>
+        <button class="round" data-round="5"><span class="round-dot">V</span><span>Vòng 5 · Lời đáp cuối</span><b>1</b></button>
+      </nav>
+
+      <section class="players-panel">
+        <div class="section-kicker">6 NGƯỜI CHƠI</div>
+        <div id="playerList"></div>
+        <button class="text-btn" id="editPlayers">＋ Đổi tên người chơi</button>
+      </section>
+
+      <section class="side-note">
+        <strong>Lưu ý đạo cụ</strong>
+        <span>Thẻ kín chỉ trao tận tay. ĐÈN-01 và V5-01 do GM giữ riêng.</span>
+      </section>
+    </aside>
+
+    <section class="content">
+      <div class="hero-row">
+        <div>
+          <div class="section-kicker">BẢNG HIỆN TRƯỜNG</div>
+          <h2 id="viewTitle">Tất cả manh mối</h2>
+          <p id="viewSubtitle" class="muted">Mở thẻ công khai theo tiến trình; thẻ kín chỉ hiện khi GM trao.</p>
+        </div>
+        <div class="hero-controls">
+          <label class="search"><span>⌕</span><input id="searchInput" placeholder="Tìm mã hoặc tên thẻ…" /></label>
+          <button class="primary" id="newNoteBtn">＋ Ghi chú bàn chơi</button>
+        </div>
+      </div>
+
+      <div class="stat-strip">
+        <div><span>Đã mở</span><strong id="openedCount">0</strong></div>
+        <div><span>Công khai</span><strong id="publicCount">0</strong></div>
+        <div><span>Thẻ kín</span><strong id="secretCount">0</strong></div>
+        <div><span>Đang ở</span><strong id="currentRoundLabel">Tổng quan</strong></div>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-filter="all">Tất cả</button>
+        <button class="tab" data-filter="public">Công khai</button>
+        <button class="tab" data-filter="secret">Trao kín</button>
+        <button class="tab" data-filter="gm">GM giữ</button>
+        <button class="tab" data-filter="prop">Đạo cụ</button>
+      </div>
+
+      <div id="cardsGrid" class="cards-grid"></div>
+
+      <section class="forms-section">
+        <div class="section-kicker">BÀN CHỐT VỤ ÁN</div>
+        <div class="form-tabs">
+          <button class="form-tab active" data-form="a">Phiếu A · Khôi phục vụ án</button>
+          <button class="form-tab" data-form="b">Phiếu B · Quyết định</button>
+          <button class="form-tab" data-form="pnl">Phiếu năng lực</button>
+        </div>
+        <div id="formArea"></div>
+      </section>
+    </section>
+  </main>
+
+  <dialog id="cardDialog" class="modal"><div id="dialogContent"></div></dialog>
+  <dialog id="playersDialog" class="modal"><div class="modal-inner"><button class="close" data-close="playersDialog">×</button><h3>Đổi tên người chơi</h3><p class="muted">Tên mặc định lấy theo các nhân vật trong kịch bản.</p><div id="playerEditor"></div><button class="primary wide" id="savePlayers">Lưu tên</button></div></dialog>
+  <dialog id="noteDialog" class="modal"><div class="modal-inner"><button class="close" data-close="noteDialog">×</button><h3>Ghi chú bàn chơi</h3><label>Tiêu đề<input id="noteTitle" placeholder="Ví dụ: Nhóm nghi ngờ Hạ Vũ" /></label><label>Nội dung<textarea id="noteBody" rows="5" placeholder="Ghi nhanh suy luận, thời điểm, người đã nói…"></textarea></label><button class="primary wide" id="saveNote">Lưu ghi chú</button></div></dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

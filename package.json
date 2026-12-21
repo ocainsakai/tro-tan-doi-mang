@@ -1,0 +1,16 @@
+{
+  "name": "tro-tan-tra-mang-web",
+  "private": true,
+  "description": "Bàn thẻ manh mối — kiểm thử tự động bằng Playwright + playwright-bdd",
+  "scripts": {
+    "test": "bddgen && playwright test",
+    "test:smoke": "bddgen && playwright test --grep @smoke",
+    "test:p0": "bddgen && playwright test --grep @p0",
+    "test:report": "playwright show-report",
+    "uigraph": "node tests/uigraph-check.mjs --write"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "playwright-bdd": "^10.0.0"
+  }
+}

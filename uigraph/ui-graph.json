@@ -1,0 +1,2047 @@
+{
+  "meta": {
+    "app": "Tro tàn trả mạng — Bàn thẻ manh mối",
+    "version": "2026-12-22",
+    "primaryViewport": {
+      "name": "phone-portrait",
+      "width": 390,
+      "height": 844,
+      "note": "Ưu tiên số 1. Mọi màn hình, chuyển tiếp và test được thiết kế cho khung này trước."
+    },
+    "secondaryViewports": [
+      {
+        "name": "phone-small",
+        "width": 360,
+        "height": 740
+      },
+      {
+        "name": "tablet",
+        "width": 768,
+        "height": 1024
+      },
+      {
+        "name": "desktop",
+        "width": 1280,
+        "height": 800,
+        "note": "GM điều phối hoặc trình chiếu"
+      }
+    ],
+    "sources": [
+      "index.html",
+      "app.js",
+      "styles.css",
+      "spec/",
+      "testcase/buoc-kiem-thu.md"
+    ],
+    "idConventions": {
+      "S-*": "màn hình hoặc lớp phủ",
+      "D-*": "hộp thoại <dialog>",
+      "O-*": "phần tử nổi tạm thời",
+      "X-*": "hành vi hệ thống (in, tải file, clipboard)",
+      "N-*": "trạng thái mạng (máy trạng thái đồng bộ)",
+      "E.*": "phần tử giao diện",
+      "TR-*": "chuyển tiếp",
+      "MP-*": "phát hiện về bố cục điện thoại dọc",
+      "P-*": "ngăn kéo (drawer) trên điện thoại"
+    }
+  },
+  "roles": {
+    "guest": "Chưa đăng nhập (session = null). Bàn thẻ vẫn render phía sau lớp đăng nhập nhưng mọi thẻ khoá.",
+    "player": "session.role = 'player'. Góc nhìn cố định = session.id.",
+    "gm": "session.role = 'gm' và gmMode = true (gmView()).",
+    "gm-preview": "session.role = 'gm' và gmMode = false: GM xem thử góc nhìn của state.viewer."
+  },
+  "stateVars": {
+    "session": {
+      "type": "null | {id, role}",
+      "scope": "device",
+      "persist": "localStorage"
+    },
+    "gmMode": {
+      "type": "boolean",
+      "scope": "device",
+      "persist": "localStorage"
+    },
+    "viewer": {
+      "type": "PlayerId",
+      "scope": "device",
+      "persist": "localStorage"
+    },
+    "filter": {
+      "type": "all|public|secret|gm|prop",
+      "scope": "device",
+      "persist": "localStorage (chỉ khi có lần lưu khác)"
+    },
+    "query": {
+      "type": "string",
+      "scope": "device",
+      "persist": "không (giá trị ô #searchInput)"
+    },
+    "activeForm": {
+      "type": "a|b|pnl",
+      "scope": "device",
+      "persist": "không (window.activeForm)"
+    },
+    "roomCode": {
+      "type": "string",
+      "scope": "room",
+      "persist": "localStorage + server"
+    },
+    "round": {
+      "type": "0..5",
+      "scope": "room",
+      "persist": "localStorage + server"
+    },
+    "opened": {
+      "type": "Record<CardId,true>",
+      "scope": "room",
+      "persist": "localStorage + server"
+    },
+    "playerNames": {
+      "type": "Record<PlayerId,string>",
+      "scope": "room",
+      "persist": "localStorage + server"
+    },
+    "notes": {
+      "type": "Note[]",
+      "scope": "room",
+      "persist": "localStorage + server"
+    },
+    "formA": {
+      "type": "object",
+      "scope": "room",
+      "persist": "localStorage + server"
+    },
+    "formB": {
+      "type": "''|'1'|'2'|'3'",
+      "scope": "room",
+      "persist": "localStorage + server"
+    },
+    "pnl": {
+      "type": "object (gồm pnl.player)",
+      "scope": "room",
+      "persist": "localStorage + server"
+    },
+    "openDialog": {
+      "type": "none|card|players|note",
+      "scope": "device",
+      "persist": "không"
+    }
+  },
+  "screens": [
+    {
+      "id": "S-BOOT",
+      "name": "Tải trang",
+      "kind": "system",
+      "description": "loadState() → initAuth() → applySession() → render() → initRealtime(). Không có giao diện riêng.",
+      "spec": [
+        "06 §3"
+      ]
+    },
+    {
+      "id": "S-LOGIN",
+      "name": "Màn đăng nhập",
+      "kind": "overlay",
+      "root": "#authScreen",
+      "visibleWhen": "session == null",
+      "roles": [
+        "guest"
+      ],
+      "portrait": {
+        "layout": "Thẻ đăng nhập căn giữa, phủ toàn màn hình; vừa trong một màn hình 390×844, không cần cuộn.",
+        "regions": [
+          {
+            "region": "brand",
+            "selector": ".auth-card .brand-mark"
+          },
+          {
+            "region": "form",
+            "selector": ".auth-card label",
+            "note": "3 ô xếp dọc: Mã phòng, Vai, PIN (bàn phím số)"
+          },
+          {
+            "region": "action",
+            "selector": "#loginBtn",
+            "note": "Nút rộng hết thẻ"
+          }
+        ]
+      },
+      "elements": [
+        {
+          "id": "E.auth.room",
+          "selector": "#authRoom",
+          "kind": "input",
+          "label": "Mã phòng",
+          "default": "TRO-130409",
+          "steps": [
+            "W01"
+          ]
+        },
+        {
+          "id": "E.auth.account",
+          "selector": "#authAccount",
+          "kind": "select",
+          "label": "Vai trò / nhân vật",
+          "options": [
+            "gm",
+            "kieunhien",
+            "havu",
+            "lamtich",
+            "bachsa",
+            "ninan",
+            "thamdo"
+          ],
+          "steps": [
+            "W01"
+          ],
+          "asserts": [
+            "T07"
+          ]
+        },
+        {
+          "id": "E.auth.pin",
+          "selector": "#authPin",
+          "kind": "input",
+          "label": "PIN",
+          "inputmode": "numeric",
+          "steps": [
+            "W01"
+          ],
+          "asserts": [
+            "T05"
+          ]
+        },
+        {
+          "id": "E.auth.login",
+          "selector": "#loginBtn",
+          "kind": "button",
+          "label": "Vào phòng",
+          "steps": [
+            "W01",
+            "W02",
+            "W03"
+          ]
+        },
+        {
+          "id": "E.auth.error",
+          "selector": "#pinHelp",
+          "kind": "text",
+          "label": "Thông báo lỗi PIN",
+          "asserts": [
+            "T03"
+          ]
+        }
+      ],
+      "spec": [
+        "FR-AUTH-01",
+        "FR-AUTH-02",
+        "FR-AUTH-03",
+        "FR-AUTH-09"
+      ]
+    },
+    {
+      "id": "S-BOARD",
+      "name": "Bàn thẻ",
+      "kind": "screen",
+      "root": "main.shell",
+      "visibleWhen": "session != null",
+      "roles": [
+        "player",
+        "gm",
+        "gm-preview"
+      ],
+      "variants": [
+        {
+          "id": "S-BOARD/player",
+          "when": "role = player",
+          "differences": "Ẩn công tắc GM; không thấy thẻ gm và thẻ kín của người khác; thẻ chưa mở bị khoá."
+        },
+        {
+          "id": "S-BOARD/gm",
+          "when": "role = gm",
+          "differences": "Thấy đủ 35 thẻ, nội dung mọi thẻ, công tắc GM."
+        },
+        {
+          "id": "S-BOARD/gm-preview",
+          "when": "role = gm-preview",
+          "differences": "Như player với viewer = state.viewer; vẫn thấy công tắc GM để quay lại."
+        }
+      ],
+      "params": [
+        "round",
+        "filter",
+        "query",
+        "activeForm"
+      ],
+      "portrait": {
+        "layout": "Điện thoại dọc (≤760px): topbar 56px + dãy chip vòng dính dưới topbar; nội dung chia 3 mục (Thẻ · Phiếu · Ghi chú) chuyển bằng thanh dưới cố định; Phòng, Người chơi, Lưu ý, Đăng xuất/Xuất/In nằm trong ngăn \"Thêm\" (P-MORE). Desktop: hiện mọi mục cùng lúc, không có thanh dưới.",
+        "breakpoint": 760,
+        "measured": {
+          "gm": {
+            "pageHeight": 8350,
+            "firstCardY": 334,
+            "cardHeight": 222,
+            "scrollWidth": 390,
+            "tapTargetsUnder44": 0
+          },
+          "player": {
+            "pageHeight": 5867,
+            "firstCardY": 334,
+            "cardHeight": 170,
+            "scrollWidth": 390,
+            "tapTargetsUnder44": 0
+          },
+          "measuredOn": "2026-12-22"
+        },
+        "regions": [
+          {
+            "order": 1,
+            "region": "topbar",
+            "selector": ".topbar",
+            "y": 0,
+            "h": 56,
+            "sticky": true,
+            "note": "Tên app + nhãn mạng. Nhãn lưu và nhãn phiên ẩn (tên người dùng hiện trong ngăn Thêm)."
+          },
+          {
+            "order": 2,
+            "region": "rounds",
+            "selector": ".round-nav",
+            "y": 56,
+            "h": 61,
+            "sticky": true,
+            "note": "6 chip vòng một hàng (ký hiệu + số thẻ), dính dưới topbar."
+          },
+          {
+            "order": 3,
+            "region": "hero",
+            "selector": ".hero-row",
+            "y": 127,
+            "h": 81,
+            "note": "Tên vòng, ô tìm kiếm, nút ghi chú."
+          },
+          {
+            "order": 4,
+            "region": "stats",
+            "selector": ".stat-strip",
+            "y": 218,
+            "h": 51,
+            "note": "4 ô trên một hàng."
+          },
+          {
+            "order": 5,
+            "region": "tabs",
+            "selector": ".tabs",
+            "y": 277,
+            "h": 45,
+            "note": "Cuộn ngang."
+          },
+          {
+            "order": 6,
+            "region": "grid",
+            "selector": "#cardsGrid",
+            "y": 334,
+            "h": 7924,
+            "note": "1 cột. Thẻ đầu tiên trong màn hình đầu."
+          },
+          {
+            "order": 7,
+            "region": "bottom-nav",
+            "selector": ".bottom-nav",
+            "y": 779,
+            "h": 65,
+            "fixed": true,
+            "note": "Thẻ · Phiếu · Ghi chú · Thêm (vùng ngón cái, nút cao 56px)."
+          }
+        ],
+        "panels": [
+          {
+            "panel": "cards",
+            "selector": "[data-panel=\"cards\"]",
+            "contains": [
+              "rounds",
+              "hero",
+              "stats",
+              "tabs",
+              "grid"
+            ]
+          },
+          {
+            "panel": "forms",
+            "selector": "[data-panel=\"forms\"]",
+            "contains": [
+              "Phiếu A",
+              "Phiếu B",
+              "PNL"
+            ]
+          },
+          {
+            "panel": "notes",
+            "selector": "[data-panel=\"notes\"]",
+            "contains": [
+              "nút ＋ Thêm ghi chú",
+              "danh sách ghi chú"
+            ]
+          }
+        ]
+      },
+      "elements": [
+        {
+          "id": "E.top.save",
+          "selector": "#saveState",
+          "kind": "text",
+          "asserts": [
+            "T51"
+          ]
+        },
+        {
+          "id": "E.top.sync",
+          "selector": "#syncState",
+          "kind": "text",
+          "asserts": [
+            "T50"
+          ],
+          "machine": "sync"
+        },
+        {
+          "id": "E.top.session",
+          "selector": "#sessionLabel",
+          "kind": "text",
+          "asserts": [
+            "T04"
+          ]
+        },
+        {
+          "id": "E.top.logout",
+          "selector": "#logoutBtn",
+          "kind": "button",
+          "label": "Đăng xuất",
+          "steps": [
+            "W21"
+          ],
+          "asserts": [
+            "T52",
+            "T52b"
+          ],
+          "portrait": "trong ngăn Thêm (#drawerActions)",
+          "ki": [
+            "KI-12"
+          ],
+          "fixed": "2026-12-22"
+        },
+        {
+          "id": "E.top.export",
+          "selector": "#exportBtn",
+          "kind": "button",
+          "label": "Xuất trạng thái",
+          "steps": [
+            "W22"
+          ],
+          "portrait": "trong ngăn Thêm (#drawerActions)",
+          "ki": [
+            "KI-12"
+          ],
+          "fixed": "2026-12-22"
+        },
+        {
+          "id": "E.top.print",
+          "selector": "#printBtn",
+          "kind": "button",
+          "label": "In thẻ",
+          "steps": [
+            "W23"
+          ],
+          "portrait": "trong ngăn Thêm (#drawerActions)",
+          "ki": [
+            "KI-12"
+          ],
+          "fixed": "2026-12-22"
+        },
+        {
+          "id": "E.room.code",
+          "selector": "#roomCode",
+          "kind": "text",
+          "asserts": [
+            "T47"
+          ],
+          "portrait": "trong ngăn Thêm"
+        },
+        {
+          "id": "E.room.copy",
+          "selector": "#copyRoom",
+          "kind": "button",
+          "label": "⧉",
+          "steps": [
+            "W24"
+          ],
+          "tapSize": [
+            44,
+            44
+          ],
+          "portrait": "trong ngăn Thêm"
+        },
+        {
+          "id": "E.room.gmSwitch",
+          "selector": "#gmMode",
+          "container": ".switch-row",
+          "kind": "toggle",
+          "label": "Chế độ GM",
+          "roles": [
+            "gm",
+            "gm-preview"
+          ],
+          "steps": [
+            "W09",
+            "W10"
+          ],
+          "asserts": [
+            "T40",
+            "T41"
+          ],
+          "portrait": "trong ngăn Thêm"
+        },
+        {
+          "id": "E.round.item",
+          "selector": ".round[data-round=\"{n}\"]",
+          "kind": "button",
+          "param": "n = 0..5",
+          "steps": [
+            "W04"
+          ],
+          "asserts": [
+            "T19",
+            "T45"
+          ],
+          "tapSize": [
+            55,
+            44
+          ]
+        },
+        {
+          "id": "E.player.item",
+          "selector": "#playerList [data-viewer=\"{id}\"]",
+          "kind": "listitem",
+          "param": "id = PlayerId",
+          "steps": [
+            "W11"
+          ],
+          "asserts": [
+            "T48"
+          ],
+          "dynamic": true,
+          "portrait": "trong ngăn Thêm"
+        },
+        {
+          "id": "E.player.edit",
+          "selector": "#editPlayers",
+          "kind": "button",
+          "label": "＋ Đổi tên người chơi",
+          "tapSize": [
+            118,
+            44
+          ],
+          "portrait": "trong ngăn Thêm"
+        },
+        {
+          "id": "E.search",
+          "selector": "#searchInput",
+          "kind": "input",
+          "steps": [
+            "W06"
+          ]
+        },
+        {
+          "id": "E.note.new",
+          "selector": "#newNoteBtn",
+          "kind": "button",
+          "label": "＋ Ghi chú bàn chơi"
+        },
+        {
+          "id": "E.stat.opened",
+          "selector": "#openedCount",
+          "kind": "text",
+          "asserts": [
+            "T42"
+          ]
+        },
+        {
+          "id": "E.stat.public",
+          "selector": "#publicCount",
+          "kind": "text",
+          "asserts": [
+            "T42"
+          ]
+        },
+        {
+          "id": "E.stat.secret",
+          "selector": "#secretCount",
+          "kind": "text",
+          "asserts": [
+            "T42"
+          ]
+        },
+        {
+          "id": "E.stat.round",
+          "selector": "#currentRoundLabel",
+          "kind": "text",
+          "asserts": [
+            "T42"
+          ]
+        },
+        {
+          "id": "E.view.title",
+          "selector": "#viewTitle",
+          "kind": "text",
+          "asserts": [
+            "T43"
+          ]
+        },
+        {
+          "id": "E.view.subtitle",
+          "selector": "#viewSubtitle",
+          "kind": "text",
+          "asserts": [
+            "T44"
+          ]
+        },
+        {
+          "id": "E.tab.item",
+          "selector": ".tab[data-filter=\"{kind}\"]",
+          "kind": "button",
+          "param": "kind = all|public|secret|gm|prop",
+          "steps": [
+            "W05"
+          ],
+          "asserts": [
+            "T46"
+          ],
+          "tapSize": [
+            64,
+            44
+          ]
+        },
+        {
+          "id": "E.card.item",
+          "selector": "#cardsGrid article.card",
+          "kind": "card",
+          "dynamic": true,
+          "asserts": [
+            "T10",
+            "T11",
+            "T12",
+            "T13",
+            "T15",
+            "T16",
+            "T18",
+            "T86"
+          ]
+        },
+        {
+          "id": "E.card.open",
+          "selector": "button.open-btn[data-card=\"{id}\"]",
+          "kind": "button",
+          "label": "Mở thẻ | Xem thẻ",
+          "dynamic": true,
+          "steps": [
+            "W07"
+          ],
+          "asserts": [
+            "T17"
+          ],
+          "tapSize": [
+            71,
+            44
+          ]
+        },
+        {
+          "id": "E.grid.empty",
+          "selector": "#cardsGrid .empty",
+          "kind": "text",
+          "dynamic": true,
+          "asserts": [
+            "T14"
+          ]
+        },
+        {
+          "id": "E.form.tab",
+          "selector": ".form-tab[data-form=\"{f}\"]",
+          "kind": "button",
+          "param": "f = a|b|pnl",
+          "steps": [
+            "W14"
+          ]
+        },
+        {
+          "id": "E.formA.answer",
+          "selector": "textarea[data-a=\"{i}\"]",
+          "kind": "textarea",
+          "param": "i = 0..4",
+          "dynamic": true,
+          "steps": [
+            "W15",
+            "W28"
+          ],
+          "asserts": [
+            "T56"
+          ]
+        },
+        {
+          "id": "E.formA.callHami",
+          "selector": "#callHami",
+          "kind": "checkbox",
+          "dynamic": true,
+          "steps": [
+            "W16"
+          ]
+        },
+        {
+          "id": "E.formB.choice",
+          "selector": "input[name=choiceB][value=\"{n}\"]",
+          "kind": "radio",
+          "param": "n = 1..3",
+          "dynamic": true,
+          "steps": [
+            "W18"
+          ]
+        },
+        {
+          "id": "E.pnl.player",
+          "selector": "[data-pnl=\"{id}\"]",
+          "kind": "button",
+          "dynamic": true,
+          "steps": [
+            "W19"
+          ]
+        },
+        {
+          "id": "E.pnl.field",
+          "selector": "#pnlRound | #pnlGoal | #pnlQuestion | #pnlAnswer",
+          "kind": "textarea",
+          "dynamic": true,
+          "steps": [
+            "W20"
+          ],
+          "asserts": [
+            "T54",
+            "T54b",
+            "T55"
+          ]
+        },
+        {
+          "id": "E.form.save",
+          "selector": "#formArea .save-form",
+          "kind": "button",
+          "dynamic": true,
+          "steps": [
+            "W17"
+          ]
+        },
+        {
+          "id": "E.nav.item",
+          "selector": "#bottomNav [data-view=\"{v}\"]",
+          "kind": "button",
+          "param": "v = cards|forms|notes|more",
+          "label": "Thẻ | Phiếu | Ghi chú | Thêm",
+          "portrait": "chỉ trên điện thoại",
+          "steps": [
+            "W32"
+          ],
+          "asserts": [
+            "T91",
+            "T91b",
+            "T92"
+          ],
+          "tapSize": [
+            94,
+            56
+          ]
+        },
+        {
+          "id": "E.panel",
+          "selector": ".content [data-panel=\"{p}\"]",
+          "kind": "region",
+          "param": "p = cards|forms|notes",
+          "asserts": [
+            "T94",
+            "T94b"
+          ]
+        },
+        {
+          "id": "E.notes.add",
+          "selector": "#addNoteBtn",
+          "kind": "button",
+          "label": "＋ Thêm ghi chú",
+          "steps": [
+            "W31"
+          ]
+        },
+        {
+          "id": "E.notes.list",
+          "selector": "#notesList",
+          "kind": "list",
+          "dynamic": true,
+          "asserts": [
+            "T53"
+          ],
+          "note": "Mới nhất trước; rỗng thì hiện \"Chưa có ghi chú nào.\""
+        }
+      ],
+      "spec": [
+        "FR-ROOM-*",
+        "FR-ROUND-*",
+        "FR-CARD-*",
+        "FR-FILTER-*",
+        "FR-STAT-01",
+        "FR-PLAYER-*",
+        "FR-FORM-*",
+        "FR-NAV-*",
+        "FR-NOTE-03"
+      ]
+    },
+    {
+      "id": "P-MORE",
+      "name": "Ngăn \"Thêm\" (điện thoại)",
+      "kind": "drawer",
+      "root": "#drawer",
+      "visibleWhen": "viewport ≤ 760px && body.drawer-open",
+      "roles": [
+        "player",
+        "gm",
+        "gm-preview"
+      ],
+      "description": "Trên desktop chính phần tử này là thanh bên cố định (sidebar). Trên điện thoại nó trượt từ phải, chứa: Phòng (E.room.*), Người chơi (E.player.*), Lưu ý đạo cụ, và các nút Đăng xuất / Xuất / In được JS chuyển vào #drawerActions.",
+      "portrait": {
+        "layout": "Rộng min(86vw, 340px), phủ nền mờ bên trái; nút × ở góc phải trên; các nút hành động ở cuối ngăn."
+      },
+      "elements": [
+        {
+          "id": "E.drawer.close",
+          "selector": "#drawerClose",
+          "kind": "button",
+          "label": "×",
+          "steps": [
+            "W33"
+          ],
+          "tapSize": [
+            44,
+            44
+          ]
+        },
+        {
+          "id": "E.drawer.backdrop",
+          "selector": "#drawerBackdrop",
+          "kind": "region",
+          "steps": [
+            "W34"
+          ]
+        },
+        {
+          "id": "E.drawer.who",
+          "selector": "#drawerWho",
+          "kind": "text",
+          "asserts": [
+            "T95"
+          ]
+        },
+        {
+          "id": "E.drawer.actions",
+          "selector": "#drawerActions",
+          "kind": "group",
+          "note": "Chứa #logoutBtn, #exportBtn, #printBtn trên điện thoại."
+        }
+      ],
+      "asserts": [
+        "T93",
+        "T93b"
+      ],
+      "spec": [
+        "FR-NAV-02"
+      ]
+    },
+    {
+      "id": "D-CARD",
+      "name": "Cửa sổ chi tiết thẻ",
+      "kind": "dialog",
+      "root": "#cardDialog",
+      "modal": true,
+      "variants": [
+        {
+          "id": "D-CARD/revealed",
+          "when": "gmView() || opened[id]",
+          "shows": "Nội dung thẻ"
+        },
+        {
+          "id": "D-CARD/closed",
+          "when": "!gmView() && !opened[id]",
+          "shows": "Thẻ này đang đóng. GM hãy mở thẻ hoặc trao đúng người chơi."
+        }
+      ],
+      "portrait": {
+        "layout": "Hộp thoại giữa màn hình, rộng gần hết chiều ngang (≈360px); nút × ở góc phải trên, nút Đóng ở cuối."
+      },
+      "elements": [
+        {
+          "id": "E.dlg.code",
+          "selector": "#cardDialog .section-kicker",
+          "kind": "text"
+        },
+        {
+          "id": "E.dlg.meta",
+          "selector": "#cardDialog .detail-meta span",
+          "kind": "text",
+          "asserts": [
+            "T26"
+          ]
+        },
+        {
+          "id": "E.dlg.body",
+          "selector": "#cardDialog .detail-body",
+          "kind": "text",
+          "asserts": [
+            "T22",
+            "T23"
+          ]
+        },
+        {
+          "id": "E.dlg.trigger",
+          "selector": "#cardDialog .detail-note",
+          "kind": "text",
+          "roles": [
+            "gm"
+          ],
+          "asserts": [
+            "T24",
+            "T25"
+          ]
+        },
+        {
+          "id": "E.dlg.close",
+          "selector": "#cardDialog button.ghost[data-close=\"cardDialog\"]",
+          "kind": "button",
+          "label": "Đóng",
+          "steps": [
+            "W08"
+          ]
+        },
+        {
+          "id": "E.dlg.x",
+          "selector": "#cardDialog button.close",
+          "kind": "button",
+          "label": "×"
+        }
+      ],
+      "spec": [
+        "FR-CARD-20",
+        "FR-CARD-21",
+        "FR-CARD-22"
+      ]
+    },
+    {
+      "id": "D-PLAYERS",
+      "name": "Đổi tên người chơi",
+      "kind": "dialog",
+      "root": "#playersDialog",
+      "modal": true,
+      "elements": [
+        {
+          "id": "E.players.input",
+          "selector": "[data-edit-player=\"{id}\"]",
+          "kind": "input",
+          "dynamic": true,
+          "steps": [
+            "W12"
+          ]
+        },
+        {
+          "id": "E.players.save",
+          "selector": "#savePlayers",
+          "kind": "button",
+          "label": "Lưu tên",
+          "steps": [
+            "W12"
+          ]
+        }
+      ],
+      "spec": [
+        "FR-PLAYER-03"
+      ]
+    },
+    {
+      "id": "D-NOTE",
+      "name": "Ghi chú bàn chơi",
+      "kind": "dialog",
+      "root": "#noteDialog",
+      "modal": true,
+      "elements": [
+        {
+          "id": "E.note.title",
+          "selector": "#noteTitle",
+          "kind": "input",
+          "steps": [
+            "W13"
+          ]
+        },
+        {
+          "id": "E.note.body",
+          "selector": "#noteBody",
+          "kind": "textarea",
+          "steps": [
+            "W13"
+          ]
+        },
+        {
+          "id": "E.note.save",
+          "selector": "#saveNote",
+          "kind": "button",
+          "label": "Lưu ghi chú",
+          "steps": [
+            "W13"
+          ]
+        }
+      ],
+      "spec": [
+        "FR-NOTE-01",
+        "FR-NOTE-02"
+      ]
+    },
+    {
+      "id": "O-TOAST",
+      "name": "Thông báo nhanh",
+      "kind": "overlay",
+      "root": ".toast",
+      "dynamic": true,
+      "description": "Tự biến mất sau 2,2 giây.",
+      "asserts": [
+        "T49"
+      ]
+    },
+    {
+      "id": "X-DOWNLOAD",
+      "name": "Tải file trạng thái",
+      "kind": "system",
+      "asserts": [
+        "T70",
+        "T71"
+      ]
+    },
+    {
+      "id": "X-PRINT",
+      "name": "Hộp thoại in của trình duyệt",
+      "kind": "system",
+      "asserts": [
+        "T72"
+      ]
+    },
+    {
+      "id": "X-CLIPBOARD",
+      "name": "Clipboard",
+      "kind": "system",
+      "asserts": [
+        "T73"
+      ]
+    }
+  ],
+  "transitions": [
+    {
+      "id": "TR-01",
+      "from": "S-BOOT",
+      "to": "S-LOGIN",
+      "trigger": "tải trang",
+      "guard": "session == null",
+      "steps": [
+        "W25"
+      ],
+      "asserts": [
+        "T01"
+      ],
+      "spec": [
+        "FR-AUTH-01"
+      ]
+    },
+    {
+      "id": "TR-02",
+      "from": "S-BOOT",
+      "to": "S-BOARD",
+      "trigger": "tải trang",
+      "guard": "session != null",
+      "steps": [
+        "W25"
+      ],
+      "asserts": [
+        "T02"
+      ],
+      "spec": [
+        "FR-AUTH-06"
+      ]
+    },
+    {
+      "id": "TR-03",
+      "from": "S-LOGIN",
+      "to": "S-LOGIN",
+      "trigger": {
+        "element": "E.auth.login",
+        "event": "click"
+      },
+      "guard": "PIN sai",
+      "effects": [
+        "#pinHelp hiện lỗi"
+      ],
+      "sync": "none",
+      "steps": [
+        "W01"
+      ],
+      "asserts": [
+        "T03"
+      ],
+      "spec": [
+        "FR-AUTH-03"
+      ]
+    },
+    {
+      "id": "TR-04",
+      "from": "S-LOGIN",
+      "to": "S-BOARD",
+      "variant": "S-BOARD/gm",
+      "trigger": {
+        "element": "E.auth.login",
+        "event": "click"
+      },
+      "guard": "account = gm && PIN đúng",
+      "effects": [
+        "roomCode khác ⇒ freshState()",
+        "session = {gm}",
+        "gmMode = true",
+        "xoá ô PIN"
+      ],
+      "sync": "pull (initRealtime); chỉ push nếu phòng chưa có",
+      "steps": [
+        "W01",
+        "W02",
+        "W03"
+      ],
+      "asserts": [
+        "T02",
+        "T04",
+        "T40"
+      ],
+      "spec": [
+        "FR-AUTH-04",
+        "FR-AUTH-05",
+        "FR-SYNC-02",
+        "FR-SYNC-03"
+      ],
+      "ki": [
+        "KI-01"
+      ]
+    },
+    {
+      "id": "TR-05",
+      "from": "S-LOGIN",
+      "to": "S-BOARD",
+      "variant": "S-BOARD/player",
+      "trigger": {
+        "element": "E.auth.login",
+        "event": "click"
+      },
+      "guard": "account = player && PIN đúng",
+      "effects": [
+        "roomCode khác ⇒ freshState()",
+        "session = {player}",
+        "gmMode = false",
+        "viewer = session.id"
+      ],
+      "sync": "pull (initRealtime); không push",
+      "steps": [
+        "W01",
+        "W02",
+        "W03"
+      ],
+      "asserts": [
+        "T02",
+        "T04",
+        "T41"
+      ],
+      "spec": [
+        "FR-AUTH-04",
+        "FR-AUTH-05",
+        "FR-SYNC-02"
+      ],
+      "ki": [
+        "KI-01"
+      ]
+    },
+    {
+      "id": "TR-06",
+      "from": "S-BOARD",
+      "to": "S-LOGIN",
+      "trigger": {
+        "element": "E.top.logout",
+        "event": "click"
+      },
+      "effects": [
+        "session = null"
+      ],
+      "sync": "local",
+      "steps": [
+        "W21"
+      ],
+      "asserts": [
+        "T01"
+      ],
+      "spec": [
+        "FR-AUTH-08"
+      ],
+      "portrait": "qua ngăn Thêm",
+      "ki": [
+        "KI-19"
+      ],
+      "alt": "P-MORE → S-LOGIN trên điện thoại"
+    },
+    {
+      "id": "TR-07",
+      "from": "S-BOARD",
+      "to": "S-BOARD",
+      "trigger": {
+        "element": "E.round.item",
+        "event": "click"
+      },
+      "roles": [
+        "gm",
+        "player"
+      ],
+      "effects": [
+        "round = n"
+      ],
+      "sync": "push",
+      "steps": [
+        "W04"
+      ],
+      "asserts": [
+        "T45",
+        "T43",
+        "T44",
+        "T10"
+      ],
+      "spec": [
+        "FR-ROUND-02",
+        "FR-ROUND-04"
+      ],
+      "ki": [
+        "KI-14"
+      ]
+    },
+    {
+      "id": "TR-08",
+      "from": "S-BOARD",
+      "to": "S-BOARD",
+      "trigger": {
+        "element": "E.tab.item",
+        "event": "click"
+      },
+      "effects": [
+        "filter = kind"
+      ],
+      "sync": "none",
+      "steps": [
+        "W05"
+      ],
+      "asserts": [
+        "T46",
+        "T10"
+      ],
+      "spec": [
+        "FR-FILTER-01",
+        "FR-FILTER-02"
+      ],
+      "ki": [
+        "KI-20"
+      ]
+    },
+    {
+      "id": "TR-09",
+      "from": "S-BOARD",
+      "to": "S-BOARD",
+      "trigger": {
+        "element": "E.search",
+        "event": "input"
+      },
+      "effects": [
+        "query = text"
+      ],
+      "sync": "none",
+      "steps": [
+        "W06"
+      ],
+      "asserts": [
+        "T13",
+        "T14"
+      ],
+      "spec": [
+        "FR-FILTER-03"
+      ]
+    },
+    {
+      "id": "TR-10",
+      "from": "S-BOARD",
+      "to": "S-BOARD",
+      "trigger": {
+        "element": "E.room.gmSwitch",
+        "event": "change"
+      },
+      "roles": [
+        "gm",
+        "gm-preview"
+      ],
+      "guard": "isGM()",
+      "effects": [
+        "gmMode = checked"
+      ],
+      "sync": "local",
+      "steps": [
+        "W09",
+        "W10"
+      ],
+      "asserts": [
+        "T10",
+        "T40",
+        "T41"
+      ],
+      "spec": [
+        "FR-ROOM-03"
+      ],
+      "ki": [
+        "KI-02"
+      ],
+      "portrait": "qua ngăn Thêm"
+    },
+    {
+      "id": "TR-11",
+      "from": "S-BOARD",
+      "to": "S-BOARD",
+      "trigger": {
+        "element": "E.player.item",
+        "event": "click"
+      },
+      "roles": [
+        "gm",
+        "gm-preview"
+      ],
+      "guard": "isGM()",
+      "effects": [
+        "viewer = id"
+      ],
+      "sync": "none",
+      "steps": [
+        "W11"
+      ],
+      "asserts": [
+        "T11",
+        "T12"
+      ],
+      "spec": [
+        "FR-PLAYER-02"
+      ],
+      "ki": [
+        "KI-03"
+      ],
+      "portrait": "qua ngăn Thêm"
+    },
+    {
+      "id": "TR-12",
+      "from": "S-BOARD",
+      "to": "D-CARD",
+      "variant": "D-CARD/revealed",
+      "trigger": {
+        "element": "E.card.open",
+        "event": "click"
+      },
+      "roles": [
+        "gm"
+      ],
+      "guard": "!opened[id]",
+      "effects": [
+        "opened[id] = true"
+      ],
+      "sync": "push",
+      "steps": [
+        "W07"
+      ],
+      "asserts": [
+        "T20",
+        "T22",
+        "T31"
+      ],
+      "spec": [
+        "FR-CARD-10",
+        "FR-CARD-11"
+      ]
+    },
+    {
+      "id": "TR-13",
+      "from": "S-BOARD",
+      "to": "D-CARD",
+      "trigger": {
+        "element": "E.card.open",
+        "event": "click"
+      },
+      "roles": [
+        "gm",
+        "player",
+        "gm-preview"
+      ],
+      "guard": "isVisible(card) && (opened[id] || role != gm)",
+      "effects": [],
+      "sync": "none",
+      "steps": [
+        "W07"
+      ],
+      "asserts": [
+        "T20",
+        "T22",
+        "T23",
+        "T25"
+      ],
+      "spec": [
+        "FR-CARD-12",
+        "FR-CARD-20",
+        "FR-CARD-22"
+      ],
+      "ki": [
+        "KI-04"
+      ]
+    },
+    {
+      "id": "TR-14",
+      "from": "D-CARD",
+      "to": "S-BOARD",
+      "trigger": {
+        "element": "E.dlg.close",
+        "event": "click",
+        "alt": [
+          "E.dlg.x",
+          "Esc"
+        ]
+      },
+      "sync": "none",
+      "steps": [
+        "W08"
+      ],
+      "asserts": [
+        "T21"
+      ],
+      "spec": [
+        "FR-CARD-21"
+      ]
+    },
+    {
+      "id": "TR-15",
+      "from": "S-BOARD",
+      "to": "D-PLAYERS",
+      "trigger": {
+        "element": "E.player.edit",
+        "event": "click"
+      },
+      "roles": [
+        "gm",
+        "player"
+      ],
+      "steps": [
+        "W12"
+      ],
+      "spec": [
+        "FR-PLAYER-03"
+      ],
+      "ki": [
+        "KI-14"
+      ],
+      "portrait": "qua ngăn Thêm"
+    },
+    {
+      "id": "TR-16",
+      "from": "D-PLAYERS",
+      "to": "S-BOARD",
+      "trigger": {
+        "element": "E.players.save",
+        "event": "click"
+      },
+      "effects": [
+        "playerNames[id] = tên hoặc mặc định"
+      ],
+      "sync": "push",
+      "steps": [
+        "W12"
+      ],
+      "asserts": [
+        "T48",
+        "T18"
+      ],
+      "spec": [
+        "FR-PLAYER-03"
+      ],
+      "ki": [
+        "KI-21"
+      ]
+    },
+    {
+      "id": "TR-17",
+      "from": "S-BOARD",
+      "to": "D-NOTE",
+      "trigger": {
+        "element": "E.note.new",
+        "event": "click"
+      },
+      "steps": [
+        "W13"
+      ],
+      "spec": [
+        "FR-NOTE-01"
+      ]
+    },
+    {
+      "id": "TR-18",
+      "from": "D-NOTE",
+      "to": "S-BOARD",
+      "trigger": {
+        "element": "E.note.save",
+        "event": "click"
+      },
+      "effects": [
+        "notes.push nếu có chữ",
+        "toast 'Đã lưu ghi chú'",
+        "renderNotes()"
+      ],
+      "sync": "push",
+      "steps": [
+        "W13"
+      ],
+      "asserts": [
+        "T33",
+        "T49",
+        "T53"
+      ],
+      "spec": [
+        "FR-NOTE-02",
+        "FR-NOTE-03"
+      ],
+      "ki": []
+    },
+    {
+      "id": "TR-19",
+      "from": "S-BOARD",
+      "to": "S-BOARD",
+      "trigger": {
+        "element": "E.form.tab",
+        "event": "click"
+      },
+      "effects": [
+        "activeForm = f"
+      ],
+      "sync": "none",
+      "steps": [
+        "W14"
+      ],
+      "spec": [
+        "FR-FORM-01"
+      ]
+    },
+    {
+      "id": "TR-20",
+      "from": "S-BOARD",
+      "to": "S-BOARD",
+      "trigger": {
+        "element": "E.form.save",
+        "event": "click"
+      },
+      "guard": "activeForm = a",
+      "effects": [
+        "formA = 5 câu + callHami",
+        "toast 'Đã lưu Phiếu A'"
+      ],
+      "sync": "push",
+      "steps": [
+        "W15",
+        "W16",
+        "W17"
+      ],
+      "asserts": [
+        "T33",
+        "T49",
+        "T56"
+      ],
+      "spec": [
+        "FR-FORM-02",
+        "FR-FORM-06"
+      ],
+      "ki": [
+        "KI-10"
+      ]
+    },
+    {
+      "id": "TR-21",
+      "from": "S-BOARD",
+      "to": "S-BOARD",
+      "trigger": {
+        "element": "E.form.save",
+        "event": "click"
+      },
+      "guard": "activeForm = b",
+      "effects": [
+        "formB = '1'|'2'|'3'|''",
+        "toast 'Đã lưu Phiếu B'"
+      ],
+      "sync": "push",
+      "steps": [
+        "W18",
+        "W17"
+      ],
+      "asserts": [
+        "T33",
+        "T49"
+      ],
+      "spec": [
+        "FR-FORM-03"
+      ]
+    },
+    {
+      "id": "TR-22",
+      "from": "S-BOARD",
+      "to": "S-BOARD",
+      "trigger": {
+        "element": "E.pnl.player",
+        "event": "click"
+      },
+      "effects": [
+        "pnl.player = id"
+      ],
+      "sync": "push",
+      "steps": [
+        "W19"
+      ],
+      "spec": [
+        "FR-FORM-04"
+      ],
+      "ki": [
+        "KI-13"
+      ]
+    },
+    {
+      "id": "TR-23",
+      "from": "S-BOARD",
+      "to": "S-BOARD",
+      "trigger": {
+        "element": "E.form.save",
+        "event": "click"
+      },
+      "guard": "activeForm = pnl",
+      "effects": [
+        "pnl[id] = {round, goal, question, answer}",
+        "toast 'Đã lưu PNL'"
+      ],
+      "sync": "push",
+      "steps": [
+        "W20",
+        "W17"
+      ],
+      "asserts": [
+        "T33",
+        "T49",
+        "T54",
+        "T55"
+      ],
+      "spec": [
+        "FR-FORM-04",
+        "FR-FORM-05"
+      ],
+      "ki": [
+        "KI-13"
+      ]
+    },
+    {
+      "id": "TR-24",
+      "from": "S-BOARD",
+      "to": "X-DOWNLOAD",
+      "trigger": {
+        "element": "E.top.export",
+        "event": "click"
+      },
+      "steps": [
+        "W22"
+      ],
+      "asserts": [
+        "T70",
+        "T71"
+      ],
+      "spec": [
+        "FR-IO-01"
+      ],
+      "portrait": "qua ngăn Thêm",
+      "ki": []
+    },
+    {
+      "id": "TR-25",
+      "from": "S-BOARD",
+      "to": "X-PRINT",
+      "trigger": {
+        "element": "E.top.print",
+        "event": "click"
+      },
+      "steps": [
+        "W23"
+      ],
+      "asserts": [
+        "T72"
+      ],
+      "spec": [
+        "FR-IO-02"
+      ],
+      "portrait": "qua ngăn Thêm",
+      "ki": []
+    },
+    {
+      "id": "TR-26",
+      "from": "S-BOARD",
+      "to": "X-CLIPBOARD",
+      "trigger": {
+        "element": "E.room.copy",
+        "event": "click"
+      },
+      "effects": [
+        "toast 'Đã sao chép mã phòng'"
+      ],
+      "steps": [
+        "W24"
+      ],
+      "asserts": [
+        "T73",
+        "T49"
+      ],
+      "spec": [
+        "FR-ROOM-02"
+      ],
+      "portrait": "qua ngăn Thêm"
+    },
+    {
+      "id": "TR-27",
+      "from": "S-BOARD",
+      "to": "S-BOARD",
+      "trigger": "server phát postgres_changes cho phòng hiện tại",
+      "effects": [
+        "trộn phần chung, giữ session/viewer/gmMode",
+        "render() toàn bộ"
+      ],
+      "sync": "pull",
+      "steps": [
+        "W26"
+      ],
+      "asserts": [
+        "T16",
+        "T41"
+      ],
+      "spec": [
+        "FR-SYNC-05"
+      ],
+      "ki": [
+        "KI-10",
+        "KI-11"
+      ]
+    },
+    {
+      "id": "TR-28",
+      "from": "S-BOARD",
+      "to": "S-BOOT",
+      "trigger": "tải lại trang",
+      "steps": [
+        "W25"
+      ],
+      "spec": [
+        "FR-IO-03"
+      ]
+    },
+    {
+      "id": "TR-29",
+      "from": "S-BOARD",
+      "to": "S-BOARD",
+      "trigger": {
+        "element": "E.nav.item",
+        "event": "click"
+      },
+      "guard": "điện thoại && v ≠ more",
+      "effects": [
+        "body.dataset.view = v",
+        "đóng ngăn Thêm",
+        "cuộn lên đầu"
+      ],
+      "sync": "none",
+      "steps": [
+        "W32"
+      ],
+      "asserts": [
+        "T92",
+        "T94",
+        "T94b"
+      ],
+      "spec": [
+        "FR-NAV-01"
+      ]
+    },
+    {
+      "id": "TR-30",
+      "from": "S-BOARD",
+      "to": "P-MORE",
+      "trigger": {
+        "element": "E.nav.item",
+        "event": "click"
+      },
+      "guard": "điện thoại && v = more",
+      "effects": [
+        "body.drawer-open"
+      ],
+      "sync": "none",
+      "steps": [
+        "W32"
+      ],
+      "asserts": [
+        "T93",
+        "T95"
+      ],
+      "spec": [
+        "FR-NAV-02"
+      ]
+    },
+    {
+      "id": "TR-31",
+      "from": "P-MORE",
+      "to": "S-BOARD",
+      "trigger": {
+        "element": "E.drawer.close",
+        "event": "click",
+        "alt": [
+          "E.drawer.backdrop",
+          "Esc"
+        ]
+      },
+      "effects": [
+        "bỏ body.drawer-open"
+      ],
+      "sync": "none",
+      "steps": [
+        "W33",
+        "W34"
+      ],
+      "asserts": [
+        "T93b"
+      ],
+      "spec": [
+        "FR-NAV-02"
+      ]
+    },
+    {
+      "id": "TR-32",
+      "from": "S-BOARD",
+      "to": "D-NOTE",
+      "trigger": {
+        "element": "E.notes.add",
+        "event": "click"
+      },
+      "sync": "none",
+      "steps": [
+        "W31"
+      ],
+      "asserts": [
+        "T58"
+      ],
+      "spec": [
+        "FR-NAV-03",
+        "FR-NOTE-01"
+      ]
+    }
+  ],
+  "syncMachine": {
+    "element": "E.top.sync",
+    "states": [
+      {
+        "id": "N-OFF",
+        "label": "Chưa nối mạng"
+      },
+      {
+        "id": "N-CONNECTED",
+        "label": "Đã nối mạng",
+        "class": "online"
+      },
+      {
+        "id": "N-BUSY",
+        "label": "Đang đồng bộ…",
+        "class": "busy"
+      },
+      {
+        "id": "N-SYNCED",
+        "label": "Đã đồng bộ",
+        "class": "online"
+      },
+      {
+        "id": "N-ERR-WRITE",
+        "label": "Lỗi đồng bộ"
+      },
+      {
+        "id": "N-ERR-CHANNEL",
+        "label": "Lỗi kênh mạng"
+      },
+      {
+        "id": "N-ERR-CONFIG",
+        "label": "Lỗi cấu hình"
+      }
+    ],
+    "transitions": [
+      {
+        "from": "*",
+        "to": "N-OFF",
+        "trigger": "initRealtime: thiếu thư viện / URL / key",
+        "steps": [
+          "G15"
+        ]
+      },
+      {
+        "from": "*",
+        "to": "N-CONNECTED",
+        "trigger": "subscribe → SUBSCRIBED",
+        "steps": [
+          "G02"
+        ]
+      },
+      {
+        "from": "*",
+        "to": "N-ERR-CHANNEL",
+        "trigger": "subscribe → CHANNEL_ERROR",
+        "steps": [
+          "G14"
+        ]
+      },
+      {
+        "from": "*",
+        "to": "N-ERR-CONFIG",
+        "trigger": "initRealtime ném lỗi (đọc phòng lỗi)",
+        "steps": [
+          "G14"
+        ]
+      },
+      {
+        "from": "*",
+        "to": "N-BUSY",
+        "trigger": "pushRemote bắt đầu"
+      },
+      {
+        "from": "N-BUSY",
+        "to": "N-SYNCED",
+        "trigger": "upsert thành công"
+      },
+      {
+        "from": "N-BUSY",
+        "to": "N-ERR-WRITE",
+        "trigger": "upsert lỗi",
+        "steps": [
+          "G14"
+        ]
+      }
+    ],
+    "spec": [
+      "FR-SYNC-06"
+    ]
+  },
+  "globals": {
+    "description": "Bước không gắn với một phần tử cụ thể: kiểm cả trang, server giả lập, nhiều thiết bị.",
+    "steps": {
+      "W27": "chạy bước trên một thiết bị khác (multi-device)",
+      "W29": "đợi đồng bộ xong",
+      "W30": "bấm nút theo chữ trong D-CARD (cho nút chưa có, ví dụ 'Đóng thẻ' — KI-09)",
+      "W31": "bấm nút theo chữ bất kỳ (cho nút chưa có, ví dụ 'Ván mới', 'Nhập trạng thái')"
+    },
+    "asserts": {
+      "T06": "S-LOGIN không có nút lộ PIN",
+      "T30": "tập thẻ đã mở trong localStorage",
+      "T32": "thẻ chưa mở trong localStorage",
+      "T53": "danh sách ghi chú (#notesList)",
+      "T57": "nút theo chữ không hiển thị",
+      "T58": "nút theo chữ đang hiển thị",
+      "T60": "server giả lập: không có lần ghi",
+      "T61": "server giả lập: số lần ghi theo phòng",
+      "T62": "server giả lập: thẻ đã mở của phòng",
+      "T63": "server giả lập: trường của phòng",
+      "T64": "server giả lập: phòng không chứa trường",
+      "T80": "không có lỗi console",
+      "T81": "không có mã lạ chạy (XSS)",
+      "T82": "trang không tràn ngang",
+      "T83": "thuộc tính lang",
+      "T84": "tiêu đề tab",
+      "T85": "số cột lưới thẻ",
+      "T87": "chữ trên màn đăng nhập",
+      "T88": "nội dung script đã tải",
+      "T89": "điện thoại dọc: thẻ đầu tiên trong màn hình đầu (MP-01)",
+      "T90": "điện thoại dọc: vùng bấm ≥ 44×44 (MP-05)"
+    }
+  },
+  "portraitFindings": [
+    {
+      "id": "MP-01",
+      "severity": "high",
+      "finding": "Sidebar (phòng, 6 vòng, 6 người chơi, lưu ý) đứng trước lưới thẻ: thẻ đầu tiên ở y≈1500px, phải cuộn gần 2 màn hình mới thấy.",
+      "ki": "KI-23",
+      "status": "đã sửa",
+      "fixedOn": "2026-12-22",
+      "after": "Thẻ đầu tiên ở y=334 (trong màn hình đầu)."
+    },
+    {
+      "id": "MP-02",
+      "severity": "high",
+      "finding": "Nút Đăng xuất, Xuất trạng thái, In thẻ bị ẩn ở ≤600px; không có lối thay thế.",
+      "ki": "KI-12",
+      "status": "đã sửa",
+      "fixedOn": "2026-12-22",
+      "after": "Đăng xuất / Xuất / In nằm trong ngăn Thêm."
+    },
+    {
+      "id": "MP-03",
+      "severity": "medium",
+      "finding": "Với GM, cụm .top-actions rộng 283px, tràn ngang 14px (scrollWidth 404).",
+      "ki": "KI-22",
+      "status": "đã sửa",
+      "fixedOn": "2026-12-22",
+      "after": "scrollWidth = 390 với GM và người chơi."
+    },
+    {
+      "id": "MP-04",
+      "severity": "medium",
+      "finding": "Khu phiếu ở cuối trang (y≈7650 với người chơi, ≈9435 với GM): phải cuộn qua toàn bộ thẻ mới điền phiếu.",
+      "ki": "KI-23",
+      "status": "đã sửa",
+      "fixedOn": "2026-12-22",
+      "after": "Phiếu có mục riêng trên thanh dưới."
+    },
+    {
+      "id": "MP-05",
+      "severity": "medium",
+      "finding": "Vùng bấm nhỏ hơn 44px: nút Mở/Xem thẻ 57×28, tab lọc cao 38, nút ⧉ 38×39, nút Đổi tên cao 33.",
+      "ki": "KI-24",
+      "status": "đã sửa",
+      "fixedOn": "2026-12-22",
+      "after": "0 nút nhỏ hơn 44×44."
+    },
+    {
+      "id": "MP-06",
+      "severity": "low",
+      "finding": "Tiêu đề 'Tro tàn trả mạng' ở topbar xuống 3 dòng vì bị cụm nhãn chèn.",
+      "ki": "KI-22",
+      "status": "đã sửa",
+      "fixedOn": "2026-12-22",
+      "after": "Tiêu đề một dòng, cắt bằng dấu \"…\" khi thiếu chỗ."
+    },
+    {
+      "id": "MP-07",
+      "severity": "high",
+      "finding": "Rule .online của chấm người chơi (7px) trùng với nhãn \"Đã nối mạng\" (class online): nhãn bị bóp còn 16px, chữ tràn làm trang rộng 437px; điện thoại tự thu nhỏ trang và nút thanh dưới bị thẻ che. Có cả trên desktop ở bản cũ.",
+      "ki": "KI-25",
+      "status": "đã sửa",
+      "fixedOn": "2026-12-22",
+      "after": "Rule giới hạn thành .player-row .online."
+    }
+  ]
+}

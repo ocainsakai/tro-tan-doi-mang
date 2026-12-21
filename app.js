@@ -33,6 +33,7 @@ const cards = [
   card('V2-04',2,'public','Sổ mượn chìa khóa khu lò','Trích trang ghi chép đêm nay từ gian trực:\n• Ninh An: mượn 20:50, trả 21:20 — lý do: vào gian mẫu tro lấy mẫu hóa chất.\n• Hạ Vũ: mượn 21:32, chưa ghi giờ trả — lý do: mở cổng kiểm tra lối phía tây.'),
   card('V2-05',2,'public','Ghi chú khu lò & gian mẫu tro','Gian mẫu tro tuy nằm trong khuôn viên khu lò nhưng tách biệt hoàn toàn với gian sau Miếu Tro bởi bức tường dày. Giữa trời mưa lớn và tiếng tụng kinh đêm lễ, người đứng trong gian mẫu tro không thể nghe thấy âm thanh từ gian sau miếu.'),
   card('V2-06',2,'public','Cổng lối phía tây','Cánh cổng nhỏ mở trên tường bao phía tây, dẫn ra đường bảo trì cũ men ngoài sân miếu. Chốt cổng có dấu hiệu vừa bị mở gấp trong mưa tối nay.'),
+  card('SĐ-2',2,'prop','Bản đồ Miếu Tro (gốc A4)','Sơ đồ ước lượng khu lễ Miếu Tro — Mộc Tro, bỏ kèm phong bì Vòng 2: cổng chính, cổng lối phía tây, tháp chuông (mặt sau tháp, tầng dưới của người coi lễ già), gian chính với bàn thờ, gian sau với khu lửa nông, gian phụ / kho miếu (hồ sơ cũ), gian đèn nghi lễ; khu lò xử lý cũ và gian mẫu tro & kho hóa chất tách biệt âm thanh; miệng xả bỏ hoang ở chân dốc sườn núi (không nối với miếu). Hướng Bắc ở phía trên.',{map:'assets/maps/so-do-vong-2.svg',note:'Bỏ chung phong bì Vòng 2. Bấm vào bản đồ để phóng to.'}),
 
   card('SỚ-3B',3,'prop','Tờ Sớ Niêm Hòm Phụ','SỚ NIÊM HÒM PHỤ\n\nChưa tròn đêm Vọng đã lui hai,\nLò khai trước họa mấy thu phai.\nNgười nằm suối cũ, sâu khôn hỏi,\nSáu số chôn chung đến tận mai.\n\nBa vế ba cặp, đủ sáu số; thiếu chục lấy Vô đứng trước.\n— Thủ kho cũ, đêm khép hòm.',{note:'Dán cạnh ổ khóa 6 vòng 130409.'}),
   card('3B-1',3,'public','Trích lục sổ hộ sinh cũ','Trạm y tế Mộc Tro xác nhận sản phụ họ Hạc sinh song thai nam:\n• Con thứ nhất: Hạc Văn Thịnh.\n• Con thứ hai: Hạc Văn Thanh (ra đời sau đúng một khắc).\n\nGhi chú lề: Gia đình họ Hạc giữ bản chính và yêu cầu không chép tên người con thứ vào danh sách công khai của xóm.'),
@@ -53,6 +54,7 @@ const cards = [
   card('V4-07',4,'public','Mẫu C — Bụi đường tro','Mẫu bụi thu ngay trong lòng khoang đường tro: đậm đặc cặn muội than và bồ hóng ẩm do khói từ khu lửa nông tràn xuống quyện lại.',{kind:'prop',sample:'MẪU C'}),
   card('V4-08',4,'public','Mẫu D — Bùn tro ẩm cửa xả','Mẫu bùn thu ngay mặt ngoài cửa xả sườn núi: đất sét ẩm sườn dốc lẫn cặn tro xả lâu ngày.',{kind:'prop',sample:'MẪU D'}),
   card('V4-09',4,'public','Vết bùn tro ẩm trên gấu áo Hạ Vũ','Trên gấu áo Hạ Vũ dính một vệt bùn tro ẩm có dạng tương tự Mẫu D tại cửa xả sườn núi.\n\nLưu ý khách quan của hiện trường: Vết bùn này chỉ chứng minh người mặc chiếc áo từng đứng ở cửa xả sườn núi — nó không tự xác định được thời điểm nào trong đêm.'),
+  card('SĐ-4',4,'prop','Giấy can — Lớp ngầm Vòng 4: Đường tro','Tờ giấy can đặt chồng lên bản đồ gốc, bỏ kèm phong bì Vòng 4: đường hầm ngầm (đường tro) từ cửa trong dưới bàn thờ chính chạy ra cửa xả sườn núi qua các điểm ①–⑤; khe thông gió kéo khói than và CO từ khu lửa nông xuống; đường tắt phía tây trên mặt đất (30–40 giây đi bộ) nối cửa xả với mặt sau tháp chuông.',{map:'assets/maps/so-do-vong-4.svg',note:'Bỏ chung phong bì Vòng 4. Bấm vào bản đồ để phóng to.'}),
   card('KÍN-BS',4,'secret','Ký ức khoảnh khắc chuông 12','“Khi chuông dừng ở tiếng thứ mười hai, Hạ Vũ không đứng cùng nhóm. Cô xuất hiện lại sau khi tiếng vọng cuối cùng tắt.”\n\n(Bạn có toàn quyền quyết định lúc chia sẻ thông tin này.)',{assignedTo:'bachsa',trigger:'Trao kín cho Bạch Sa ngay khi mở đầu Vòng 4.'}),
   card('KÍN-NA',4,'secret','Xác nhận hóa chất trên sổ cháy dở','“Con số và tên hợp chất trên trang sổ cháy dở của Hạc Thịnh ghi đúng loại xút công nghiệp đậm đặc đã dùng giết nạn nhân trong miếu — trùng khớp nồng độ Mẫu B.”',{assignedTo:'ninan',trigger:'Chỉ trao cho Ninh An khi cô kiểm tra V4-04.'}),
 
@@ -150,6 +152,9 @@ function gmView(){return isGM()&&state.gmMode}
 function currentViewer(){return state.session?.role==='player'?state.session.id:state.viewer}
 function isVisible(c){if(gmView())return true;if(c.kind==='gm')return false;if(c.kind==='secret'&&c.assignedTo!==currentViewer())return false;return true}
 function isOpen(c){return !!state.opened[c.id]}
+// Ảnh của thẻ: bản đồ (c.map) hoặc minh hoạ tự vẽ ở assets/cards/<mã không dấu>.svg (sinh bởi tools/gen-art.mjs).
+const artSlug=id=>id.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase();
+function cardImage(c){return c.map||(c.art===false?'':`assets/cards/${artSlug(c.id)}.svg`)}
 function currentName(){return getPlayers().find(p=>p.id===state.viewer)?.name||'người chơi'}
 
 function renderSidebar(){
@@ -248,6 +253,7 @@ function renderCards(){
     const assigned=c.assignedTo?getPlayers().find(p=>p.id===c.assignedTo)?.name:'';
     return `<article class="card ${locked?'locked':''}" style="--card-color:${kindColors[c.kind]}">
       <div class="card-top"><span class="card-code">${c.id}</span><span class="badge">${kindNames[c.kind]}</span></div>
+      ${!locked&&cardImage(c)?`<div class="card-img-wrap${c.map?' is-map':''}"><img class="card-img" src="${cardImage(c)}" alt="" loading="lazy" decoding="async"></div>`:''}
       <h3>${escapeHtml(c.title)}</h3><p>${escapeHtml(preview)}</p>
       <div class="card-footer"><span>${assigned?`Trao: ${escapeHtml(assigned)}`:(c.sample||c.trigger||roundNames[c.round])}</span><button class="open-btn" data-card="${c.id}">${open?'Xem thẻ':'Mở thẻ'}</button></div>
     </article>`;
@@ -266,11 +272,73 @@ function openCard(id){
   const c=getCard(id); if(!c||!isVisible(c))return; const gm=gmView();
   if(!isOpen(c)&&gm){state.opened[id]=true;saveState();render();}
   const open=isOpen(c); const revealed=gm||open; const assigned=c.assignedTo?getPlayers().find(p=>p.id===c.assignedTo)?.name:'';
-  document.getElementById('dialogContent').innerHTML=`<div class="modal-inner"><button class="close" data-close="cardDialog">×</button><div class="section-kicker">${c.id} · ${kindNames[c.kind]}</div><h3>${escapeHtml(c.title)}</h3><div class="detail-meta"><span>${roundNames[c.round]}</span>${assigned?`<span>Trao cho ${escapeHtml(assigned)}</span>`:''}${c.sample?`<span>${c.sample}</span>`:''}</div><div class="detail-body">${revealed?escapeHtml(c.body):'Thẻ này đang đóng. GM hãy mở thẻ hoặc trao đúng người chơi.'}</div>${gm&&c.trigger?`<div class="detail-note">${escapeHtml(c.trigger)}</div>`:''}<div class="dialog-actions">${gm&&!open?`<button class="primary" id="revealInDialog">Mở thẻ</button>`:''}<button class="ghost" data-close="cardDialog">Đóng</button></div></div>`;
+  document.getElementById('dialogContent').innerHTML=`<div class="modal-inner"><button class="close" data-close="cardDialog">×</button><div class="section-kicker">${c.id} · ${kindNames[c.kind]}</div><h3>${escapeHtml(c.title)}</h3><div class="detail-meta"><span>${roundNames[c.round]}</span>${assigned?`<span>Trao cho ${escapeHtml(assigned)}</span>`:''}${c.sample?`<span>${c.sample}</span>`:''}</div>${revealed&&cardImage(c)?`<figure class="detail-figure${c.map?' is-map':''}"><img src="${cardImage(c)}" alt="${escapeHtml(c.title)}" data-zoom="${cardImage(c)}"><figcaption><button class="ghost zoom-open" data-zoom="${cardImage(c)}">⤢ Phóng to</button></figcaption></figure>`:''}<div class="detail-body">${revealed?escapeHtml(c.body):'Thẻ này đang đóng. GM hãy mở thẻ hoặc trao đúng người chơi.'}</div>${revealed&&gm&&c.note?`<div class="detail-note">${escapeHtml(c.note)}</div>`:''}${gm&&c.trigger?`<div class="detail-note">${escapeHtml(c.trigger)}</div>`:''}<div class="dialog-actions">${gm&&!open?`<button class="primary" id="revealInDialog">Mở thẻ</button>`:''}<button class="ghost" data-close="cardDialog">Đóng</button></div></div>`;
   document.getElementById('cardDialog').showModal();
   document.querySelectorAll('[data-close]').forEach(x=>x.onclick=()=>document.getElementById(x.dataset.close).close());
   document.getElementById('revealInDialog')?.addEventListener('click',()=>{state.opened[id]=true;saveState();document.getElementById('cardDialog').close();render();openCard(id)});
+  document.querySelectorAll('#dialogContent [data-zoom]').forEach(x=>x.addEventListener('click',()=>openViewer(x.dataset.zoom,c.title)));
 }
+
+// ---- Khung xem ảnh phóng to (bản đồ, minh hoạ) ----
+// Phóng bằng cách đổi kích thước thật của ảnh (không dùng transform scale) để ảnh SVG luôn nét.
+const viewer={scale:1,x:0,y:0,baseW:0,baseH:0,ratio:1,pointers:new Map(),pinch:null,drag:null,lastTap:0};
+const ZOOM_MIN=1,ZOOM_MAX=8;
+function viewerLayout(){
+  const img=document.getElementById('viewerImg');
+  img.style.width=`${viewer.baseW*viewer.scale}px`;img.style.height=`${viewer.baseH*viewer.scale}px`;
+  img.style.left=`${viewer.x}px`;img.style.top=`${viewer.y}px`;
+  document.getElementById('zoomLevel').textContent=`${Math.round(viewer.scale*100)}%`;
+}
+function viewerClamp(){
+  const st=document.getElementById('viewerStage').getBoundingClientRect();
+  const w=viewer.baseW*viewer.scale,h=viewer.baseH*viewer.scale;
+  viewer.x=w<=st.width?(st.width-w)/2:Math.min(0,Math.max(st.width-w,viewer.x));
+  viewer.y=h<=st.height?(st.height-h)/2:Math.min(0,Math.max(st.height-h,viewer.y));
+}
+function viewerFit(){
+  const st=document.getElementById('viewerStage').getBoundingClientRect();
+  const fitW=Math.min(st.width,st.height*viewer.ratio);
+  viewer.baseW=fitW;viewer.baseH=fitW/viewer.ratio;viewer.scale=1;viewer.x=0;viewer.y=0;viewerClamp();viewerLayout();
+}
+// Phóng quanh điểm (cx, cy) tính theo toạ độ khung xem.
+function viewerZoomAt(next,cx,cy){
+  const s=Math.min(ZOOM_MAX,Math.max(ZOOM_MIN,next)); const k=s/viewer.scale;
+  viewer.x=cx-(cx-viewer.x)*k;viewer.y=cy-(cy-viewer.y)*k;viewer.scale=s;viewerClamp();viewerLayout();
+}
+function viewerCenterZoom(factor){const st=document.getElementById('viewerStage').getBoundingClientRect();viewerZoomAt(viewer.scale*factor,st.width/2,st.height/2)}
+function openViewer(src,title){
+  const dlg=document.getElementById('imageViewer'),img=document.getElementById('viewerImg');
+  document.getElementById('viewerTitle').textContent=title||'';
+  img.onload=()=>{viewer.ratio=(img.naturalWidth||1134)/(img.naturalHeight||756);viewerFit()};
+  img.src=src; if(!dlg.open)dlg.showModal();
+  if(img.complete&&img.naturalWidth){viewer.ratio=img.naturalWidth/img.naturalHeight;viewerFit()}
+}
+function initViewer(){
+  const stage=document.getElementById('viewerStage'),dlg=document.getElementById('imageViewer');
+  const local=e=>{const b=stage.getBoundingClientRect();return [e.clientX-b.left,e.clientY-b.top]};
+  document.getElementById('zoomIn').onclick=()=>viewerCenterZoom(1.6);
+  document.getElementById('zoomOut').onclick=()=>viewerCenterZoom(1/1.6);
+  document.getElementById('zoomReset').onclick=viewerFit;
+  document.getElementById('viewerClose').onclick=()=>dlg.close();
+  window.addEventListener('resize',()=>{if(dlg.open)viewerFit()});
+  stage.addEventListener('wheel',e=>{e.preventDefault();const [x,y]=local(e);viewerZoomAt(viewer.scale*Math.exp(-e.deltaY*0.0015),x,y)},{passive:false});
+  stage.addEventListener('dblclick',e=>{const [x,y]=local(e);viewerZoomAt(viewer.scale>1.5?1:2.5,x,y)});
+  stage.addEventListener('pointerdown',e=>{
+    stage.setPointerCapture(e.pointerId);viewer.pointers.set(e.pointerId,local(e));
+    if(viewer.pointers.size===2){const [a,b]=[...viewer.pointers.values()];viewer.pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1]),s:viewer.scale};viewer.drag=null}
+    else{viewer.drag={x:e.clientX,y:e.clientY,ox:viewer.x,oy:viewer.y};
+      // Chạm đúp trên màn hình cảm ứng
+      const now=Date.now(); if(e.pointerType==='touch'&&now-viewer.lastTap<300){const [x,y]=local(e);viewerZoomAt(viewer.scale>1.5?1:2.5,x,y)} viewer.lastTap=now;}
+  });
+  stage.addEventListener('pointermove',e=>{
+    if(!viewer.pointers.has(e.pointerId))return; viewer.pointers.set(e.pointerId,local(e));
+    if(viewer.pinch&&viewer.pointers.size===2){const [a,b]=[...viewer.pointers.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);viewerZoomAt(viewer.pinch.s*d/viewer.pinch.d,(a[0]+b[0])/2,(a[1]+b[1])/2)}
+    else if(viewer.drag){viewer.x=viewer.drag.ox+e.clientX-viewer.drag.x;viewer.y=viewer.drag.oy+e.clientY-viewer.drag.y;viewerClamp();viewerLayout()}
+  });
+  const end=e=>{viewer.pointers.delete(e.pointerId);if(viewer.pointers.size<2)viewer.pinch=null;if(!viewer.pointers.size)viewer.drag=null};
+  stage.addEventListener('pointerup',end);stage.addEventListener('pointercancel',end);
+}
+
 
 const formQuestionsA=['Người chết trong Miếu Tro là ai? Vì sao hắn chết trước khi bị thiêu?','Hạc Văn Thịnh chết ở đâu và bằng cơ chế nào?','Ai đã gài chốt hãm cửa xả ngoài? Chiếc chuông bị phá ra sao để tạo khoảng lặng?','Vai trò thật của Thẩm Độ trong đêm biến cố 13 năm trước là gì?','Lễ Trả Tro thật sự là gì? Bóng trong chiếc đèn đen là ai — và điều người đó thật sự muốn nhất là gì?'];
 const formChoicesB=['GIAO NỘP: Công khai tội của Hạc Văn Thịnh và đưa Hạ Vũ ra trước pháp luật; bốn mắt xích che đậy năm xưa có thể vẫn tiếp tục im lặng.','CHE GIẤU: Công khai tội của Hạc Văn Thịnh, trả lại tên thật cho nạn nhân cũ, nhưng giữ kín hành động của Hạ Vũ trong bóng đêm.','PHÁN XÉT: Trải phẳng toàn bộ hồ sơ ra trước công luận — Hạc Văn Thịnh, Hạ Vũ, Lâm Tích, Bạch Sa, Ninh An và Thẩm Độ đều phải đối diện phần trách nhiệm của chính mình.'];
@@ -333,4 +401,4 @@ document.getElementById('copyRoom').onclick=()=>navigator.clipboard?.writeText(d
 document.getElementById('logoutBtn').onclick=()=>{state.session=null;saveLocal();applySession();render();};
 document.getElementById('printBtn').onclick=()=>window.print();
 document.getElementById('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='tro-tan-tra-mang-trang-thai.json';a.click();URL.revokeObjectURL(a.href)};
-initMobileNav();initAuth();applySession();render();initRealtime();
+initMobileNav();initViewer();initAuth();applySession();render();initRealtime();

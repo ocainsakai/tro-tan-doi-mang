@@ -61,6 +61,11 @@ Hộp thoại: #cardDialog · #playersDialog · #noteDialog
 
 Mọi hộp thoại đều đóng được bằng nút có `data-close="<id>"` hoặc phím Esc (hành vi mặc định của `<dialog>`).
 
+### 2.5b Ảnh thẻ và khung xem phóng to
+- Thẻ đã được xem nội dung có ảnh 16:9 ở đầu thẻ (`.card-img-wrap img.card-img`); bản đồ hiện nền trắng, tỉ lệ 3:2, không cắt.
+- Cửa sổ chi tiết có `figure.detail-figure` (ảnh lớn) và nút "⤢ Phóng to".
+- `#imageViewer`: toàn màn hình, `#viewerStage` nhận cử chỉ (`touch-action: none`), thanh điều khiển ở đáy: tên ảnh, −, mức phóng, +, ⟲, ×.
+
 ### 2.6 Toast
 Một khung `.toast` duy nhất, tự biến mất sau 2,2 giây. Nếu có toast mới, toast cũ bị thay ngay.
 

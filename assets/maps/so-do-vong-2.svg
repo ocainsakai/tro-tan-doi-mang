@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1134 756" width="1134" height="756" role="img" aria-label="Sơ đồ Miếu Tro — Mộc Tro (Vòng 2)">
+<title>Sơ đồ Miếu Tro — Mộc Tro (Vòng 2)</title>
+<defs>
+  <pattern id="hatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><line x1="0" y1="0" x2="0" y2="14" stroke="#666" stroke-width="1.2"/></pattern>
+  <pattern id="hatchRed" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><line x1="0" y1="0" x2="0" y2="9" stroke="#8e2a26" stroke-width="1.4"/></pattern>
+  <pattern id="hatchLight" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#aaa" stroke-width="1"/></pattern>
+  <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8e2a26"/></marker>
+</defs>
+<rect width="1134" height="756" fill="#fff"/>
+<rect x="55" y="48" width="1020" height="692" fill="none" stroke="#222" stroke-width="1.2"/>
+<rect x="61" y="55" width="1003" height="680" fill="none" stroke="#222" stroke-width="0.8"/>
+<polyline points="41,48 69,48" fill="none" stroke="#222" stroke-width="1" stroke-linecap="butt" stroke-linejoin="round"/>
+<polyline points="55,34 55,62" fill="none" stroke="#222" stroke-width="1" stroke-linecap="butt" stroke-linejoin="round"/>
+<polyline points="1061,48 1089,48" fill="none" stroke="#222" stroke-width="1" stroke-linecap="butt" stroke-linejoin="round"/>
+<polyline points="1075,34 1075,62" fill="none" stroke="#222" stroke-width="1" stroke-linecap="butt" stroke-linejoin="round"/>
+<polyline points="41,740 69,740" fill="none" stroke="#222" stroke-width="1" stroke-linecap="butt" stroke-linejoin="round"/>
+<polyline points="55,726 55,754" fill="none" stroke="#222" stroke-width="1" stroke-linecap="butt" stroke-linejoin="round"/>
+<polyline points="1061,740 1089,740" fill="none" stroke="#222" stroke-width="1" stroke-linecap="butt" stroke-linejoin="round"/>
+<polyline points="1075,726 1075,754" fill="none" stroke="#222" stroke-width="1" stroke-linecap="butt" stroke-linejoin="round"/>
+<rect x="612" y="68" width="355" height="75" fill="none" stroke="#222" stroke-width="1.2"/>
+<text x="790" y="101" font-family="'Noto Serif', 'Times New Roman', Times, serif" font-size="13" fill="#222" text-anchor="middle" letter-spacing="0.5">SƠ ĐỒ MIẾU TRO — MỘC TRO</text>
+<text x="790" y="123" font-family="'Noto Serif', 'Times New Roman', Times, serif" font-size="11" fill="#222" text-anchor="middle" font-style="italic">Bản lưu khu lễ</text>
+<path d="M1013,78 L1001,100 L1025,100 z" fill="#222"/>
+<polyline points="1013,100 1013,148" fill="none" stroke="#222" stroke-width="1.4" stroke-linecap="butt" stroke-linejoin="round"/>
+<text x="1036" y="86" font-family="'Noto Serif', 'Times New Roman', Times, serif" font-size="12" fill="#222" text-anchor="middle">B</text>
+<text x="75" y="85" font-family="'Noto Serif', 'Times New Roman', Times, serif" font-size="9" fill="#222" text-anchor="start" font-style="italic">Chân dốc sườn núi</text>
+<path d="M68,104 C128,78 188,122 209,82 S270,64 310,72" fill="none" stroke="#b7a89a" stroke-width="2"/>
+<path d="M68,128 C128,102 188,146 209,107 S270,90 310,98" fill="none" stroke="#b7a89a" stroke-width="2"/>
+<path d="M70,154 C130,128 190,172 207.5,133 S265,116 305,124" fill="none" stroke="#b7a89a" stroke-width="2"/>
+<path d="M72,180 C132,154 192,198 206,159 S260,142 300,150" fill="none" stroke="#b7a89a" stroke-width="2"/>
+<rect x="132" y="117" width="83" height="48" fill="url(#hatchLight)" stroke="#222" stroke-width="1.4"/>
+  <path d="M142,159 L142,140.04 Q173.5,119 205,140.04 L205,159" fill="none" stroke="#222" stroke-width="2"/>
+  <path d="M150,159 L150,143.4 Q173.5,131 197,143.4 L197,159" fill="none" stroke="#222" stroke-width="1.4"/>
+<text x="173" y="183" font-family="'Noto Serif', 'Times New Roman', Times, serif" font-size="9" fill="#222" text-anchor="middle">Miệng xả bỏ hoang</text>
+<text x="173" y="194" font-family="'Noto Serif', 'Times New Roman', Times, serif" font-size="9" fill="#222" text-anchor="middle">(không nối với miếu)</text>
+<path d="M211,205 L741,205 L741,657 L520,657 M462,657 L211,657 L211,340 L190,315 L211,290 L211,205" fill="none" stroke="#222" stroke-width="3.2" stroke-linejoin="miter"/>
+<path d="M462,657 L491,637 L520,657" fill="none" stroke="#222" stroke-width="1.6"/>
+<text x="491" y="677" font-family="'Noto Serif', 'Times New Roman', Times, serif" font-size="10" fill="#222" text-anchor="middle">Cổng chính</text>
+<text x="270" y="312" font-family="'Noto Serif', 'Times New Roman', Times, serif" font-size="11" fill="#222" text-anchor="middle" font-style="italic">Cổng lối phía tây</text>
+<text x="497" y="214" font-family="'Noto Serif', 'Times New Roman', Times, serif" font-size="9" fill="#222" text-anchor="middle">Gian sau</text>
+<polyline points="370,302 370,218 612,218 612,302" fill="none" stroke="#222" stroke-width="1.8" stroke-linecap="butt" stroke-linejoin="round"/>
+<rect x="438" y="234" width="106" height="45" fill="url(#hatch)" stroke="#222" stroke-width="1.4"/>
+<rect x="452" y="248" width="78" height="17" fill="#fff"/>
+<text x="491" y="261" font-family="'Noto Serif', 'Times New Roman', Times, serif" font-size="11" fill="#222" text-anchor="middle">Khu lửa nông</text>
+<polyline points="392,302 355,302 355,438 462,438" fill="none" stroke="#222" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round"/>
+<polyline points="520,438 627,438 627,302 438,302" fill="none" stroke="#222" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round"/>
+<path d="M462,438 L462,420 L491,438 L520,420 L520,438" fill="none" stroke="#222" stroke-width="1.6"/>
+<text x="491" y="455" font-family="'Noto Serif', 'Times New Roman', Times, serif" font-size="9" fill="#222" text-anchor="middle">Cửa chính</text>
+<rect x="431" y="313" width="120" height="43" fill="#ede6e1" stroke="#222" stroke-width="1.4"/>
+<text x="491" y="338" font-family="'Noto Serif', 'Times New Roman', Times, serif" font-size="11" fill="#222" text-anchor="middle">Bàn thờ chính</text>
+<text x="491" y="374" font-family="'Noto Serif', 'Times New Roman', Times, serif" font-size="14" fill="#222" text-anchor="middle">Gian chính</text>
+<text x="491" y="389" font-family="'Noto Serif', 'Times New Roman', Times, serif" font-size="9" fill="#777" text-anchor="middle">Miếu Tro</text>
+<rect x="627" y="257" width="98" height="128" fill="none" stroke="#222" stroke-width="1.8"/>
+<text x="676" y="306" font-family="'Noto Serif', 'Times New Roman', Times, serif" font-size="11" fill="#222" text-anchor="middle">Gian phụ /</text>
+<text x="676" y="321" font-family="'Noto Serif', 'Times New Roman', Times, serif" font-size="11" fill="#222" text-anchor="middle">Kho miếu</text>
+<text x="676" y="341" font-family="'Noto Serif', 'Times New Roman', Times, serif" font-size="9" fill="#222" text-anchor="middle">(hồ sơ cũ)</text>
+<path d="M645,345 L628,355 L645,365 z" fill="#fff" stroke="#222" stroke-width="1.4"/>
+<rect x="233" y="385" width="92" height="91" fill="none" stroke="#222" stroke-width="1.8"/>
+<circle cx="279" cy="430" r="24" fill="#fff" stroke="#222" stroke-width="2"/>
+<polyline points="257,430 301,430" fill="none" stroke="#222" stroke-width="1.2" stroke-linecap="butt" stroke-linejoin="round"/>
+<polyline points="263.44365081389594,414.44365081389594 294.55634918610406,445.55634918610406" fill="none" stroke="#222" stroke-width="1.2" stroke-linecap="butt" stroke-linejoin="round"/>
+<polyline points="279,408 279,452" fill="none" stroke="#222" stroke-width="1.2" stroke-linecap="butt" stroke-linejoin="round"/>
+<polyline points="294.55634918610406,414.44365081389594 263.44365081389594,445.55634918610406" fill="none" stroke="#222" stroke-width="1.2" stroke-linecap="butt" stroke-linejoin="round"/>
+<text x="250" y="427" font-family="'Noto Serif', 'Times New Roman', Times, serif" font-size="9" fill="#8a5a2b" text-anchor="middle">Mặt sau tháp</text>
+<text x="332" y="423" font-family="'Noto Serif', 'Times New Roman', Times, serif" font-size="9" fill="#8a5a2b" text-anchor="start">Tầng dưới —</text>
+<text x="332" y="436" font-family="'Noto Serif', 'Times New Roman', Times, serif" font-size="9" fill="#8a5a2b" text-anchor="start">người coi lễ già</text>
+<text x="433" y="566" font-family="'Noto Serif', 'Times New Roman', Times, serif" font-size="13" fill="#777" text-anchor="middle">Sân Miếu Tro</text>
+<path d="M559,529 L710,529 L710,627 L559,627 L559,590 L577,578 L559,567 z" fill="none" stroke="#222" stroke-width="1.8"/>
+<text x="634" y="578" font-family="'Noto Serif', 'Times New Roman', Times, serif" font-size="11" fill="#222" text-anchor="middle">Gian đèn</text>
+<text x="634" y="593" font-family="'Noto Serif', 'Times New Roman', Times, serif" font-size="11" fill="#222" text-anchor="middle">nghi lễ</text>
+<path d="M758,258 q10,18 0,36 t0,36 t0,36 t0,36" fill="none" stroke="#b7a89a" stroke-width="1.6" stroke-dasharray="5 5"/>
+<path d="M778,258 q10,18 0,36 t0,36 t0,36 t0,36" fill="none" stroke="#b7a89a" stroke-width="1.6" stroke-dasharray="5 5"/>
+<path d="M798,258 q10,18 0,36 t0,36 t0,36 t0,36" fill="none" stroke="#b7a89a" stroke-width="1.6" stroke-dasharray="5 5"/>
+<text x="818" y="307" font-family="'Noto Serif', 'Times New Roman', Times, serif" font-size="8" fill="#222" text-anchor="middle" transform="rotate(-90 818 307)">Tách biệt âm thanh (tường dày + mưa + tiếng tụng)</text>
+<rect x="823" y="219" width="221" height="220" fill="none" stroke="#222" stroke-width="3.4"/>
+<rect x="838" y="234" width="190" height="83" fill="none" stroke="#222" stroke-width="1.4"/>
+<text x="933" y="282" font-family="'Noto Serif', 'Times New Roman', Times, serif" font-size="11" fill="#222" text-anchor="middle">Khu lò xử lý cũ</text>
+<rect x="838" y="332" width="190" height="91" fill="none" stroke="#222" stroke-width="1.4"/>
+<text x="933" y="374" font-family="'Noto Serif', 'Times New Roman', Times, serif" font-size="11" fill="#222" text-anchor="middle">Gian mẫu tro &amp;</text>
+<text x="933" y="389" font-family="'Noto Serif', 'Times New Roman', Times, serif" font-size="11" fill="#222" text-anchor="middle">kho hóa chất</text>
+<text x="933" y="408" font-family="'Noto Serif', 'Times New Roman', Times, serif" font-size="8.5" fill="#222" text-anchor="middle">Ninh An lấy mẫu 20:50–21:20</text>
+<rect x="793" y="468" width="250" height="122" fill="none" stroke="#222" stroke-width="1.4"/>
+<text x="803" y="489" font-family="'Noto Serif', 'Times New Roman', Times, serif" font-size="12" fill="#222" text-anchor="start">Bảng chú giải Vòng 2</text>
+<polyline points="806,503 840,503" fill="none" stroke="#222" stroke-width="3.2" stroke-linecap="butt" stroke-linejoin="round"/>
+<text x="846" y="506" font-family="'Noto Serif', 'Times New Roman', Times, serif" font-size="8" fill="#222" text-anchor="start">tường dày</text>
+<path d="M822,522 L808,531 L822,540 z" fill="#fff" stroke="#222" stroke-width="1.3"/>
+<text x="846" y="534" font-family="'Noto Serif', 'Times New Roman', Times, serif" font-size="8" fill="#4a6b2e" text-anchor="start">cổng / cửa mở</text>
+<rect x="808" y="549" width="30" height="16" fill="url(#hatchLight)" stroke="#222" stroke-width="1.1"/>
+<text x="846" y="561" font-family="'Noto Serif', 'Times New Roman', Times, serif" font-size="8" fill="#222" text-anchor="start">khu lửa nông</text>
+<rect x="808" y="571" width="30" height="15" fill="#fff" stroke="#222" stroke-width="1.1"/>
+  <path d="M818,580 L818,578.2 Q823,573 828,578.2 L828,580" fill="none" stroke="#222" stroke-width="2"/>
+  <path d="M826,580 L826,579.25 Q823,585 820,579.25 L820,580" fill="none" stroke="#222" stroke-width="1.4"/>
+<text x="846" y="582" font-family="'Noto Serif', 'Times New Roman', Times, serif" font-size="8" fill="#222" text-anchor="start">miệng xả bỏ hoang</text>
+<text x="475" y="707" font-family="'Noto Serif', 'Times New Roman', Times, serif" font-size="10" fill="#222" text-anchor="middle" font-style="italic">Sơ đồ ước lượng — không theo tỉ lệ kiến trúc chính xác. Hướng Bắc ở phía trên.</text>
+</svg>

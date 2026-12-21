@@ -72,11 +72,11 @@
     <section class="content">
       <section class="panel panel-cards" data-panel="cards">
       <nav class="round-nav" aria-label="Tiến trình">
-        <button class="round active" data-round="0"><span class="round-dot">⌂</span><span class="round-name">Tổng quan</span><b id="countAll">35</b></button>
+        <button class="round active" data-round="0"><span class="round-dot">⌂</span><span class="round-name">Tổng quan</span><b id="countAll">37</b></button>
         <button class="round" data-round="1"><span class="round-dot">I</span><span class="round-name">Vòng 1 · Tro còn ấm</span><b>8</b></button>
-        <button class="round" data-round="2"><span class="round-dot">II</span><span class="round-name">Vòng 2 · Chuông thiếu một tiếng</span><b>6</b></button>
+        <button class="round" data-round="2"><span class="round-dot">II</span><span class="round-name">Vòng 2 · Chuông thiếu một tiếng</span><b>7</b></button>
         <button class="round" data-round="3"><span class="round-dot">III</span><span class="round-name">Hòm phụ 3B &amp; Vòng 3</span><b>8</b></button>
-        <button class="round" data-round="4"><span class="round-dot">IV</span><span class="round-name">Vòng 4 · Đường tro</span><b>12</b></button>
+        <button class="round" data-round="4"><span class="round-dot">IV</span><span class="round-name">Vòng 4 · Đường tro</span><b>13</b></button>
         <button class="round" data-round="5"><span class="round-dot">V</span><span class="round-name">Vòng 5 · Lời đáp cuối</span><b>1</b></button>
       </nav>
 
@@ -138,6 +138,18 @@
   </nav>
 
   <dialog id="cardDialog" class="modal"><div id="dialogContent"></div></dialog>
+  <dialog id="imageViewer" class="viewer" aria-label="Xem ảnh phóng to">
+    <div class="viewer-stage" id="viewerStage"><img id="viewerImg" alt="" draggable="false"></div>
+    <div class="viewer-bar">
+      <span class="viewer-title" id="viewerTitle"></span>
+      <button class="viewer-btn" id="zoomOut" aria-label="Thu nhỏ">−</button>
+      <span class="viewer-level" id="zoomLevel">100%</span>
+      <button class="viewer-btn" id="zoomIn" aria-label="Phóng to">+</button>
+      <button class="viewer-btn" id="zoomReset" aria-label="Vừa khung">⟲</button>
+      <button class="viewer-btn" id="viewerClose" aria-label="Đóng">×</button>
+    </div>
+    <p class="viewer-hint">Chụm/xoè 2 ngón hoặc cuộn chuột để phóng to · kéo để di chuyển · chạm đúp để phóng nhanh</p>
+  </dialog>
   <dialog id="playersDialog" class="modal"><div class="modal-inner"><button class="close" data-close="playersDialog">×</button><h3>Đổi tên người chơi</h3><p class="muted">Tên mặc định lấy theo các nhân vật trong kịch bản.</p><div id="playerEditor"></div><button class="primary wide" id="savePlayers">Lưu tên</button></div></dialog>
   <dialog id="noteDialog" class="modal"><div class="modal-inner"><button class="close" data-close="noteDialog">×</button><h3>Ghi chú bàn chơi</h3><label>Tiêu đề<input id="noteTitle" placeholder="Ví dụ: Nhóm nghi ngờ Hạ Vũ" /></label><label>Nội dung<textarea id="noteBody" rows="5" placeholder="Ghi nhanh suy luận, thời điểm, người đã nói…"></textarea></label><button class="primary wide" id="saveNote">Lưu ghi chú</button></div></dialog>
 

@@ -14,22 +14,22 @@ Feature: Chọn vòng, lọc theo loại thẻ và tìm kiếm
 
     Examples:
       | vong | so | tieude                          |
-      | 0    | 35 | Tất cả manh mối                 |
+      | 0    | 37 | Tất cả manh mối                 |
       | 1    | 8  | Vòng 1 · Tro còn ấm             |
-      | 2    | 6  | Vòng 2 · Chuông thiếu một tiếng |
+      | 2    | 7  | Vòng 2 · Chuông thiếu một tiếng |
       | 3    | 8  | Hòm phụ 3B & Vòng 3             |
-      | 4    | 12 | Vòng 4 · Đường tro              |
+      | 4    | 13 | Vòng 4 · Đường tro              |
       | 5    | 1  | Vòng 5 · Lời đáp cuối           |
 
   @FR-ROUND-02
-  Scenario: Vòng 2 gồm đúng các thẻ V2
+  Scenario: Vòng 2 gồm đúng các thẻ V2 và bản đồ
     When tôi bấm vòng 2
-    Then lưới thẻ chỉ gồm các thẻ "V2-01, V2-02, V2-03, V2-04, V2-05, V2-06"
+    Then lưới thẻ chỉ gồm các thẻ "V2-01, V2-02, V2-03, V2-04, V2-05, V2-06, SĐ-2"
 
   @FR-ROUND-05
   Scenario: Phụ đề cho biết số thẻ của vòng
     When tôi bấm vòng 4
-    Then phụ đề bảng là "Đang điều phối 12 thẻ của tiến trình này."
+    Then phụ đề bảng là "Đang điều phối 13 thẻ của tiến trình này."
     And số liệu "Đang ở" là "Vòng 4 · Đường tro"
 
   @FR-ROUND-05
@@ -53,11 +53,11 @@ Feature: Chọn vòng, lọc theo loại thẻ và tìm kiếm
 
     Examples:
       | tab       | so |
-      | Tất cả    | 35 |
+      | Tất cả    | 37 |
       | Công khai | 25 |
       | Trao kín  | 2  |
       | GM giữ    | 3  |
-      | Đạo cụ    | 5  |
+      | Đạo cụ    | 7  |
 
   @FR-FILTER-01
   Scenario: Lọc kết hợp vòng và loại
@@ -104,6 +104,7 @@ Feature: Chọn vòng, lọc theo loại thẻ và tìm kiếm
 
   @KI-15 @FR-ROUND-01
   Scenario: Số thẻ trên nút vòng khớp với dữ liệu
-    Then nút vòng 0 ghi số "35"
+    Then nút vòng 0 ghi số "37"
     And nút vòng 3 ghi số "8"
-    And nút vòng 4 ghi số "12"
+    And nút vòng 4 ghi số "13"
+    And nút vòng 2 ghi số "7"

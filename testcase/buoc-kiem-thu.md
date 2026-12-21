@@ -84,6 +84,10 @@ Từ khóa `And` và `But` dùng lại câu của bước đứng trước. Mộ
 | W32 | `tôi mở mục {chuỗi} ở thanh dưới` | Điện thoại: bấm `#bottomNav [data-view]`, với `Thẻ`→`cards`, `Phiếu`→`forms`, `Ghi chú`→`notes`, `Thêm`→`more`. Mở mục khác "Thêm" thì đóng ngăn trước nếu đang mở. |
 | W33 | `tôi đóng ngăn Thêm` | Bấm `#drawerClose`. |
 | W34 | `tôi bấm ra ngoài ngăn Thêm` | Bấm vào nền mờ bên trái ngăn (toạ độ 20,400). |
+| W35 | `tôi bấm phóng to ảnh trong cửa sổ chi tiết` | Bấm `#dialogContent .zoom-open` (nút "⤢ Phóng to"). Bấm vào ảnh trong cửa sổ cũng mở khung xem. |
+| W36 | `tôi bấm nút phóng to {số} lần` | Bấm `#zoomIn` n lần (mỗi lần ×1,6, tối đa 800%). |
+| W37 | `tôi bấm vừa khung` | Bấm `#zoomReset`. |
+| W38 | `tôi đóng khung xem ảnh` | Bấm `#viewerClose`. |
 | W29 | `tôi đợi đồng bộ xong` | Đợi tới khi server giả lập hết yêu cầu đang xử lý và mọi page đã nhận hết sự kiện (hoặc tối đa 2 giây). |
 
 ## 3. Kiểm tra (thường dùng với Then)
@@ -169,6 +173,15 @@ Từ khóa `And` và `But` dùng lại câu của bước đứng trước. Mộ
 | T99 | `máy này không lưu phiếu của {chuỗi}` | Trong LS, `forms[id]` và `answers[id]` đều không có. |
 | T100 | `ô PNL {chuỗi} có chữ {chuỗi}` | Ô theo bảng W20 có value bằng chuỗi. |
 | T101 | `khu phiếu không có nút chọn người chơi` | Không có `#formArea [data-form-player]`. |
+| T102 | `thẻ {chuỗi} có ảnh` | Article của thẻ có đúng 1 `img.card-img`, cuộn tới và ảnh tải xong (`naturalWidth > 0`). |
+| T103 | `thẻ {chuỗi} không có ảnh` | Article của thẻ không có `img.card-img`. |
+| T104 | `cửa sổ chi tiết có ảnh {chuỗi}` | `#cardDialog .detail-figure img` có `src` kết thúc bằng đường dẫn và tải xong. |
+| T104b | `cửa sổ chi tiết không có ảnh` | Không có `#cardDialog .detail-figure`. |
+| T105 | `khung xem ảnh đang mở` | `#imageViewer` có thuộc tính `open` và `#viewerImg` tải xong. |
+| T105b | `khung xem ảnh đang đóng` | `#imageViewer` không có thuộc tính `open`. |
+| T106 | `mức phóng là {chuỗi}` | `#zoomLevel` có chữ đúng bằng chuỗi (ví dụ `256%`). |
+| T107 | `ảnh trong khung xem rộng gấp ít nhất {số} lần khung` | Chiều rộng `#viewerImg` / chiều rộng `#viewerStage` ≥ n. |
+| T108 | `mọi ảnh thẻ trên lưới đều tải được` | Lấy `src` của mọi `img.card-img` trên lưới, `fetch` từng cái: phải trả 200 và kiểu `image/svg+xml`. |
 | T83 | `trang có thuộc tính ngôn ngữ {chuỗi}` | `document.documentElement.lang`. |
 | T84 | `tiêu đề tab là {chuỗi}` | `document.title`. |
 | T85 | `lưới thẻ hiển thị {số} cột` | Đếm số giá trị `offsetLeft` khác nhau của các thẻ trên lưới. |

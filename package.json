@@ -7,7 +7,8 @@
     "test:smoke": "bddgen && playwright test --grep @smoke",
     "test:p0": "bddgen && playwright test --grep @p0",
     "test:report": "playwright show-report",
-    "uigraph": "node tests/uigraph-check.mjs --write"
+    "uigraph": "node tests/uigraph-check.mjs --write",
+    "art": "node tools/gen-art.mjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.1",

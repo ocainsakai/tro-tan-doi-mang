@@ -16,8 +16,11 @@ interface Card {
   trigger?: string;    // Điều kiện phát thẻ, dành cho GM
   assignedTo?: PlayerId; // Chỉ dùng cho kind = 'secret'
   back?: string;       // Chữ in mặt sau (hiện chưa hiển thị)
-  note?: string;       // Ghi chú đạo cụ (hiện chưa hiển thị)
+  note?: string;       // Ghi chú đạo cụ (GM thấy trong cửa sổ chi tiết khi thẻ có ảnh)
+  map?: string;        // Đường dẫn bản đồ SVG (SĐ-2, SĐ-4)
+  art?: false;         // Đặt false để tắt ảnh minh hoạ của thẻ
 }
+// Ảnh của thẻ = map ?? `assets/cards/${artSlug(id)}.svg` (artSlug bỏ dấu: "KÍN-BS" → "kin-bs").
 ```
 Thẻ được tạo bằng hàm `card(id, round, kind, title, body, extra)`. Vì `extra` được trải sau cùng, nó **có thể ghi đè** `kind`. Ví dụ V1-07 khai báo `'public'` nhưng `extra.kind = 'prop'`, nên kết quả là thẻ đạo cụ.
 

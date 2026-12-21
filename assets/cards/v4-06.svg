@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180" role="img" aria-label="Minh hoạ V4-06">
+<defs><radialGradient id="bg" cx="50%" cy="35%" r="80%"><stop offset="0" stop-color="#3a2b27"/><stop offset="1" stop-color="#1a1413"/></radialGradient></defs>
+<rect width="320" height="180" fill="url(#bg)"/>
+<path d="M0,120 q80,-60 160,-50 q80,10 160,-30 v140 h-320 z" fill="#2c2320" stroke="#8d8178" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M120,150 v-50 q40,-26 80,0 v50" fill="#0f0c0c" stroke="#bfae98" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="196" y="116" width="30" height="8" rx="0" fill="#b4553f" stroke="none" stroke-width="2"/>
+<path d="M226,120 l12,-10" fill="none" stroke="#b4553f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M136,118 h-14" fill="none" stroke="#bfae98" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 3"/>
+<text x="100" y="106" font-family="'Noto Serif','Times New Roman',serif" font-size="10" fill="#bfae98" text-anchor="end" font-style="italic">tay kéo trong: mất</text>
+<text x="262" y="140" font-family="'Noto Serif','Times New Roman',serif" font-size="10" fill="#b4553f" text-anchor="middle" font-style="italic">chốt ngoài: gài</text>
+</svg>

@@ -433,3 +433,44 @@ step('ô PNL {string} có chữ {string}', async (_c, page, f: string, v: string
   expect(page.locator(PNL[f])).toHaveValue(v));
 step('khu phiếu không có nút chọn người chơi', async (_c, page) =>                                       // T101
   expect(page.locator('#formArea [data-form-player]')).toHaveCount(0));
+
+// ======================= 6. Ảnh thẻ, bản đồ, khung xem phóng to =======================
+const imgLoaded = (loc: ReturnType<Page['locator']>) => expect.poll(() => loc.evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0), { timeout: 3000 }).toBe(true);
+step('thẻ {string} có ảnh', async (_c, page, id: string) => {                                              // T102
+  const img = cardArticle(page, id).locator('img.card-img');
+  await expect(img).toHaveCount(1);
+  await img.scrollIntoViewIfNeeded();
+  await imgLoaded(img);
+});
+step('thẻ {string} không có ảnh', async (_c, page, id: string) =>                                          // T103
+  expect(cardArticle(page, id).locator('img.card-img')).toHaveCount(0));
+step('cửa sổ chi tiết có ảnh {string}', async (_c, page, file: string) => {                              // T104
+  const img = page.locator('#cardDialog .detail-figure img');
+  await expect(img).toHaveAttribute('src', new RegExp(file.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$'));
+  await imgLoaded(img);
+});
+step('cửa sổ chi tiết không có ảnh', async (_c, page) => expect(page.locator('#cardDialog .detail-figure')).toHaveCount(0)); // T104b
+step('tôi bấm phóng to ảnh trong cửa sổ chi tiết', async (_c, page) => page.click('#dialogContent .zoom-open')); // W35
+step('tôi bấm nút phóng to {int} lần', async (_c, page, n: number) => { for (let i = 0; i < n; i++) await page.click('#zoomIn'); }); // W36
+step('tôi bấm vừa khung', async (_c, page) => page.click('#zoomReset'));                                   // W37
+step('tôi đóng khung xem ảnh', async (_c, page) => page.click('#viewerClose'));                            // W38
+step('khung xem ảnh đang mở', async (_c, page) => {                                                       // T105
+  await expect(page.locator('#imageViewer')).toHaveAttribute('open', '');
+  await imgLoaded(page.locator('#viewerImg'));
+});
+step('khung xem ảnh đang đóng', async (_c, page) => expect(page.locator('#imageViewer')).not.toHaveAttribute('open')); // T105b
+step('mức phóng là {string}', async (_c, page, s: string) => expect(page.locator('#zoomLevel')).toHaveText(s)); // T106
+step('ảnh trong khung xem rộng gấp ít nhất {int} lần khung', async (_c, page, n: number) => {              // T107
+  const r = await page.evaluate(() => document.getElementById('viewerImg')!.getBoundingClientRect().width / document.getElementById('viewerStage')!.getBoundingClientRect().width);
+  expect(r).toBeGreaterThanOrEqual(n);
+});
+step('mọi ảnh thẻ trên lưới đều tải được', async (_c, page) => {                                           // T108
+  const srcs = await page.locator('#cardsGrid img.card-img').evaluateAll(els => els.map(e => (e as HTMLImageElement).src));
+  expect(srcs.length).toBeGreaterThan(0);
+  const bad = await page.evaluate(async list => {
+    const out: string[] = [];
+    for (const s of list) { const r = await fetch(s); const t = r.headers.get('content-type') || ''; if (!r.ok || !/svg/.test(t)) out.push(`${s} ${r.status} ${t}`); }
+    return out;
+  }, srcs);
+  expect(bad).toEqual([]);
+});

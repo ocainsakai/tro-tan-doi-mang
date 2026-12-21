@@ -25,7 +25,7 @@ Feature: Đồng bộ trạng thái phòng giữa nhiều thiết bị
     Given Supabase không được cấu hình
     And tôi đã đăng nhập là "gm"
     Then nhãn mạng là "Chưa nối mạng"
-    And lưới thẻ có đúng 35 thẻ
+    And lưới thẻ có đúng 37 thẻ
 
   @FR-SYNC-06
   Scenario Outline: Nhãn lỗi khi kết nối gặp sự cố
@@ -122,7 +122,7 @@ Feature: Đồng bộ trạng thái phòng giữa nhiều thiết bị
       """
     Then nhãn phiên là "Đang vào: Bạch Sa"
     And công tắc Chế độ GM bị ẩn
-    And lưới thẻ có đúng 10 thẻ
+    And lưới thẻ có đúng 11 thẻ
     And lưới thẻ không có thẻ "KÍN-NA"
 
   # ---------- Đẩy và nhận thay đổi ----------

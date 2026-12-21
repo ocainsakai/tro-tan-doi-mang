@@ -21,11 +21,11 @@
 
 | `round` | Tên hiển thị | Số thẻ |
 |---------|--------------|--------|
-| 0 | Tổng quan (xem tất cả, không phải một vòng) | 35 |
+| 0 | Tổng quan (xem tất cả, không phải một vòng) | 37 |
 | 1 | Vòng 1 · Tro còn ấm | 8 |
-| 2 | Vòng 2 · Chuông thiếu một tiếng | 6 |
+| 2 | Vòng 2 · Chuông thiếu một tiếng | 7 |
 | 3 | Hòm phụ 3B & Vòng 3 | 8 |
-| 4 | Vòng 4 · Đường tro | 12 |
+| 4 | Vòng 4 · Đường tro | 13 |
 | 5 | Vòng 5 · Lời đáp cuối | 1 |
 
 ## 3. Loại thẻ (`kind`)
@@ -37,7 +37,7 @@
 | `gm` | GM GIỮ | `--gm` #b45c57 | Chỉ GM | GM rút ra hoặc đọc vào đúng lúc |
 | `prop` | ĐẠO CỤ | `--prop` #8b8cae | Mọi người | Mẫu tro hoặc giấy tờ vật lý đi kèm |
 
-Thống kê: 25 thẻ công khai, 5 đạo cụ, 3 thẻ GM giữ, 2 thẻ kín, tổng 35.
+Thống kê: 25 thẻ công khai, 7 đạo cụ (gồm 2 bản đồ), 3 thẻ GM giữ, 2 thẻ kín, tổng 37. File Manh mối kiểm kê 35 thẻ/tờ; 2 bản đồ A4 là đạo cụ đi kèm phong bì Vòng 2 và Vòng 4.
 
 ## 4. Danh mục thẻ
 
@@ -66,6 +66,7 @@ Cột: **ID** · **Vòng** · **Loại** · **Tiêu đề** · **Trường phụ
 | V2-04 | public | Sổ mượn chìa khóa khu lò | |
 | V2-05 | public | Ghi chú khu lò & gian mẫu tro | |
 | V2-06 | public | Cổng lối phía tây | |
+| SĐ-2 | prop | Bản đồ Miếu Tro (gốc A4) | map: `assets/maps/so-do-vong-2.svg`; note: bỏ chung phong bì Vòng 2 |
 
 ### Hòm phụ 3B & Vòng 3
 
@@ -94,6 +95,7 @@ Cột: **ID** · **Vòng** · **Loại** · **Tiêu đề** · **Trường phụ
 | V4-07 | prop | Mẫu C — Bụi đường tro | sample: MẪU C |
 | V4-08 | prop | Mẫu D — Bùn tro ẩm cửa xả | sample: MẪU D |
 | V4-09 | public | Vết bùn tro ẩm trên gấu áo Hạ Vũ | |
+| SĐ-4 | prop | Giấy can — Lớp ngầm Vòng 4: Đường tro | map: `assets/maps/so-do-vong-4.svg`; note: bỏ chung phong bì Vòng 4 |
 | KÍN-BS | secret | Ký ức khoảnh khắc chuông 12 | assignedTo: `bachsa`; trigger: trao ngay khi mở đầu Vòng 4 |
 | KÍN-NA | secret | Xác nhận hóa chất trên sổ cháy dở | assignedTo: `ninan`; trigger: chỉ trao khi Ninh An kiểm tra V4-04 |
 

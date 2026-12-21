@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180" role="img" aria-label="Minh hoạ V4-03">
+<defs><radialGradient id="bg" cx="50%" cy="35%" r="80%"><stop offset="0" stop-color="#3a2b27"/><stop offset="1" stop-color="#1a1413"/></radialGradient></defs>
+<rect width="320" height="180" fill="url(#bg)"/>
+<path d="M120,60 l50,-10 l40,30 l-20,50 l-60,6 l-24,-40 z" fill="#121014" stroke="#bfae98" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M150,60 l20,40 M170,50 l-6,30 l30,10" fill="none" stroke="#4d4a55" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M150,72 l14,-4" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.5"/>
+<circle cx="260" cy="130" r="18" fill="none" stroke="#c9ccd1" stroke-width="4"/><circle cx="260" cy="130" r="14" fill="none" stroke="#fff" stroke-width="1" opacity="0.35"/><path d="M249.2,116.5 a18,18 0 0 1 16.2,-4.5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.5"/>
+<text x="258" y="166" font-family="'Noto Serif','Times New Roman',serif" font-size="10" fill="#bfae98" text-anchor="middle" font-style="italic">khác nhẫn lễ</text>
+</svg>

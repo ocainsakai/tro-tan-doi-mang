@@ -1,7 +1,7 @@
 {
   "meta": {
     "app": "Tro tàn trả mạng — Bàn thẻ manh mối",
-    "version": "2026-12-22b",
+    "version": "2026-12-22c",
     "primaryViewport": {
       "name": "phone-portrait",
       "width": 390,
@@ -42,7 +42,8 @@
       "E.*": "phần tử giao diện",
       "TR-*": "chuyển tiếp",
       "MP-*": "phát hiện về bố cục điện thoại dọc",
-      "P-*": "ngăn kéo (drawer) trên điện thoại"
+      "P-*": "ngăn kéo (drawer) trên điện thoại",
+      "D-VIEWER": "khung xem ảnh toàn màn hình"
     }
   },
   "roles": {
@@ -817,6 +818,18 @@
             "T98"
           ],
           "note": "data-form-owner = chủ phiếu đang hiện"
+        },
+        {
+          "id": "E.card.img",
+          "selector": "#cardsGrid img.card-img",
+          "kind": "image",
+          "dynamic": true,
+          "note": "Chỉ hiện khi thẻ không khoá với người đang xem. Nguồn: c.map hoặc assets/cards/<mã không dấu>.svg",
+          "asserts": [
+            "T102",
+            "T103",
+            "T108"
+          ]
         }
       ],
       "spec": [
@@ -961,12 +974,35 @@
           "selector": "#cardDialog button.close",
           "kind": "button",
           "label": "×"
+        },
+        {
+          "id": "E.dlg.figure",
+          "selector": "#cardDialog .detail-figure img",
+          "kind": "image",
+          "dynamic": true,
+          "note": "Bấm vào ảnh cũng mở khung xem",
+          "asserts": [
+            "T104",
+            "T104b"
+          ]
+        },
+        {
+          "id": "E.dlg.zoom",
+          "selector": "#dialogContent .zoom-open",
+          "kind": "button",
+          "label": "⤢ Phóng to",
+          "dynamic": true,
+          "steps": [
+            "W35"
+          ]
         }
       ],
       "spec": [
         "FR-CARD-20",
         "FR-CARD-21",
-        "FR-CARD-22"
+        "FR-CARD-22",
+        "FR-IMG-02",
+        "FR-IMG-03"
       ]
     },
     {
@@ -1035,6 +1071,97 @@
       "spec": [
         "FR-NOTE-01",
         "FR-NOTE-02"
+      ]
+    },
+    {
+      "id": "D-VIEWER",
+      "name": "Khung xem ảnh phóng to",
+      "kind": "dialog",
+      "root": "#imageViewer",
+      "modal": true,
+      "description": "Toàn màn hình. Phóng 100–800% bằng chụm/xoè 2 ngón, cuộn chuột, chạm đúp hoặc nút +/−; kéo để di chuyển. Phóng bằng cách đổi kích thước thật của ảnh nên SVG luôn nét.",
+      "portrait": {
+        "layout": "Ảnh chiếm toàn bộ phần trên; thanh điều khiển ở đáy (vùng ngón cái), nút 44×44."
+      },
+      "elements": [
+        {
+          "id": "E.viewer.stage",
+          "selector": "#viewerStage",
+          "kind": "region",
+          "note": "touch-action: none; nhận pointer/wheel"
+        },
+        {
+          "id": "E.viewer.img",
+          "selector": "#viewerImg",
+          "kind": "image",
+          "asserts": [
+            "T105",
+            "T107"
+          ]
+        },
+        {
+          "id": "E.viewer.zoomIn",
+          "selector": "#zoomIn",
+          "kind": "button",
+          "label": "+",
+          "steps": [
+            "W36"
+          ],
+          "tapSize": [
+            44,
+            44
+          ]
+        },
+        {
+          "id": "E.viewer.zoomOut",
+          "selector": "#zoomOut",
+          "kind": "button",
+          "label": "−",
+          "tapSize": [
+            44,
+            44
+          ]
+        },
+        {
+          "id": "E.viewer.reset",
+          "selector": "#zoomReset",
+          "kind": "button",
+          "label": "⟲",
+          "steps": [
+            "W37"
+          ],
+          "tapSize": [
+            44,
+            44
+          ]
+        },
+        {
+          "id": "E.viewer.level",
+          "selector": "#zoomLevel",
+          "kind": "text",
+          "asserts": [
+            "T106"
+          ]
+        },
+        {
+          "id": "E.viewer.close",
+          "selector": "#viewerClose",
+          "kind": "button",
+          "label": "×",
+          "steps": [
+            "W38"
+          ],
+          "tapSize": [
+            44,
+            44
+          ]
+        }
+      ],
+      "asserts": [
+        "T105b"
+      ],
+      "spec": [
+        "FR-IMG-04"
       ]
     },
     {
@@ -1939,6 +2066,84 @@
       "ki": [
         "KI-13"
       ]
+    },
+    {
+      "id": "TR-34",
+      "from": "D-CARD",
+      "to": "D-VIEWER",
+      "trigger": {
+        "element": "E.dlg.zoom",
+        "event": "click",
+        "alt": [
+          "E.dlg.figure"
+        ]
+      },
+      "guard": "thẻ có ảnh và người xem được đọc thẻ",
+      "effects": [
+        "mở ảnh, vừa khung 100%"
+      ],
+      "sync": "none",
+      "steps": [
+        "W35"
+      ],
+      "asserts": [
+        "T105",
+        "T106"
+      ],
+      "spec": [
+        "FR-IMG-04"
+      ]
+    },
+    {
+      "id": "TR-35",
+      "from": "D-VIEWER",
+      "to": "D-VIEWER",
+      "trigger": {
+        "element": "E.viewer.zoomIn",
+        "event": "click",
+        "alt": [
+          "E.viewer.zoomOut",
+          "E.viewer.reset",
+          "E.viewer.stage"
+        ]
+      },
+      "effects": [
+        "scale 1–8, pan trong giới hạn"
+      ],
+      "sync": "none",
+      "steps": [
+        "W36",
+        "W37"
+      ],
+      "asserts": [
+        "T106",
+        "T107"
+      ],
+      "spec": [
+        "FR-IMG-04"
+      ]
+    },
+    {
+      "id": "TR-36",
+      "from": "D-VIEWER",
+      "to": "D-CARD",
+      "trigger": {
+        "element": "E.viewer.close",
+        "event": "click",
+        "alt": [
+          "Esc"
+        ]
+      },
+      "sync": "none",
+      "steps": [
+        "W38"
+      ],
+      "asserts": [
+        "T105b"
+      ],
+      "spec": [
+        "FR-IMG-04"
+      ]
     }
   ],
   "syncMachine": {
@@ -2156,6 +2361,18 @@
     "spec": [
       "FR-SYNC-08",
       "FR-FORM-05"
+    ]
+  },
+  "assets": {
+    "description": "Hình sinh bởi tools/gen-art.mjs (sửa tools/art/maps.mjs, tools/art/cards.mjs rồi chạy lại).",
+    "maps": {
+      "SĐ-2": "assets/maps/so-do-vong-2.svg",
+      "SĐ-4": "assets/maps/so-do-vong-4.svg"
+    },
+    "cards": "assets/cards/<mã không dấu>.svg — 35 ảnh, khung 320×180",
+    "spec": [
+      "FR-IMG-01",
+      "FR-IMG-03"
     ]
   }
 }

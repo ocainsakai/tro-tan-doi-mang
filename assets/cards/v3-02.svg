@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180" role="img" aria-label="Minh hoạ V3-02">
+<defs><radialGradient id="bg" cx="50%" cy="35%" r="80%"><stop offset="0" stop-color="#3a2b27"/><stop offset="1" stop-color="#1a1413"/></radialGradient></defs>
+<rect width="320" height="180" fill="url(#bg)"/>
+<path d="M90,46 l130,-10 l6,40 l-8,10 l10,14 l-8,40 l-128,8 z" fill="#d9c6a3" stroke="#bfae98" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M218,36 l8,40 l-8,10 l10,14 l-8,40" fill="none" stroke="#2a1a12" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+<text x="150" y="104" font-family="'Noto Serif','Times New Roman',serif" font-size="20" fill="#2b1d16" text-anchor="middle" font-style="italic" transform="rotate(-2 150 104)">Đèn giữ tên.</text>
+<path d="M250,70 c-8,-12 8,-20 0,-32 c-8,-12 8,-20 0,-30" fill="none" stroke="#8d8178" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/><path d="M262,70 c-8,-12 8,-20 0,-32 c-8,-12 8,-20 0,-30" fill="none" stroke="#8d8178" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.5499999999999999"/><path d="M274,70 c-8,-12 8,-20 0,-32 c-8,-12 8,-20 0,-30" fill="none" stroke="#8d8178" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.39999999999999997"/>
+</svg>

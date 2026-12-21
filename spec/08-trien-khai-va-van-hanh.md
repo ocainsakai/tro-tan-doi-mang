@@ -54,6 +54,12 @@ Lưu ý gói Free: project bị tạm dừng sau một thời gian không hoạt
 - Một máy mất kết nối: tải lại trang thì máy đó lấy lại trạng thái từ server.
 - Kết thúc buổi: xuất JSON lần cuối để lưu kết quả Phiếu A, B và PNL.
 
+## 5b. Hình ảnh
+
+- Bản đồ và ảnh minh hoạ là SVG trong `assets/`, sinh bằng `node tools/gen-art.mjs`.
+- Muốn chỉnh bản đồ: sửa `tools/art/maps.mjs` (toạ độ theo khung 1134×756 của ảnh gốc trong `Sơ đồ/`). Muốn chỉnh minh hoạ: sửa hàm của thẻ trong `tools/art/cards.mjs`. Sau đó chạy lại lệnh trên.
+- Muốn dùng ảnh khác (ví dụ ảnh chụp đạo cụ thật): đặt file vào `assets/` và gán `map:` (bản đồ) hoặc đổi file `assets/cards/<mã>.svg`.
+
 ## 6. Quản lý phiên bản
 
 - Mã nguồn quản lý bằng git trên GitHub, nhánh chính là `main`, và nhánh này chính là bản production.

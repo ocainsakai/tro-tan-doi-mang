@@ -2,7 +2,7 @@
 
 > File sinh tự động bởi `node tests/uigraph-check.mjs --write`. Không sửa tay.
 
-Chuyển tiếp có kịch bản: **33/33**.
+Chuyển tiếp có kịch bản: **36/36**.
 
 | Chuyển tiếp | Từ → Đến | Bước | Kịch bản (file) | Điện thoại dọc |
 |---|---|---|---|---|
@@ -12,13 +12,13 @@ Chuyển tiếp có kịch bản: **33/33**.
 | ✅ TR-04 | S-LOGIN → S-BOARD | W01, W02, W03 | 01-dang-nhap.feature, 05-nguoi-choi-va-ghi-chu.feature, 06-phieu.feature, 07-dong-bo.feature, 10-bao-mat.feature | được |
 | ✅ TR-05 | S-LOGIN → S-BOARD | W01, W02, W03 | 01-dang-nhap.feature, 05-nguoi-choi-va-ghi-chu.feature, 06-phieu.feature, 07-dong-bo.feature, 10-bao-mat.feature | được |
 | ✅ TR-06 | S-BOARD → S-LOGIN | W21 | 01-dang-nhap.feature, 05-nguoi-choi-va-ghi-chu.feature, 06-phieu.feature, 07-dong-bo.feature, 10-bao-mat.feature, 11-dieu-huong-dien-thoai.feature | qua ngăn Thêm |
-| ✅ TR-07 | S-BOARD → S-BOARD | W04 | 02-quyen-xem-the.feature, 04-vong-loc-tim-kiem.feature, 07-dong-bo.feature, 08-luu-xuat-in.feature | được |
+| ✅ TR-07 | S-BOARD → S-BOARD | W04 | 02-quyen-xem-the.feature, 04-vong-loc-tim-kiem.feature, 07-dong-bo.feature, 08-luu-xuat-in.feature, 12-anh-va-ban-do.feature | được |
 | ✅ TR-08 | S-BOARD → S-BOARD | W05 | 02-quyen-xem-the.feature, 04-vong-loc-tim-kiem.feature, 07-dong-bo.feature | được |
 | ✅ TR-09 | S-BOARD → S-BOARD | W06 | 04-vong-loc-tim-kiem.feature | được |
 | ✅ TR-10 | S-BOARD → S-BOARD | W09, W10 | 02-quyen-xem-the.feature | qua ngăn Thêm |
 | ✅ TR-11 | S-BOARD → S-BOARD | W11 | 02-quyen-xem-the.feature | qua ngăn Thêm |
-| ✅ TR-12 | S-BOARD → D-CARD | W07 | 02-quyen-xem-the.feature, 03-mo-the-va-chi-tiet.feature, 07-dong-bo.feature, 08-luu-xuat-in.feature, 10-bao-mat.feature, 11-dieu-huong-dien-thoai.feature | được |
-| ✅ TR-13 | S-BOARD → D-CARD | W07 | 02-quyen-xem-the.feature, 03-mo-the-va-chi-tiet.feature, 07-dong-bo.feature, 08-luu-xuat-in.feature, 10-bao-mat.feature, 11-dieu-huong-dien-thoai.feature | được |
+| ✅ TR-12 | S-BOARD → D-CARD | W07 | 02-quyen-xem-the.feature, 03-mo-the-va-chi-tiet.feature, 07-dong-bo.feature, 08-luu-xuat-in.feature, 10-bao-mat.feature, 11-dieu-huong-dien-thoai.feature, 12-anh-va-ban-do.feature | được |
+| ✅ TR-13 | S-BOARD → D-CARD | W07 | 02-quyen-xem-the.feature, 03-mo-the-va-chi-tiet.feature, 07-dong-bo.feature, 08-luu-xuat-in.feature, 10-bao-mat.feature, 11-dieu-huong-dien-thoai.feature, 12-anh-va-ban-do.feature | được |
 | ✅ TR-14 | D-CARD → S-BOARD | W08 | 03-mo-the-va-chi-tiet.feature, 08-luu-xuat-in.feature | được |
 | ✅ TR-15 | S-BOARD → D-PLAYERS | W12 | 05-nguoi-choi-va-ghi-chu.feature, 10-bao-mat.feature | qua ngăn Thêm |
 | ✅ TR-16 | D-PLAYERS → S-BOARD | W12 | 05-nguoi-choi-va-ghi-chu.feature, 10-bao-mat.feature | được |
@@ -39,5 +39,8 @@ Chuyển tiếp có kịch bản: **33/33**.
 | ✅ TR-31 | P-MORE → S-BOARD | W33, W34 | 11-dieu-huong-dien-thoai.feature | được |
 | ✅ TR-32 | S-BOARD → D-NOTE | W31 | 08-luu-xuat-in.feature, 11-dieu-huong-dien-thoai.feature | được |
 | ✅ TR-33 | S-BOARD → S-BOARD | W20, W17 | 06-phieu.feature, 07-dong-bo.feature, 10-bao-mat.feature | được |
+| ✅ TR-34 | D-CARD → D-VIEWER | W35 | 12-anh-va-ban-do.feature | được |
+| ✅ TR-35 | D-VIEWER → D-VIEWER | W36, W37 | 12-anh-va-ban-do.feature | được |
+| ✅ TR-36 | D-VIEWER → D-CARD | W38 | 12-anh-va-ban-do.feature | được |
 
 Mọi bước W/T đều gắn vào graph.

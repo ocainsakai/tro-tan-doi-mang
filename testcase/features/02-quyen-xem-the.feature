@@ -7,9 +7,9 @@ Feature: Ai được thấy thẻ nào
     Given trình duyệt mới
 
   @smoke @FR-CARD-02 @FR-CARD-05
-  Scenario: GM thấy đủ 35 thẻ và đọc được cả thẻ chưa mở
+  Scenario: GM thấy đủ 37 thẻ và đọc được cả thẻ chưa mở
     Given tôi đã đăng nhập là "gm"
-    Then lưới thẻ có đúng 35 thẻ
+    Then lưới thẻ có đúng 37 thẻ
     And thẻ "V5-01" hiện nội dung
     And thẻ "KÍN-NA" hiện nội dung
 
@@ -21,12 +21,12 @@ Feature: Ai được thấy thẻ nào
 
     Examples:
       | id        | vong | so |
-      | havu      | 0    | 30 |
+      | havu      | 0    | 32 |
       | havu      | 3    | 7  |
-      | havu      | 4    | 9  |
-      | bachsa    | 0    | 31 |
-      | bachsa    | 4    | 10 |
-      | ninan     | 4    | 10 |
+      | havu      | 4    | 10 |
+      | bachsa    | 0    | 33 |
+      | bachsa    | 4    | 11 |
+      | ninan     | 4    | 11 |
 
   @FR-CARD-02
   Scenario: Vòng 5 của người chơi trống vì chỉ có thẻ GM giữ
@@ -54,7 +54,7 @@ Feature: Ai được thấy thẻ nào
   @FR-CARD-02
   Scenario: Chưa đăng nhập thì mọi thẻ sau lớp đăng nhập đều khoá
     Given tôi đang mở trang
-    Then lưới thẻ có đúng 30 thẻ
+    Then lưới thẻ có đúng 32 thẻ
     And thẻ "V1-01" đang khóa
     And lưới thẻ không có thẻ "V5-01"
 
@@ -67,7 +67,7 @@ Feature: Ai được thấy thẻ nào
   Scenario: Người chơi cố bật Chế độ GM bằng cách sửa DOM thì không có tác dụng
     Given tôi đã đăng nhập là "havu"
     When tôi bật công tắc Chế độ GM
-    Then lưới thẻ có đúng 30 thẻ
+    Then lưới thẻ có đúng 32 thẻ
     And lưới thẻ không có thẻ "V5-01"
     And thẻ "V1-01" đang khóa
 
@@ -97,7 +97,7 @@ Feature: Ai được thấy thẻ nào
     Given tôi đã đăng nhập là "gm"
     When tôi bấm tên người chơi "bachsa" ở thanh bên
     And tôi tắt công tắc Chế độ GM
-    Then lưới thẻ có đúng 31 thẻ
+    Then lưới thẻ có đúng 33 thẻ
     And lưới thẻ có các thẻ "KÍN-BS"
     And lưới thẻ không có thẻ "KÍN-NA, V5-01"
 
@@ -106,4 +106,4 @@ Feature: Ai được thấy thẻ nào
     Given tôi đã đăng nhập là "gm"
     When tôi tắt công tắc Chế độ GM
     And tôi bật công tắc Chế độ GM
-    Then lưới thẻ có đúng 35 thẻ
+    Then lưới thẻ có đúng 37 thẻ

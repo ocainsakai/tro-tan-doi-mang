@@ -137,6 +137,15 @@ Trạng thái: ✅ đã có · ⚠️ có nhưng lệch (xem KI ở [09](09-van-
 | FR-SYNC-08 | Phiếu không nằm trong bản ghi chung của phòng. Mỗi người chơi có bản ghi `<phòng>:p:<id>` (phiếu, do người đó ghi) và `<phòng>:gm:<id>` (kết quả GM trả, do GM ghi). Máy người chơi chỉ tải và theo dõi 2 bản ghi của mình; máy GM tải và theo dõi cả 12. | ✅ |
 | FR-SYNC-07 | Không có cấu hình hoặc không có mạng thì app vẫn chạy cục bộ đầy đủ. | ✅ |
 
+## IMG — Ảnh thẻ và bản đồ
+
+| Mã | Yêu cầu | TT |
+|----|---------|----|
+| FR-IMG-01 | Mỗi thẻ có một ảnh minh hoạ (SVG vẽ theo nội dung kịch bản, `assets/cards/<mã không dấu>.svg`), hiện ở đầu thẻ trên lưới và trong cửa sổ chi tiết. | ✅ |
+| FR-IMG-02 | Ảnh **KHÔNG ĐƯỢC** hiện khi người xem chưa được đọc thẻ (thẻ khoá, thẻ GM giữ, thẻ kín của người khác). | ✅ |
+| FR-IMG-03 | Hai bản đồ trong file Manh mối là 2 thẻ đạo cụ: **SĐ-2** "Bản đồ Miếu Tro (gốc A4)" ở Vòng 2 (bỏ chung phong bì Vòng 2), **SĐ-4** "Giấy can — Lớp ngầm Vòng 4" ở Vòng 4 (bỏ chung phong bì Vòng 4). Bản đồ là SVG vector vẽ lại từ `Sơ đồ/Vòng 2.png` và `Sơ đồ/vòng 4.png`. | ✅ |
+| FR-IMG-04 | Bấm ảnh hoặc "⤢ Phóng to" thì mở khung xem toàn màn hình: phóng 100–800% bằng chụm/xoè 2 ngón, cuộn chuột, chạm đúp hoặc nút +/−; kéo để di chuyển; nút ⟲ vừa khung; × hoặc Esc để đóng. Ảnh phải nét ở mọi mức phóng. | ✅ |
+
 ## NAV — Điều hướng trên điện thoại dọc (≤760px)
 
 | Mã | Yêu cầu | TT |

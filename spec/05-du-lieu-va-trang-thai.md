@@ -51,7 +51,7 @@ interface AppState {
   notes: { title: string; body: string; time: string }[];   // time: chuỗi toLocaleString('vi-VN')
   // ── Phiếu kín (không nằm trong phần chung; đồng bộ qua bản ghi riêng) ──
   forms: Partial<Record<PlayerId, {
-    a?: { [i: '0'|'1'|'2'|'3'|'4']: string; callHami?: boolean };
+    a?: { [i: '0'|'1'|'2'|'3'|'4']: string };
     b?: '' | '1' | '2' | '3';
     pnl?: { round: string; goal: string; question: string };
   }>>;                                    // máy người chơi chỉ giữ phiếu của chính mình

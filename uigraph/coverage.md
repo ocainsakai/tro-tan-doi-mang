@@ -25,7 +25,7 @@ Chuyển tiếp có kịch bản: **40/40**.
 | ✅ TR-17 | S-BOARD → D-NOTE | W13 | 05-nguoi-choi-va-ghi-chu.feature, 07-dong-bo.feature, 10-bao-mat.feature, 11-dieu-huong-dien-thoai.feature, 13-van-moi.feature | được |
 | ✅ TR-18 | D-NOTE → S-BOARD | W13 | 05-nguoi-choi-va-ghi-chu.feature, 07-dong-bo.feature, 10-bao-mat.feature, 11-dieu-huong-dien-thoai.feature, 13-van-moi.feature | được |
 | ✅ TR-19 | S-BOARD → S-BOARD | W14 | 06-phieu.feature, 07-dong-bo.feature, 10-bao-mat.feature | được |
-| ✅ TR-20 | S-BOARD → S-BOARD | W15, W16, W17 | 06-phieu.feature, 07-dong-bo.feature, 10-bao-mat.feature, 13-van-moi.feature | được |
+| ✅ TR-20 | S-BOARD → S-BOARD | W15, W17 | 06-phieu.feature, 07-dong-bo.feature, 10-bao-mat.feature, 13-van-moi.feature | được |
 | ✅ TR-21 | S-BOARD → S-BOARD | W18, W17 | 06-phieu.feature, 07-dong-bo.feature, 10-bao-mat.feature, 13-van-moi.feature | được |
 | ✅ TR-22 | S-BOARD → S-BOARD | W19 | 06-phieu.feature, 07-dong-bo.feature, 10-bao-mat.feature | được |
 | ✅ TR-23 | S-BOARD → S-BOARD | W20, W17 | 06-phieu.feature, 07-dong-bo.feature, 10-bao-mat.feature, 13-van-moi.feature | được |

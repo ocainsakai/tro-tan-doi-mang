@@ -130,7 +130,7 @@ Cột: **ID** · **Vòng** · **Loại** · **Tiêu đề** · **Trường phụ
 4. Vai trò thật của Thẩm Độ trong đêm biến cố 13 năm trước là gì?
 5. Lễ Trả Tro thật sự là gì? Bóng trong chiếc đèn đen là ai — và điều người đó thật sự muốn nhất là gì?
 
-- ☐ Chốt bắt buộc: gọi tên thật "Hạ Miên" (`forms[id].a.callHami`).
+- (Ô tích "Chốt bắt buộc: gọi tên thật Hạ Miên" đã bỏ khỏi app ngày 2026-12-22; câu 5 vẫn hỏi về Hạ Miên.)
 
 ### Phiếu B — Quyết định của những người ở lại (mỗi người tự chọn 1 hướng, 3 phút)
 

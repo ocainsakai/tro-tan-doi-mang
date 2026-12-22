@@ -380,7 +380,7 @@ function renderForms(active='a'){
     :`<p class="form-privacy">🔒 Phiếu riêng của ${name}. Chỉ bạn và GM xem được.</p>`;
   let body='';
   if(active==='a'){
-    body=`<div class="form-panel" data-form-owner="${owner}"><div class="form-head"><h3>Phiếu A — Khôi phục vụ án</h3><span class="muted">Mỗi người tự điền · 4 phút</span></div>${formQuestionsA.map((q,i)=>`<div class="question"><label>${i+1}. ${q}</label><textarea data-a="${i}" rows="2" ${ro}>${escapeHtml(a[i]||'')}</textarea></div>`).join('')}<label class="choice"><input type="checkbox" id="callHami" ${a.callHami?'checked':''} ${dis}/> Chốt bắt buộc: gọi tên thật “Hạ Miên”</label>${gm?'':'<button class="primary save-form" id="saveFormA">Lưu Phiếu A</button>'}</div>`;
+    body=`<div class="form-panel" data-form-owner="${owner}"><div class="form-head"><h3>Phiếu A — Khôi phục vụ án</h3><span class="muted">Mỗi người tự điền · 4 phút</span></div>${formQuestionsA.map((q,i)=>`<div class="question"><label>${i+1}. ${q}</label><textarea data-a="${i}" rows="2" ${ro}>${escapeHtml(a[i]||'')}</textarea></div>`).join('')}${gm?'':'<button class="primary save-form" id="saveFormA">Lưu Phiếu A</button>'}</div>`;
   } else if(active==='b'){
     body=`<div class="form-panel" data-form-owner="${owner}"><div class="form-head"><h3>Phiếu B — Quyết định của những người ở lại</h3><span class="muted">Mỗi người tự chọn 1 hướng · 3 phút</span></div><div class="choice-row">${formChoicesB.map((x,i)=>`<label class="choice"><input type="radio" name="choiceB" value="${i+1}" ${f.b==i+1?'checked':''} ${dis}/> ${i+1} — ${x}</label>`).join('')}</div>${gm?'':'<button class="primary save-form" id="saveFormB">Lưu quyết định</button>'}</div>`;
   } else {
@@ -390,7 +390,7 @@ function renderForms(active='a'){
   area.innerHTML=head+body;
   area.querySelectorAll('[data-form-player]').forEach(b=>b.onclick=()=>{state.formsViewing=b.dataset.formPlayer;saveLocal();renderForms(active)});
   const me=state.session?.id;
-  document.getElementById('saveFormA')?.addEventListener('click',()=>{const next={};document.querySelectorAll('[data-a]').forEach(x=>next[x.dataset.a]=x.value);next.callHami=document.getElementById('callHami').checked;savePrivateForm(me,{a:next},'Đã lưu Phiếu A')});
+  document.getElementById('saveFormA')?.addEventListener('click',()=>{const next={};document.querySelectorAll('[data-a]').forEach(x=>next[x.dataset.a]=x.value);savePrivateForm(me,{a:next},'Đã lưu Phiếu A')});
   document.getElementById('saveFormB')?.addEventListener('click',()=>savePrivateForm(me,{b:document.querySelector('input[name=choiceB]:checked')?.value||''},'Đã lưu Phiếu B'));
   document.getElementById('savePnl')?.addEventListener('click',()=>savePrivateForm(me,{pnl:{round:document.getElementById('pnlRound').value,goal:document.getElementById('pnlGoal').value,question:document.getElementById('pnlQuestion').value}},'Đã lưu PNL'));
   document.getElementById('savePnlAnswer')?.addEventListener('click',()=>{

@@ -22,12 +22,11 @@ Feature: Phiếu A, Phiếu B và Phiếu năng lực — phiếu kín của t�
     When tôi mở tab phiếu "A"
     And tôi điền Phiếu A câu 1 là "Hạc Văn Thanh, bị đổ xút"
     And tôi điền Phiếu A câu 5 là "Hạ Miên"
-    And tôi đánh dấu gọi tên thật Hạ Miên
     And tôi bấm nút lưu phiếu
     Then thông báo nhanh "Đã lưu Phiếu A" hiện ra
     And máy này lưu trường "forms.havu.a" bằng:
       """
-      {"0":"Hạc Văn Thanh, bị đổ xút","1":"","2":"","3":"","4":"Hạ Miên","callHami":true}
+      {"0":"Hạc Văn Thanh, bị đổ xút","1":"","2":"","3":"","4":"Hạ Miên"}
       """
 
   @FR-FORM-02

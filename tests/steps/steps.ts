@@ -181,7 +181,7 @@ step('tôi mở tab phiếu {string}', async (_c, page, f: string) => {         
   await click(page, `.form-tab[data-form="${f.toLowerCase()}"]`);
 });
 step('tôi điền Phiếu A câu {int} là {string}', async (_c, page, n: number, s: string) => fill(page, `textarea[data-a="${n - 1}"]`, s)); // W15
-step('tôi đánh dấu gọi tên thật Hạ Miên', async (_c, page) => { await reveal(page, '#callHami'); await page.check('#callHami'); });                  // W16
+// W16 (ô "Chốt bắt buộc") đã bỏ 2026-12-22.                  // W16
 step('tôi bấm nút lưu phiếu', async (_c, page) => click(page, '#formArea .save-form')); // W17
 step('tôi chọn hướng {int} ở Phiếu B', async (_c, page, n: number) => { const sel = `input[name=choiceB][value="${n}"]`; await reveal(page, sel); await page.check(sel); }); // W18
 step('tôi chọn xem phiếu của người chơi {string}', async (_c, page, id: string) => click(page, `[data-form-player="${id}"]`)); // W19 (GM)
@@ -283,7 +283,8 @@ step('các thẻ đã mở là {string}', async (_c, page, s: string) =>        
 step('thẻ {string} đã mở', async (_c, page, id: string) => expect((await readLS(page)).opened?.[id]).toBe(true)); // T31
 step('thẻ {string} chưa mở', async (_c, page, id: string) => expect((await readLS(page)).opened?.[id]).toBeUndefined()); // T32
 step('máy này lưu trường {string} bằng:', async (_c, page, path: string, json: string) =>               // T33
-  expect(getPath(await readLS(page), path)).toEqual(JSON.parse(json)));
+  // Chờ tối đa 3 giây: dữ liệu từ server (giả lập) có thể về sau bước trước.
+  expect.poll(async () => getPath(await readLS(page), path), { timeout: 3000 }).toEqual(JSON.parse(json)));
 step('công tắc Chế độ GM đang hiện', async (_c, page) => { await reveal(page, '.switch-row'); await expect(page.locator('.switch-row')).toBeVisible(); });  // T40
 step('công tắc Chế độ GM bị ẩn', async (_c, page) => { await reveal(page, '.switch-row'); await expect(page.locator('.switch-row')).toBeHidden(); });       // T41
 const STAT: Record<string, string> = { 'Đã mở': '#openedCount', 'Công khai': '#publicCount', 'Thẻ kín': '#secretCount', 'Đang ở': '#currentRoundLabel' };

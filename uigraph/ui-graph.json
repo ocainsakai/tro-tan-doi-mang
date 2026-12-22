@@ -697,16 +697,6 @@
           "note": "GM: readonly"
         },
         {
-          "id": "E.formA.callHami",
-          "selector": "#callHami",
-          "kind": "checkbox",
-          "dynamic": true,
-          "steps": [
-            "W16"
-          ],
-          "note": "GM: disabled"
-        },
-        {
           "id": "E.formB.choice",
           "selector": "input[name=choiceB][value=\"{n}\"]",
           "kind": "radio",
@@ -1799,13 +1789,12 @@
       },
       "guard": "activeForm = a",
       "effects": [
-        "forms[me].a = 5 câu + callHami",
+        "forms[me].a = 5 câu",
         "toast 'Đã lưu Phiếu A'"
       ],
       "sync": "push bản ghi riêng <phòng>:p:<me>",
       "steps": [
         "W15",
-        "W16",
         "W17"
       ],
       "asserts": [

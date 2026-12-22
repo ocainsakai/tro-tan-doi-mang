@@ -107,7 +107,7 @@ Trạng thái: ✅ đã có · ⚠️ có nhưng lệch (xem KI ở [09](09-van-
 | Mã | Yêu cầu | TT |
 |----|---------|----|
 | FR-FORM-01 | Có 3 tab: Phiếu A, Phiếu B, Phiếu năng lực. Tab đang chọn được giữ khi giao diện vẽ lại, nhưng không được lưu. **Mỗi người chơi có bộ 3 phiếu riêng**; chưa đăng nhập thì không điền được. | ✅ |
-| FR-FORM-02 | Phiếu A (của chính người chơi) có 5 ô văn bản theo câu hỏi trong [02 §6](02-noi-dung-tro-choi.md) và ô "gọi tên thật Hạ Miên". Nút "Lưu Phiếu A" lưu vào `forms[<mình>].a`. | ✅ |
+| FR-FORM-02 | Phiếu A (của chính người chơi) có 5 ô văn bản theo câu hỏi trong [02 §6](02-noi-dung-tro-choi.md). Nút "Lưu Phiếu A" lưu vào `forms[<mình>].a`. | ✅ |
 | FR-FORM-03 | Phiếu B (của chính người chơi) có 3 lựa chọn (chọn một). Nút "Lưu quyết định" lưu `forms[<mình>].b` = 1–3, hoặc chuỗi rỗng nếu chưa chọn. | ✅ |
 | FR-FORM-04 | PNL của người chơi có 3 ô: Vòng hiện tại, Mục tiêu, Câu hỏi. Nút "Lưu Phiếu năng lực" ghi đè `forms[<mình>].pnl`. | ✅ |
 | FR-FORM-05 | **Phiếu kín:** người chơi chỉ thấy và sửa phiếu của chính mình. Không thấy phiếu A, B, PNL hay kết quả GM của người khác, kể cả trên máy dùng chung (đăng nhập thì bỏ phiếu của người khác còn sót trên máy). Ô "GM trả kết quả kín" chỉ đọc với người chơi. | ✅ (đã sửa KI-13) |

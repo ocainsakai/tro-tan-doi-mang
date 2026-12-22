@@ -66,7 +66,6 @@ Từ khóa `And` và `But` dùng lại câu của bước đứng trước. Mộ
 | W13 | `tôi thêm ghi chú tiêu đề {chuỗi} nội dung {chuỗi}` | Bấm `#newNoteBtn`, điền `#noteTitle` và `#noteBody`, bấm `#saveNote`. |
 | W14 | `tôi mở tab phiếu {chuỗi}` | Giá trị `A`, `B` hoặc `PNL`: bấm `.form-tab[data-form="a|b|pnl"]`. |
 | W15 | `tôi điền Phiếu A câu {số} là {chuỗi}` | Điền `textarea[data-a="n-1"]` (câu 1 tương ứng `data-a="0"`). |
-| W16 | `tôi đánh dấu gọi tên thật Hạ Miên` | Tích `#callHami`. |
 | W17 | `tôi bấm nút lưu phiếu` | Bấm `#formArea .save-form`. |
 | W18 | `tôi chọn hướng {số} ở Phiếu B` | Tích `input[name=choiceB][value="n"]`. |
 | W19 | `tôi chọn xem phiếu của người chơi {chuỗi}` | GM: bấm `[data-form-player="id"]` trong khu phiếu. Người chơi không có các nút này. |
@@ -122,7 +121,7 @@ Từ khóa `And` và `But` dùng lại câu của bước đứng trước. Mộ
 | T30 | `các thẻ đã mở là {chuỗi}` | Tập khóa của `readLS().opened` bằng đúng danh sách. Chuỗi `""` nghĩa là không có thẻ nào. |
 | T31 | `thẻ {chuỗi} đã mở` | `readLS().opened[X] === true`. |
 | T32 | `thẻ {chuỗi} chưa mở` | `readLS().opened[X]` không có. |
-| T33 | `máy này lưu trường {chuỗi} bằng:` + khối JSON | Lấy giá trị theo đường dẫn (ví dụ `formA.0`, `pnl.havu.goal`) trong `readLS()`, so khớp sâu với JSON. |
+| T33 | `máy này lưu trường {chuỗi} bằng:` + khối JSON | Lấy giá trị theo đường dẫn (ví dụ `forms.havu.a.0`, `answers.ninan`) trong `readLS()`, so khớp sâu với JSON; chờ tối đa 3 giây cho tới khi khớp. |
 | T40 | `công tắc Chế độ GM đang hiện` | `.switch-row` hiển thị. |
 | T41 | `công tắc Chế độ GM bị ẩn` | `.switch-row` có `display: none`. |
 | T42 | `số liệu {chuỗi} là {chuỗi}` | Nhãn `Đã mở` / `Công khai` / `Thẻ kín` / `Đang ở` tương ứng `#openedCount` / `#publicCount` / `#secretCount` / `#currentRoundLabel`; so chữ. |

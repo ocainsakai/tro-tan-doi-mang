@@ -107,7 +107,7 @@ Từ khóa `And` và `But` dùng lại câu của bước đứng trước. Mộ
 | T12 | `lưới thẻ không có thẻ {chuỗi}` | Không mã nào trong danh sách nằm trong `gridIds()`. |
 | T13 | `lưới thẻ chỉ gồm các thẻ {chuỗi}` | Tập `gridIds()` bằng đúng tập trong danh sách. |
 | T14 | `lưới thẻ trống với thông báo {chuỗi}` | Có `#cardsGrid .empty` với chữ đúng bằng chuỗi. |
-| T15 | `thẻ {chuỗi} đang khóa` | Article của thẻ có class `locked`, và `p` có chữ `Thẻ đang đóng — GM chưa mở hoặc chưa trao kín.` |
+| T15 | `thẻ {chuỗi} đang khóa` | Article của thẻ có class `locked`, `h3` là `Thẻ chưa mở`, và `p` có chữ `Thẻ đang đóng — GM chưa mở hoặc chưa trao kín.` |
 | T16 | `thẻ {chuỗi} hiện nội dung` | Article không có class `locked`, và `p` khác câu thẻ khóa. |
 | T17 | `nút trên thẻ {chuỗi} ghi {chuỗi}` | Chữ của `button.open-btn[data-card=X]` đúng bằng chuỗi. |
 | T18 | `chân thẻ {chuỗi} ghi {chuỗi}` | Chữ của `span` đầu tiên trong `.card-footer` đúng bằng chuỗi. |
@@ -184,6 +184,9 @@ Từ khóa `And` và `But` dùng lại câu của bước đứng trước. Mộ
 | T107 | `ảnh trong khung xem rộng gấp ít nhất {số} lần khung` | Chiều rộng `#viewerImg` / chiều rộng `#viewerStage` ≥ n. |
 | T108 | `mọi ảnh thẻ trên lưới đều tải được` | Lấy `src` của mọi `img.card-img` trên lưới, `fetch` từng cái: phải trả 200 và kiểu `image/svg+xml`. |
 | T109 | `hộp xác nhận ván mới đang mở` | `#confirmDialog` có thuộc tính `open`. |
+| T110 | `thẻ {chuỗi} không lộ tiêu đề` | `h3` của article là `Thẻ chưa mở`, và toàn bộ chữ của article không chứa tiêu đề thật (đọc từ `cards`). |
+| T111 | `thẻ {chuỗi} hiện đúng tiêu đề` | `h3` của article bằng tiêu đề thật. |
+| T112 | `cửa sổ chi tiết không lộ tiêu đề của thẻ {chuỗi}` | `#cardDialog h3` là `Thẻ chưa mở` và chữ của cửa sổ không chứa tiêu đề thật. |
 | T83 | `trang có thuộc tính ngôn ngữ {chuỗi}` | `document.documentElement.lang`. |
 | T84 | `tiêu đề tab là {chuỗi}` | `document.title`. |
 | T85 | `lưới thẻ hiển thị {số} cột` | Đếm số giá trị `offsetLeft` khác nhau của các thẻ trên lưới. |

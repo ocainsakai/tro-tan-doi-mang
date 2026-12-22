@@ -60,6 +60,7 @@ Trạng thái: ✅ đã có · ⚠️ có nhưng lệch (xem KI ở [09](09-van-
 | FR-CARD-11 | Mở một thẻ `secret` chính là trao nó: sau đó chỉ người trong `assignedTo` đọc được. | ✅ |
 | FR-CARD-12 | Người chơi **KHÔNG ĐƯỢC** mở thẻ. Với thẻ chưa mở, cửa sổ chi tiết của người chơi **PHẢI** hiện "Thẻ này đang đóng…". Thẻ không được phép xem thì không mở được cửa sổ chi tiết. | ✅ (đã sửa KI-04) |
 | FR-CARD-13 | GM úp lại được một thẻ đã mở (khi mở nhầm) bằng nút "Úp thẻ lại" trong cửa sổ chi tiết. Người chơi không có nút này. | ✅ (đã sửa KI-09) |
+| FR-CARD-14 | Thẻ người xem chưa được đọc (chưa mở, với người chơi hoặc GM xem thử) **KHÔNG ĐƯỢC** lộ tiêu đề: lưới và cửa sổ chi tiết hiện "Thẻ chưa mở", không có nhãn mẫu tro, điều kiện phát thẻ hay ảnh; ô tìm kiếm chỉ khớp theo mã thẻ. Điều kiện phát thẻ (`trigger`) chỉ GM thấy. | ✅ |
 
 ### Cửa sổ chi tiết thẻ
 

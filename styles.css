@@ -60,6 +60,8 @@ body,button,input,textarea{font-family:'Momo Trust Sans',Inter,ui-sans-serif,sys
 .viewer-level{min-width:48px;text-align:center;font-size:12px;color:var(--gold)}
 .viewer-hint{margin:0;padding:0 12px 10px;background:#1c1514;font-size:11px;color:var(--smoke);text-align:center}
 
+.hidden-title{color:#7d6f66;font-style:italic;font-weight:600}
+
 /* Chỉ dùng trên điện thoại */
 .drawer-head,.drawer-backdrop,.bottom-nav{display:none}
 .drawer-actions:empty{display:none}

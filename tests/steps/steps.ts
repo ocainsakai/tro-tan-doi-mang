@@ -479,3 +479,19 @@ step('mọi ảnh thẻ trên lưới đều tải được', async (_c, page) =
 step('tôi xác nhận {string}', async (_c, page, label: string) =>                                         // W39
   page.locator('#confirmDialog button').filter({ hasText: exact(label) }).click());
 step('hộp xác nhận ván mới đang mở', async (_c, page) => expect(page.locator('#confirmDialog')).toHaveAttribute('open', '')); // T109
+
+// ======================= 8. Ẩn tiêu đề thẻ chưa mở =======================
+const realTitle = (page: Page, id: string) => page.evaluate(i => (window as any).eval('cards').find((c: any) => c.id === i)?.title as string, id);
+step('thẻ {string} không lộ tiêu đề', async (_c, page, id: string) => {                                 // T110
+  const title = await realTitle(page, id);
+  const card = cardArticle(page, id);
+  await expect(card.locator('h3')).toHaveText('Thẻ chưa mở');
+  expect(await card.innerText()).not.toContain(title);
+});
+step('thẻ {string} hiện đúng tiêu đề', async (_c, page, id: string) =>                                   // T111
+  expect(cardArticle(page, id).locator('h3')).toHaveText(await realTitle(page, id)));
+step('cửa sổ chi tiết không lộ tiêu đề của thẻ {string}', async (_c, page, id: string) => {              // T112
+  const title = await realTitle(page, id);
+  await expect(page.locator('#cardDialog h3')).toHaveText('Thẻ chưa mở');
+  expect(await page.locator('#cardDialog').innerText()).not.toContain(title);
+});

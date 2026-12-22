@@ -107,3 +107,40 @@ Feature: Ai được thấy thẻ nào
     When tôi tắt công tắc Chế độ GM
     And tôi bật công tắc Chế độ GM
     Then lưới thẻ có đúng 37 thẻ
+
+  # ---------- Thẻ chưa mở không lộ tiêu đề ----------
+
+  @smoke @p0 @FR-CARD-14
+  Scenario: Người chơi không thấy tiêu đề của thẻ chưa mở
+    Given tôi đã đăng nhập là "havu"
+    Then thẻ "V1-01" không lộ tiêu đề
+    And thẻ "V4-04" không lộ tiêu đề
+    When tôi bấm nút trên thẻ "V1-01"
+    Then cửa sổ chi tiết không lộ tiêu đề của thẻ "V1-01"
+
+  @p0 @FR-CARD-14
+  Scenario: GM mở thẻ thì người chơi thấy tiêu đề
+    Given GM đã mở các thẻ "V1-01"
+    And tôi đã đăng nhập là "havu"
+    Then thẻ "V1-01" hiện đúng tiêu đề
+    And thẻ "V1-02" không lộ tiêu đề
+
+  @FR-CARD-14
+  Scenario: GM luôn thấy tiêu đề, kể cả thẻ chưa mở
+    Given tôi đã đăng nhập là "gm"
+    Then thẻ "V4-04" hiện đúng tiêu đề
+
+  @FR-CARD-14
+  Scenario: GM xem thử góc nhìn người chơi cũng không thấy tiêu đề thẻ chưa mở
+    Given tôi đã đăng nhập là "gm"
+    When tôi tắt công tắc Chế độ GM
+    Then thẻ "V1-01" không lộ tiêu đề
+
+  @p0 @FR-CARD-14 @FR-FILTER-03
+  Scenario: Tìm theo tiêu đề không làm lộ thẻ chưa mở
+    Given tôi đã đăng nhập là "havu"
+    When tôi gõ "Biên bản khám nông" vào ô tìm kiếm
+    Then lưới thẻ trống với thông báo "Không có thẻ nào khớp bộ lọc hiện tại."
+    When tôi gõ "V1-01" vào ô tìm kiếm
+    Then lưới thẻ chỉ gồm các thẻ "V1-01"
+

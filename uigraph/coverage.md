@@ -14,7 +14,7 @@ Chuyển tiếp có kịch bản: **40/40**.
 | ✅ TR-06 | S-BOARD → S-LOGIN | W21 | 01-dang-nhap.feature, 03-mo-the-va-chi-tiet.feature, 05-nguoi-choi-va-ghi-chu.feature, 06-phieu.feature, 07-dong-bo.feature, 10-bao-mat.feature, 11-dieu-huong-dien-thoai.feature, 13-van-moi.feature | qua ngăn Thêm |
 | ✅ TR-07 | S-BOARD → S-BOARD | W04 | 02-quyen-xem-the.feature, 04-vong-loc-tim-kiem.feature, 07-dong-bo.feature, 08-luu-xuat-in.feature, 12-anh-va-ban-do.feature, 13-van-moi.feature | được |
 | ✅ TR-08 | S-BOARD → S-BOARD | W05 | 02-quyen-xem-the.feature, 04-vong-loc-tim-kiem.feature, 07-dong-bo.feature | được |
-| ✅ TR-09 | S-BOARD → S-BOARD | W06 | 04-vong-loc-tim-kiem.feature | được |
+| ✅ TR-09 | S-BOARD → S-BOARD | W06 | 02-quyen-xem-the.feature, 04-vong-loc-tim-kiem.feature | được |
 | ✅ TR-10 | S-BOARD → S-BOARD | W09, W10 | 02-quyen-xem-the.feature | qua ngăn Thêm |
 | ✅ TR-11 | S-BOARD → S-BOARD | W11 | 02-quyen-xem-the.feature | qua ngăn Thêm |
 | ✅ TR-12 | S-BOARD → D-CARD | W07 | 02-quyen-xem-the.feature, 03-mo-the-va-chi-tiet.feature, 07-dong-bo.feature, 08-luu-xuat-in.feature, 10-bao-mat.feature, 11-dieu-huong-dien-thoai.feature, 12-anh-va-ban-do.feature, 13-van-moi.feature | được |

@@ -255,7 +255,9 @@ function visibleFilteredCards(){
     if(state.round && c.round!==state.round)return false;
     if(state.filter!=='all'&&c.kind!==state.filter)return false;
     if(!isVisible(c))return false;
-    return !q||[c.id,c.title,c.body,c.sample||''].join(' ').toLowerCase().includes(q);
+    // Thẻ chưa được đọc chỉ tìm được theo mã, để tìm kiếm không làm lộ tiêu đề hay nội dung.
+    const hay=gmView()||isOpen(c)?[c.id,c.title,c.body,c.sample||'']:[c.id];
+    return !q||hay.join(' ').toLowerCase().includes(q);
   });
 }
 
@@ -269,8 +271,8 @@ function renderCards(){
     return `<article class="card ${locked?'locked':''}" style="--card-color:${kindColors[c.kind]}">
       <div class="card-top"><span class="card-code">${c.id}</span><span class="badge">${kindNames[c.kind]}</span></div>
       ${!locked&&cardImage(c)?`<div class="card-img-wrap${c.map?' is-map':''}"><img class="card-img" src="${cardImage(c)}" alt="" loading="lazy" decoding="async"></div>`:''}
-      <h3>${escapeHtml(c.title)}</h3><p>${escapeHtml(preview)}</p>
-      <div class="card-footer"><span>${assigned?`Trao: ${escapeHtml(assigned)}`:(c.sample||c.trigger||roundNames[c.round])}</span><button class="open-btn" data-card="${c.id}">${open?'Xem thẻ':'Mở thẻ'}</button></div>
+      <h3>${locked?'<span class="hidden-title">Thẻ chưa mở</span>':escapeHtml(c.title)}</h3><p>${escapeHtml(preview)}</p>
+      <div class="card-footer"><span>${assigned?`Trao: ${escapeHtml(assigned)}`:(locked?roundNames[c.round]:(c.sample||(gmView()?c.trigger:'')||roundNames[c.round]))}</span><button class="open-btn" data-card="${c.id}">${open?'Xem thẻ':'Mở thẻ'}</button></div>
     </article>`;
   }).join('');
   grid.querySelectorAll('[data-card]').forEach(b=>b.addEventListener('click',()=>openCard(b.dataset.card)));
@@ -287,7 +289,7 @@ function openCard(id){
   const c=getCard(id); if(!c||!isVisible(c))return; const gm=gmView();
   if(!isOpen(c)&&gm){state.opened[id]=true;saveState();render();}
   const open=isOpen(c); const revealed=gm||open; const assigned=c.assignedTo?getPlayers().find(p=>p.id===c.assignedTo)?.name:'';
-  document.getElementById('dialogContent').innerHTML=`<div class="modal-inner"><button class="close" data-close="cardDialog">×</button><div class="section-kicker">${c.id} · ${kindNames[c.kind]}</div><h3>${escapeHtml(c.title)}</h3><div class="detail-meta"><span>${roundNames[c.round]}</span>${assigned?`<span>Trao cho ${escapeHtml(assigned)}</span>`:''}${c.sample?`<span>${c.sample}</span>`:''}</div>${revealed&&cardImage(c)?`<figure class="detail-figure${c.map?' is-map':''}"><img src="${cardImage(c)}" alt="${escapeHtml(c.title)}" data-zoom="${cardImage(c)}"><figcaption><button class="ghost zoom-open" data-zoom="${cardImage(c)}">⤢ Phóng to</button></figcaption></figure>`:''}<div class="detail-body">${revealed?escapeHtml(c.body):'Thẻ này đang đóng. GM hãy mở thẻ hoặc trao đúng người chơi.'}</div>${revealed&&gm&&c.note?`<div class="detail-note">${escapeHtml(c.note)}</div>`:''}${gm&&c.trigger?`<div class="detail-note">${escapeHtml(c.trigger)}</div>`:''}<div class="dialog-actions">${gm&&!open?`<button class="primary" id="revealInDialog">Mở thẻ</button>`:''}${gm&&open?`<button class="ghost" id="unopenCard">Úp thẻ lại</button>`:''}<button class="ghost" data-close="cardDialog">Đóng</button></div></div>`;
+  document.getElementById('dialogContent').innerHTML=`<div class="modal-inner"><button class="close" data-close="cardDialog">×</button><div class="section-kicker">${c.id} · ${kindNames[c.kind]}</div><h3>${revealed?escapeHtml(c.title):'Thẻ chưa mở'}</h3><div class="detail-meta"><span>${roundNames[c.round]}</span>${assigned?`<span>Trao cho ${escapeHtml(assigned)}</span>`:''}${revealed&&c.sample?`<span>${c.sample}</span>`:''}</div>${revealed&&cardImage(c)?`<figure class="detail-figure${c.map?' is-map':''}"><img src="${cardImage(c)}" alt="${escapeHtml(c.title)}" data-zoom="${cardImage(c)}"><figcaption><button class="ghost zoom-open" data-zoom="${cardImage(c)}">⤢ Phóng to</button></figcaption></figure>`:''}<div class="detail-body">${revealed?escapeHtml(c.body):'Thẻ này đang đóng. GM hãy mở thẻ hoặc trao đúng người chơi.'}</div>${revealed&&gm&&c.note?`<div class="detail-note">${escapeHtml(c.note)}</div>`:''}${gm&&c.trigger?`<div class="detail-note">${escapeHtml(c.trigger)}</div>`:''}<div class="dialog-actions">${gm&&!open?`<button class="primary" id="revealInDialog">Mở thẻ</button>`:''}${gm&&open?`<button class="ghost" id="unopenCard">Úp thẻ lại</button>`:''}<button class="ghost" data-close="cardDialog">Đóng</button></div></div>`;
   document.getElementById('cardDialog').showModal();
   document.querySelectorAll('[data-close]').forEach(x=>x.onclick=()=>document.getElementById(x.dataset.close).close());
   document.getElementById('revealInDialog')?.addEventListener('click',()=>{state.opened[id]=true;saveState();document.getElementById('cardDialog').close();render();openCard(id)});

@@ -1,7 +1,7 @@
 {
   "meta": {
     "app": "Tro tàn trả mạng — Bàn thẻ manh mối",
-    "version": "2026-12-22d",
+    "version": "2026-12-22e",
     "primaryViewport": {
       "name": "phone-portrait",
       "width": 390,
@@ -639,8 +639,11 @@
             "T15",
             "T16",
             "T18",
-            "T86"
-          ]
+            "T86",
+            "T110",
+            "T111"
+          ],
+          "note": "Khoá: h3 = \"Thẻ chưa mở\", không ảnh, chân thẻ chỉ ghi tên vòng (FR-CARD-14)"
         },
         {
           "id": "E.card.open",
@@ -936,7 +939,7 @@
         {
           "id": "D-CARD/closed",
           "when": "!gmView() && !opened[id]",
-          "shows": "Thẻ này đang đóng. GM hãy mở thẻ hoặc trao đúng người chơi."
+          "shows": "Tiêu đề \"Thẻ chưa mở\" + \"Thẻ này đang đóng…\" (không lộ tiêu đề, mẫu, ảnh)"
         }
       ],
       "portrait": {
@@ -946,7 +949,10 @@
         {
           "id": "E.dlg.code",
           "selector": "#cardDialog .section-kicker",
-          "kind": "text"
+          "kind": "text",
+          "asserts": [
+            "T112"
+          ]
         },
         {
           "id": "E.dlg.meta",
@@ -1035,7 +1041,8 @@
         "FR-CARD-21",
         "FR-CARD-22",
         "FR-IMG-02",
-        "FR-IMG-03"
+        "FR-IMG-03",
+        "FR-CARD-14"
       ]
     },
     {
@@ -1503,7 +1510,8 @@
         "event": "input"
       },
       "effects": [
-        "query = text"
+        "query = text",
+        "thẻ chưa được đọc chỉ khớp theo mã (FR-CARD-14)"
       ],
       "sync": "none",
       "steps": [

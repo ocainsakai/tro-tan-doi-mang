@@ -2,7 +2,7 @@
 
 > File sinh tự động bởi `node tests/uigraph-check.mjs --write`. Không sửa tay.
 
-Chuyển tiếp có kịch bản: **40/40**.
+Chuyển tiếp có kịch bản: **41/41**.
 
 | Chuyển tiếp | Từ → Đến | Bước | Kịch bản (file) | Điện thoại dọc |
 |---|---|---|---|---|
@@ -27,6 +27,7 @@ Chuyển tiếp có kịch bản: **40/40**.
 | ✅ TR-19 | S-BOARD → S-BOARD | W14 | 06-phieu.feature, 07-dong-bo.feature, 10-bao-mat.feature | được |
 | ✅ TR-20 | S-BOARD → S-BOARD | W15, W17 | 06-phieu.feature, 07-dong-bo.feature, 10-bao-mat.feature, 13-van-moi.feature | được |
 | ✅ TR-21 | S-BOARD → S-BOARD | W18, W17 | 06-phieu.feature, 07-dong-bo.feature, 10-bao-mat.feature, 13-van-moi.feature | được |
+| ✅ TR-41 | S-BOARD → S-BOARD | W40 | 06-phieu.feature | được |
 | ✅ TR-22 | S-BOARD → S-BOARD | W19 | 06-phieu.feature, 07-dong-bo.feature, 10-bao-mat.feature | được |
 | ✅ TR-23 | S-BOARD → S-BOARD | W20, W17 | 06-phieu.feature, 07-dong-bo.feature, 10-bao-mat.feature, 13-van-moi.feature | được |
 | ✅ TR-24 | S-BOARD → X-DOWNLOAD | W22 | 08-luu-xuat-in.feature | qua ngăn Thêm |

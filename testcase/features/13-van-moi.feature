@@ -35,7 +35,8 @@ Feature: Bắt đầu ván mới
 
   @KI-09 @FR-IO-05
   Scenario: Ván mới xoá cả phiếu của người chơi
-    Given tôi đã đăng nhập là "lamtich"
+    Given GM đã phát Phiếu A và Phiếu B
+    And tôi đã đăng nhập là "lamtich"
     And tôi điền Phiếu A câu 1 là "Phiếu ván cũ"
     And tôi bấm nút lưu phiếu
     And tôi bấm Đăng xuất
@@ -57,6 +58,8 @@ Feature: Bắt đầu ván mới
     Given Supabase giả lập đang bật
     And thiết bị "GM" đã đăng nhập là "gm" vào phòng "PHONG-VM"
     And thiết bị "Hạ Vũ" đã đăng nhập là "havu" vào phòng "PHONG-VM"
+    And trên thiết bị "GM", GM đã phát Phiếu A và Phiếu B
+    And tôi đợi đồng bộ xong
     When trên thiết bị "Hạ Vũ", tôi điền Phiếu A câu 1 là "Phiếu ván cũ"
     And trên thiết bị "Hạ Vũ", tôi bấm nút lưu phiếu
     And trên thiết bị "GM", tôi bấm nút trên thẻ "V1-01"
@@ -65,7 +68,7 @@ Feature: Bắt đầu ván mới
     And trên thiết bị "GM", tôi xác nhận "Bắt đầu ván mới"
     And tôi đợi đồng bộ xong
     Then trên thiết bị "Hạ Vũ", thẻ "V1-01" đang khóa
-    And trên thiết bị "Hạ Vũ", Phiếu A câu 1 đang có chữ ""
+    And trên thiết bị "Hạ Vũ", khu phiếu báo Phiếu "A" chưa được phát
     And trên server, phòng "PHONG-VM" có các thẻ đã mở là ""
     And trên server, phòng "PHONG-VM:p:havu" có trường "a" bằng:
       """

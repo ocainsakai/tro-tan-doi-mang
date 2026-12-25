@@ -45,6 +45,7 @@ Từ khóa `And` và `But` dùng lại câu của bước đứng trước. Mộ
 | G17 | `server giả lập hết lỗi` | Tắt mọi cờ lỗi của G14. |
 | G18 | `máy này đang lưu chuỗi thô:` + khối văn bản | `addInitScript` ghi LS đúng bằng chuỗi đó (không parse, không trộn), để giả lập dữ liệu bị hỏng. |
 | G19 | `trên server có bản ghi {chuỗi}:` + khối JSON | Server giả lập: `rooms[khoá] = JSON` đúng nguyên văn, không trộn mặc định. Dùng cho bản ghi phiếu riêng `<phòng>:p:<id>` và `<phòng>:gm:<id>`. |
+| G20 | `GM đã phát Phiếu A và Phiếu B` | Đăng nhập GM trên cùng trang (nếu chưa), bấm `[data-issue="a"]` và `[data-issue="b"]` trong khu phiếu, rồi đăng xuất nếu trước đó chưa đăng nhập. |
 | G13 | `hàm in và clipboard được theo dõi` | `addInitScript`: thay `window.print` bằng hàm đếm số lần gọi (`window.__printCalls`); thay `navigator.clipboard.writeText` bằng hàm lưu chuỗi vào `window.__clipboard`. |
 
 ## 2. Thao tác (thường dùng với When)
@@ -69,6 +70,7 @@ Từ khóa `And` và `But` dùng lại câu của bước đứng trước. Mộ
 | W17 | `tôi bấm nút lưu phiếu` | Bấm `#formArea .save-form`. |
 | W18 | `tôi chọn hướng {số} ở Phiếu B` | Tích `input[name=choiceB][value="n"]`. |
 | W19 | `tôi chọn xem phiếu của người chơi {chuỗi}` | GM: bấm `[data-form-player="id"]` trong khu phiếu. Người chơi không có các nút này. |
+| W40 | `tôi bấm nút phát hoặc thu Phiếu {chuỗi}` | GM: bấm `[data-issue="a|b"]` (Phát ↔ Thu lại). |
 | W20 | `tôi điền PNL ô {chuỗi} là {chuỗi}` | Ô `round` / `goal` / `question` / `answer` tương ứng `#pnlRound` / `#pnlGoal` / `#pnlQuestion` / `#pnlAnswer`. |
 | W21 | `tôi bấm Đăng xuất` | Bấm `#logoutBtn`. |
 | W22 | `tôi bấm Xuất trạng thái` | Chờ sự kiện `download`, bấm `#exportBtn`, rồi lưu file tải về để kiểm. |
@@ -175,6 +177,8 @@ Từ khóa `And` và `But` dùng lại câu của bước đứng trước. Mộ
 | T101 | `khu phiếu không có nút chọn người chơi` | Không có `#formArea [data-form-player]`. |
 | T102 | `thẻ {chuỗi} có ảnh` | Article của thẻ có đúng 1 `img.card-img`, cuộn tới và ảnh tải xong (`naturalWidth > 0`). |
 | T103 | `thẻ {chuỗi} không có ảnh` | Article của thẻ không có `img.card-img`. |
+| T113 | `khu phiếu báo Phiếu {chuỗi} chưa được phát` | `.form-locked` có câu báo; khu phiếu không có ô nhập, nút lưu hay nút phát. |
+| T114 | `khu phiếu báo Hạ Vũ không bỏ phiếu` | Có `.form-no-vote`, không có `input[name=choiceB]`. |
 | T104 | `cửa sổ chi tiết có ảnh {chuỗi}` | `#cardDialog .detail-figure img` có `src` kết thúc bằng đường dẫn và tải xong. |
 | T104b | `cửa sổ chi tiết không có ảnh` | Không có `#cardDialog .detail-figure`. |
 | T105 | `khung xem ảnh đang mở` | `#imageViewer` có thuộc tính `open` và `#viewerImg` tải xong. |

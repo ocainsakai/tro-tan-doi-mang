@@ -37,7 +37,8 @@ Feature: Chống chèn mã và rò rỉ thông tin
 
   @NFR-05
   Scenario: Ghi chú và phiếu chứa HTML không chạy được, kể cả khi GM xem lại
-    Given tôi đã đăng nhập là "havu"
+    Given GM đã phát Phiếu A và Phiếu B
+    And tôi đã đăng nhập là "havu"
     When tôi thêm ghi chú tiêu đề "<svg onload=window.__xss=1>" nội dung "x"
     And tôi điền Phiếu A câu 1 là "</textarea><img src=x onerror=window.__xss=1>"
     And tôi bấm nút lưu phiếu

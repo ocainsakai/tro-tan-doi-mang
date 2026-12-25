@@ -113,6 +113,8 @@ Trạng thái: ✅ đã có · ⚠️ có nhưng lệch (xem KI ở [09](09-van-
 | FR-FORM-05 | **Phiếu kín:** người chơi chỉ thấy và sửa phiếu của chính mình. Không thấy phiếu A, B, PNL hay kết quả GM của người khác, kể cả trên máy dùng chung (đăng nhập thì bỏ phiếu của người khác còn sót trên máy). Ô "GM trả kết quả kín" chỉ đọc với người chơi. | ✅ (đã sửa KI-13) |
 | FR-FORM-06 | Lưu phiếu thì hiện thông báo ("Đã lưu Phiếu A", "Đã lưu Phiếu B", "Đã lưu PNL"). | ✅ |
 | FR-FORM-08 | GM có dãy nút chọn người chơi để xem phiếu của từng người. Phiếu A, B và 3 ô đầu của PNL là chỉ đọc; GM chỉ điền ô "GM trả kết quả kín" rồi bấm "Gửi kết quả cho <tên>", lưu vào `answers[<id>]`. | ✅ |
+| FR-FORM-09 | Phiếu A và B **PHẢI** bị khóa với người chơi cho tới khi GM bấm "Phát Phiếu A/B" (lưu `opened["PHIẾU-A"]`, `opened["PHIẾU-B"]`, đồng bộ cả phòng). GM thu lại được. Ván mới thu lại cả hai. | ✅ |
+| FR-FORM-10 | Hạ Vũ không có lựa chọn ở Phiếu B, chỉ thấy câu báo. | ✅ |
 | FR-FORM-07 | Nội dung đang gõ **KHÔNG ĐƯỢC** mất khi thiết bị khác cập nhật: khi con trỏ đang ở một ô nhập sửa được trong khu phiếu, app không vẽ lại khu phiếu (con trỏ ở nút thì vẫn vẽ lại). | ✅ (đã sửa KI-10) |
 
 ## IO — Xuất, in, lưu

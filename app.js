@@ -18,7 +18,7 @@ const demoAccounts = [
 
 const card = (id, round, kind, title, body, extra={}) => ({id, round, kind, title, body, ...extra});
 const cards = [
-  card('V1-01',1,'public','Biên bản khám nông thi thể','Thi thể nằm co trên nền lửa nông sau bàn thờ, toàn thân phủ muội đen. Kiểm tra bước đầu: trong phổi không có muội than. Vùng môi, vòm họng và thực quản có vết bỏng hóa chất đậm (xút). Do hàm nạn nhân đang co cứng vì bỏng và lớp muội bám dày, lúc này mới khám nông được vùng mặt và vòm họng (chưa kiểm tra được sâu trong hàm hay cổ tay dưới lớp muội).'),
+  card('V1-01',1,'public','Biên bản khám nông thi thể','Thi thể nằm co trên nền lửa nông sau bàn thờ, toàn thân phủ muội đen. Kiểm tra bước đầu: trong lỗ mũi và cuống họng không có muội than, nghĩa là nạn nhân không hề hít khói. Vùng môi, vòm họng và thực quản có vết bỏng hóa chất đậm (xút). Do hàm nạn nhân đang co cứng vì bỏng và lớp muội bám dày, lúc này mới khám nông được vùng mặt và vòm họng (chưa kiểm tra được sâu trong hàm hay cổ tay dưới lớp muội).'),
   card('V1-02',1,'public','Lễ phục nhà họ Hạc','Bộ lễ phục nghi lễ quen thuộc của quản đốc Hạc thị, cháy sém phần bề mặt do tiếp xúc lửa nông. Vải áo vẫn còn nguyên mảng lớn, thấm mùi khói ẩm lẫn mùi xút hăng cay bám rát cổ họng.'),
   card('V1-03',1,'public','Nhẫn lễ bằng bạc','Chiếc nhẫn bạc trơn dùng trong nghi lễ Trả Tro, nằm trên ngón tay thi thể. Mặt nhẫn không có dấu ấn cá nhân hay khảm đá.'),
   card('V1-04',1,'public','Đôi hài nghi lễ','Đôi hài vải đen dùng khi hành lễ của quản đốc Hạc thị, được đặt gọn ngay cạnh thi thể trên sàn đá — bề mặt còn sạch, hầu như chưa bị ngọn lửa bén tới.'),
@@ -30,7 +30,7 @@ const cards = [
   card('V2-01',2,'public','Dây chuông & cụm ròng rọc','Cơ cấu chuông Miếu Tro vận hành bằng quả nặng thả chậm. Tại cụm ròng rọc khuất mưa ở mặt sau tháp chuông, sợi dây điều khiển bị cắt đứt bằng dụng cụ nhỏ ngay sau tiếng thứ 12 — khiến tiếng chuông thứ 13 khựng bặt.'),
   card('V2-02',2,'public','Lời khai người coi lễ già','Ông lão ngồi canh nhịp ở tầng chuông dưới khai: “Chuông đang đổ đều bỗng khựng phăng sau tiếng thứ mười hai. Từ chỗ tôi ngồi không thể nhìn thấy cụm ròng rọc mặt sau, trời mưa tối quá nên cũng không thấy ai lướt qua sân.”'),
   card('V2-03',2,'public','Vết nhựa thông trên dây','Quanh mép vết cắt trên dây chuông dính một vệt nhựa thông khô. Đây là vật liệu khá phổ biến ở trấn Mộc Tro — người ta thường dùng nó để bảo quản giấy cũ, chế tác xưởng đèn hoặc bọc tay cầm dụng cụ kỹ thuật.'),
-  card('V2-04',2,'public','Sổ mượn chìa khóa khu lò','Trích trang ghi chép đêm nay từ gian trực:\n• Ninh An: mượn 20:50, trả 21:20 — lý do: vào gian mẫu tro lấy mẫu hóa chất.\n• Hạ Vũ: mượn 21:32, chưa ghi giờ trả — lý do: mở cổng kiểm tra lối phía tây.'),
+  card('V2-04',2,'public','Sổ mượn chìa khóa khu lò','Trích trang ghi chép đêm nay từ gian trực:\n• Ninh An: mượn 20:50, trả 21:20 — lý do: vào gian mẫu tro lấy mẫu hóa chất.\n• Hạ Vũ: mượn 21:32, chưa ghi giờ trả — lý do: mở cổng kiểm tra lối phía tây.\n• Chìa dự phòng: móc treo trống từ đầu giờ trực, không ai ký tên.'),
   card('V2-05',2,'public','Ghi chú khu lò & gian mẫu tro','Gian mẫu tro tuy nằm trong khuôn viên khu lò nhưng tách biệt hoàn toàn với gian sau Miếu Tro bởi bức tường dày. Giữa trời mưa lớn và tiếng tụng kinh đêm lễ, người đứng trong gian mẫu tro không thể nghe thấy âm thanh từ gian sau miếu.'),
   card('V2-06',2,'public','Cổng lối phía tây','Cánh cổng nhỏ mở trên tường bao phía tây, dẫn ra đường bảo trì cũ men ngoài sân miếu. Chốt cổng có dấu hiệu vừa bị mở gấp trong mưa tối nay.'),
   card('SĐ-2',2,'prop','Bản đồ Miếu Tro (gốc A4)','Sơ đồ ước lượng khu lễ Miếu Tro — Mộc Tro, bỏ kèm phong bì Vòng 2: cổng chính, cổng lối phía tây, tháp chuông (mặt sau tháp, tầng dưới của người coi lễ già), gian chính với bàn thờ, gian sau với khu lửa nông, gian phụ / kho miếu (hồ sơ cũ), gian đèn nghi lễ; khu lò xử lý cũ và gian mẫu tro & kho hóa chất tách biệt âm thanh; miệng xả bỏ hoang ở chân dốc sườn núi (không nối với miếu). Hướng Bắc ở phía trên.',{map:'assets/maps/so-do-vong-2.svg',note:'Bỏ chung phong bì Vòng 2. Bấm vào bản đồ để phóng to.'}),
@@ -45,8 +45,8 @@ const cards = [
   card('V3-03',3,'public','Biến đổi của chiếc đèn đen','Khoảnh khắc chiếc đèn đen chạm xuống sát tập hồ sơ gạch tên Hạc Văn Thanh, một luồng khí lạnh buốt tê tay lập tức tỏa ra từ thân đèn. Mặt kính phủ mờ một lớp sương lạnh dù không khí trong miếu vẫn còn hơi ấm của lửa than.',{trigger:'Phát khi Kiều Nhiên đặt chiếc đèn đen cạnh hồ sơ Thanh.'}),
 
   card('ĐÈN-01',4,'gm','Mảnh sổ cuối cùng của Hạ Miên','TRANG SỔ CÂN TRO — HẠ MIÊN\n\nGhi chép đối chiếu lượng tro đầu vào và lượng tro xả ra: phát hiện thất thoát lớn tro công nghiệp chưa qua xử lý tại nhà máy Hạc thị.\n\nNgười ký duyệt và trực tiếp phụ trách lò đêm biến cố: Hạc Văn Thịnh — Quản đốc Hạc thị.',{trigger:'Giấu trong đáy kép trám sáp của chiếc đèn đen.',back:'ĐÁY KÉP ĐÈN ĐEN'}),
-  card('V4-01',4,'public','Thi thể thứ hai trong đường tro','Nằm co quắp gần cuối khoang đường tro dưới nền miếu: Hạc Văn Thịnh — hàm phải có bọc răng vàng, cổ tay trái nguyên vẹn không gãy, gót chân trái mang vết chai bỏng cũ. Nguyên nhân chết: ngộ độc khí CO từ khói than khu lửa nông + bồ hóng ẩm + thiếu oxy. Thời điểm tắt thở ước tính khoảng 21:48 (chừng 8 phút sau khi nguồn thông khí bị bịt kín).'),
-  card('V4-02',4,'public','Dấu chân trần & vệt kéo hẹp','Dọc cửa sắt dưới bàn thờ vào trong hầm có dấu chân trần hằn vết chai bỏng cũ ở gót trái (khớp với đôi hài để lại cạnh xác Thanh). Trên nền bụi không có dấu kéo xác người, chỉ có một vệt kéo hẹp dài do quai túi sổ quệt bụi.'),
+  card('V4-01',4,'public','Thi thể thứ hai trong đường tro','Nằm co quắp gần cuối khoang đường tro dưới nền miếu: Hạc Văn Thịnh — hàm phải có bọc răng vàng, cổ tay trái nguyên vẹn không gãy, gót chân trái mang vết chai bỏng cũ. Nguyên nhân chết: ngộ độc khí CO từ khói than khu lửa nông + bồ hóng ẩm + thiếu oxy. Thời điểm tắt thở ước tính khoảng 21:48 (chừng 8 phút sau khi nguồn thông khí bị bịt kín). Tay phải còn siết chìa dự phòng của khu lò.'),
+  card('V4-02',4,'public','Dấu chân trần & vệt kéo hẹp','Dọc cửa sắt dưới bàn thờ vào trong hầm có dấu chân trần hằn vết chai bỏng cũ ở gót trái (khớp với đôi hài để lại cạnh xác Thanh). Trên nền bụi không có dấu kéo xác người, chỉ có một vệt kéo hẹp dài do quai túi sổ quệt bụi. Cánh cửa sắt này là cửa chắn khói một chiều: sập xuống là tự ăn chốt, mặt dưới không có tay nắm, chỉ mở được từ phía miếu.'),
   card('V4-03',4,'public','Mảnh đá đen nhẫn ấn riêng','Rơi giữa đoạn hẹp trong lòng đường tro: một mảnh đá đen vỡ từ chiếc nhẫn ấn cá nhân của quản đốc Hạc Văn Thịnh — hoàn toàn tách biệt với chiếc nhẫn lễ bằng bạc đeo trên tay Hạc Văn Thanh.'),
   card('V4-04',4,'public','Quyển sổ cháy dở mép','Nằm ngay cạnh xác Hạc Văn Thịnh. Các trang giấy thấm ẩm dầu đèn và mồ hôi nên khi bị đem ra đốt (ước chừng khoảng 21:15 đêm nay) chỉ kịp cháy xém mép. Trang mở ra có bảng ghi chép tỷ lệ hóa chất công nghiệp — người có chuyên môn hóa chất có thể kiểm chứng kỹ nội dung này.'),
   card('V4-05',4,'public','Khe thông gió & vết cào trong khoang','Sát trần khoang giữa có một khe thông gió nối thẳng xuống từ khu lửa nông phía sau bàn thờ — kéo khói than và khí độc tràn xuống hầm khi cửa xả bị bít. Mặt đất và vách quanh cửa xả chi chít vết cào tuyệt vọng của người bị nhốt.'),
@@ -55,7 +55,7 @@ const cards = [
   card('V4-08',4,'public','Mẫu D — Bùn tro ẩm cửa xả','Mẫu bùn thu ngay mặt ngoài cửa xả sườn núi: đất sét ẩm sườn dốc lẫn cặn tro xả lâu ngày.',{kind:'prop',sample:'MẪU D'}),
   card('V4-09',4,'public','Vết bùn tro ẩm trên gấu áo Hạ Vũ','Trên gấu áo Hạ Vũ dính một vệt bùn tro ẩm có dạng tương tự Mẫu D tại cửa xả sườn núi.\n\nLưu ý khách quan của hiện trường: Vết bùn này chỉ chứng minh người mặc chiếc áo từng đứng ở cửa xả sườn núi — nó không tự xác định được thời điểm nào trong đêm.'),
   card('SĐ-4',4,'prop','Giấy can — Lớp ngầm Vòng 4: Đường tro','Tờ giấy can đặt chồng lên bản đồ gốc, bỏ kèm phong bì Vòng 4: đường hầm ngầm (đường tro) từ cửa trong dưới bàn thờ chính chạy ra cửa xả sườn núi qua các điểm ①–⑤; khe thông gió kéo khói than và CO từ khu lửa nông xuống; đường tắt phía tây trên mặt đất (30–40 giây đi bộ) nối cửa xả với mặt sau tháp chuông.',{map:'assets/maps/so-do-vong-4.svg',note:'Bỏ chung phong bì Vòng 4. Bấm vào bản đồ để phóng to.'}),
-  card('KÍN-BS',4,'secret','Ký ức khoảnh khắc chuông 12','“Khi chuông dừng ở tiếng thứ mười hai, Hạ Vũ không đứng cùng nhóm. Cô xuất hiện lại sau khi tiếng vọng cuối cùng tắt.”\n\n(Bạn có toàn quyền quyết định lúc chia sẻ thông tin này.)',{assignedTo:'bachsa',trigger:'Trao kín cho Bạch Sa ngay khi mở đầu Vòng 4.'}),
+  card('KÍN-BS',4,'secret','Ký ức khoảnh khắc chuông 12','“Khi chuông dừng ở tiếng thứ mười hai, Hạ Vũ không đứng cùng nhóm. Phải ba, bốn phút sau, khi mọi người còn vây quanh ông coi lễ, cô mới trở lại.”\n\n(Bạn có toàn quyền quyết định lúc chia sẻ thông tin này.)',{assignedTo:'bachsa',trigger:'Trao kín cho Bạch Sa khi cả bàn đọc Màn 4, trước khi mở thẻ Vòng 4. Đừng nhìn về phía Bạch Sa.'}),
   card('KÍN-NA',4,'secret','Xác nhận hóa chất trên sổ cháy dở','“Con số và tên hợp chất trên trang sổ cháy dở của Hạc Thịnh ghi đúng loại xút công nghiệp đậm đặc đã dùng giết nạn nhân trong miếu — trùng khớp nồng độ Mẫu B.”',{assignedTo:'ninan',trigger:'Chỉ trao cho Ninh An khi cô kiểm tra V4-04.'}),
 
   card('V5-01',5,'gm','Lời đáp cuối của chiếc đèn đen','Tên.',{trigger:'GM đặt ngửa ra giữa bàn sau câu hỏi cuối cùng của Kiều Nhiên.',back:'VÒNG 5 • BÌNH MINH'})
@@ -359,8 +359,12 @@ function initViewer(){
 }
 
 
-const formQuestionsA=['Người chết trong Miếu Tro là ai? Vì sao hắn chết trước khi bị thiêu?','Hạc Văn Thịnh chết ở đâu và bằng cơ chế nào?','Ai đã gài chốt hãm cửa xả ngoài? Chiếc chuông bị phá ra sao để tạo khoảng lặng?','Vai trò thật của Thẩm Độ trong đêm biến cố 13 năm trước là gì?','Lễ Trả Tro thật sự là gì? Bóng trong chiếc đèn đen là ai — và điều người đó thật sự muốn nhất là gì?'];
+const formQuestionsA=['Người chết trong Miếu Tro là ai? Ai giết người đó, bằng cách nào và để làm gì?','Hạc Văn Thịnh chết ở đâu và bằng cơ chế nào?','Ai đã gài chốt hãm cửa xả ngoài? Chiếc chuông bị phá ra sao để tạo khoảng lặng?','Vai trò thật của Thẩm Độ trong đêm biến cố 13 năm trước là gì?','Lễ Trả Tro thật sự là gì? Bóng trong chiếc đèn đen là ai — và điều người đó thật sự muốn nhất là gì?'];
 const formChoicesB=['GIAO NỘP: Công khai tội của Hạc Văn Thịnh và đưa Hạ Vũ ra trước pháp luật; bốn mắt xích che đậy năm xưa có thể vẫn tiếp tục im lặng.','CHE GIẤU: Công khai tội của Hạc Văn Thịnh, trả lại tên thật cho nạn nhân cũ, nhưng giữ kín hành động của Hạ Vũ trong bóng đêm.','PHÁN XÉT: Trải phẳng toàn bộ hồ sơ ra trước công luận — Hạc Văn Thịnh, Hạ Vũ, Lâm Tích, Bạch Sa, Ninh An và Thẩm Độ đều phải đối diện phần trách nhiệm của chính mình.'];
+// Phiếu A và B do GM giữ tới Vòng 5 (câu hỏi và lựa chọn làm lộ đáp án). Dùng chung trường đồng bộ `opened` với thẻ.
+const FORM_KEYS={a:'PHIẾU-A',b:'PHIẾU-B'};
+const FORM_ISSUE_HINT={a:'Phát ở Vòng 5, sau 10 phút tranh luận và sau khi thu phiếu chỉ mặt kín.',b:'Chỉ phát sau khi đã thu Phiếu A và nói tên người gài chốt: phiếu này ghi rõ tên Hạ Vũ.'};
+function isIssued(form){return !FORM_KEYS[form]||!!state.opened[FORM_KEYS[form]]}
 // Chủ phiếu đang hiện: người chơi luôn là chính mình; GM chọn xem phiếu của từng người.
 function formOwner(){if(isGM())return state.formsViewing||'kieunhien';if(state.session?.role==='player')return state.session.id;return null}
 function playerName(pid){return getPlayers().find(p=>p.id===pid)?.name||pid}
@@ -378,17 +382,28 @@ function renderForms(active='a'){
   const head=gm
     ?`<div class="form-owner"><div class="muted">GM đang xem phiếu của <strong>${name}</strong></div><div class="pnl-select">${getPlayers().map(p=>`<button data-form-player="${p.id}" class="${owner===p.id?'active':''}">${escapeHtml(p.name)}</button>`).join('')}</div></div>`
     :`<p class="form-privacy">🔒 Phiếu riêng của ${name}. Chỉ bạn và GM xem được.</p>`;
+  const letter=active.toUpperCase();
+  const issue=gm&&FORM_KEYS[active]?`<div class="form-issue"><span class="muted">${isIssued(active)?`Phiếu ${letter} đã phát cho cả bàn.`:FORM_ISSUE_HINT[active]}</span><button class="ghost" data-issue="${active}">${isIssued(active)?`Thu lại Phiếu ${letter}`:`Phát Phiếu ${letter}`}</button></div>`:'';
   let body='';
-  if(active==='a'){
+  if(!gm&&!isIssued(active)){
+    body=`<div class="form-panel" data-form-owner="${owner}"><p class="muted form-locked">Phiếu ${letter} chưa được phát. GM sẽ phát ở Vòng 5.</p></div>`;
+  } else if(active==='b'&&owner==='havu'){
+    body=`<div class="form-panel" data-form-owner="${owner}"><div class="form-head"><h3>Phiếu B — Quyết định của những người ở lại</h3></div><p class="muted form-no-vote">${gm?'Hạ Vũ được nói nhưng không bỏ phiếu này.':'Bạn được nói điều mình muốn, nhưng không bỏ phiếu này. Năm người còn lại sẽ quyết định.'}</p></div>`;
+  } else if(active==='a'){
     body=`<div class="form-panel" data-form-owner="${owner}"><div class="form-head"><h3>Phiếu A — Khôi phục vụ án</h3><span class="muted">Mỗi người tự điền · 4 phút</span></div>${formQuestionsA.map((q,i)=>`<div class="question"><label>${i+1}. ${q}</label><textarea data-a="${i}" rows="2" ${ro}>${escapeHtml(a[i]||'')}</textarea></div>`).join('')}${gm?'':'<button class="primary save-form" id="saveFormA">Lưu Phiếu A</button>'}</div>`;
   } else if(active==='b'){
-    body=`<div class="form-panel" data-form-owner="${owner}"><div class="form-head"><h3>Phiếu B — Quyết định của những người ở lại</h3><span class="muted">Mỗi người tự chọn 1 hướng · 3 phút</span></div><div class="choice-row">${formChoicesB.map((x,i)=>`<label class="choice"><input type="radio" name="choiceB" value="${i+1}" ${f.b==i+1?'checked':''} ${dis}/> ${i+1} — ${x}</label>`).join('')}</div>${gm?'':'<button class="primary save-form" id="saveFormB">Lưu quyết định</button>'}</div>`;
+    body=`<div class="form-panel" data-form-owner="${owner}"><div class="form-head"><h3>Phiếu B — Quyết định của những người ở lại</h3><span class="muted">Mỗi người tự chọn 1 hướng · 3 phút</span></div><p class="muted">Năm người biểu quyết, Hạ Vũ không bỏ phiếu. Nếu hòa, Kiều Nhiên chọn giữa các hướng đang hòa.</p><div class="choice-row">${formChoicesB.map((x,i)=>`<label class="choice"><input type="radio" name="choiceB" value="${i+1}" ${f.b==i+1?'checked':''} ${dis}/> ${i+1} — ${x}</label>`).join('')}</div>${gm?'':'<button class="primary save-form" id="saveFormB">Lưu quyết định</button>'}</div>`;
   } else {
     const answer=state.answers[owner]||'';
     body=`<div class="form-panel" data-form-owner="${owner}"><div class="form-head"><h3>Phiếu năng lực</h3><span class="muted">${gm?'GM trả kết quả kín cho từng người':'Gửi câu hỏi cho GM · 5 vòng'}</span></div><div class="pnl-box"><label>Vòng hiện tại<textarea id="pnlRound" placeholder="Vòng 1 / Vòng 2…" ${ro}>${escapeHtml(pnl.round||'')}</textarea></label><label>Mục tiêu / Cặp / Mẫu tro<textarea id="pnlGoal" placeholder="Ghi mục tiêu kín…" ${ro}>${escapeHtml(pnl.goal||'')}</textarea></label><label>Câu hỏi cụ thể<textarea id="pnlQuestion" placeholder="Câu hỏi muốn đem về bàn…" ${ro}>${escapeHtml(pnl.question||'')}</textarea></label><label>GM trả kết quả kín<textarea id="pnlAnswer" placeholder="${gm?'GM điền kết quả cho người này…':'GM chưa trả kết quả.'}" ${gm?'':'readonly'}>${escapeHtml(answer)}</textarea></label></div>${gm?`<button class="primary save-form" id="savePnlAnswer">Gửi kết quả cho ${name}</button>`:'<button class="primary save-form" id="savePnl">Lưu Phiếu năng lực</button>'}</div>`;
   }
-  area.innerHTML=head+body;
+  area.innerHTML=head+issue+body;
   area.querySelectorAll('[data-form-player]').forEach(b=>b.onclick=()=>{state.formsViewing=b.dataset.formPlayer;saveLocal();renderForms(active)});
+  area.querySelector('[data-issue]')?.addEventListener('click',e=>{
+    const k=e.currentTarget.dataset.issue,key=FORM_KEYS[k],on=!state.opened[key];
+    if(on)state.opened[key]=true;else delete state.opened[key];
+    saveState();renderForms(active);toast(on?`Đã phát Phiếu ${k.toUpperCase()}`:`Đã thu lại Phiếu ${k.toUpperCase()}`);
+  });
   const me=state.session?.id;
   document.getElementById('saveFormA')?.addEventListener('click',()=>{const next={};document.querySelectorAll('[data-a]').forEach(x=>next[x.dataset.a]=x.value);savePrivateForm(me,{a:next},'Đã lưu Phiếu A')});
   document.getElementById('saveFormB')?.addEventListener('click',()=>savePrivateForm(me,{b:document.querySelector('input[name=choiceB]:checked')?.value||''},'Đã lưu Phiếu B'));

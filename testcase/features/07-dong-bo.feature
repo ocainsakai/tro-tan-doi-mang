@@ -153,6 +153,7 @@ Feature: Đồng bộ trạng thái phòng giữa nhiều thiết bị
       {"opened":{}}
       """
     And tôi đã đăng nhập là "lamtich" vào phòng "PHONG-A"
+    And tôi đợi đồng bộ xong
     When server phát cập nhật cho phòng "PHONG-A":
       """
       {"opened":{"V1-05":true}}
@@ -188,14 +189,14 @@ Feature: Đồng bộ trạng thái phòng giữa nhiều thiết bị
   Scenario: Phiếu của người chơi lưu vào bản ghi riêng, không vào phần chung của phòng
     Given phòng "PHONG-P" trên server có trạng thái:
       """
-      {}
+      {"opened":{"PHIẾU-A":true,"PHIẾU-B":true}}
       """
-    And tôi đã đăng nhập là "havu" vào phòng "PHONG-P"
+    And tôi đã đăng nhập là "thamdo" vào phòng "PHONG-P"
     When tôi mở tab phiếu "B"
     And tôi chọn hướng 2 ở Phiếu B
     And tôi bấm nút lưu phiếu
     And tôi đợi đồng bộ xong
-    Then trên server, phòng "PHONG-P:p:havu" có trường "b" bằng:
+    Then trên server, phòng "PHONG-P:p:thamdo" có trường "b" bằng:
       """
       "2"
       """
@@ -207,6 +208,8 @@ Feature: Đồng bộ trạng thái phòng giữa nhiều thiết bị
     Given thiết bị "GM" đã đăng nhập là "gm" vào phòng "PHONG-Q"
     And thiết bị "Hạ Vũ" đã đăng nhập là "havu" vào phòng "PHONG-Q"
     And thiết bị "Bạch Sa" đã đăng nhập là "bachsa" vào phòng "PHONG-Q"
+    And trên thiết bị "GM", GM đã phát Phiếu A và Phiếu B
+    And tôi đợi đồng bộ xong
     When trên thiết bị "Hạ Vũ", tôi điền Phiếu A câu 1 là "Hạc Văn Thanh"
     And trên thiết bị "Hạ Vũ", tôi bấm nút lưu phiếu
     And tôi đợi đồng bộ xong
@@ -215,6 +218,16 @@ Feature: Đồng bộ trạng thái phòng giữa nhiều thiết bị
       "Hạc Văn Thanh"
       """
     And trên thiết bị "Bạch Sa", máy này không lưu phiếu của "havu"
+
+  @smoke @p0 @multi @FR-FORM-09 @FR-SYNC-08
+  Scenario: Phiếu chỉ hiện trên máy người chơi sau khi GM phát
+    Given thiết bị "GM" đã đăng nhập là "gm" vào phòng "PHONG-PH"
+    And thiết bị "Bạch Sa" đã đăng nhập là "bachsa" vào phòng "PHONG-PH"
+    When trên thiết bị "Bạch Sa", tôi mở tab phiếu "B"
+    Then trên thiết bị "Bạch Sa", khu phiếu báo Phiếu "B" chưa được phát
+    When trên thiết bị "GM", GM đã phát Phiếu A và Phiếu B
+    And tôi đợi đồng bộ xong
+    Then trên thiết bị "Bạch Sa", nút "Lưu quyết định" đang hiển thị
 
   @p0 @multi @KI-13 @FR-FORM-05 @FR-SYNC-08
   Scenario: Kết quả GM trả chỉ đến đúng người chơi đó
@@ -232,7 +245,11 @@ Feature: Đồng bộ trạng thái phòng giữa nhiều thiết bị
 
   @FR-SYNC-08
   Scenario: Người chơi vào phòng thì nhận lại phiếu của mình từ server
-    Given trên server có bản ghi "PHONG-S:p:lamtich":
+    Given phòng "PHONG-S" trên server có trạng thái:
+      """
+      {"opened":{"PHIẾU-A":true,"PHIẾU-B":true}}
+      """
+    And trên server có bản ghi "PHONG-S:p:lamtich":
       """
       {"a":{"0":"Viết từ máy khác"}}
       """
@@ -301,7 +318,11 @@ Feature: Đồng bộ trạng thái phòng giữa nhiều thiết bị
 
   @p0 @KI-10 @FR-FORM-07
   Scenario: Đang gõ dở thì cập nhật từ máy khác không xoá chữ
-    Given tôi đã đăng nhập là "havu" vào phòng "PHIEU-1"
+    Given phòng "PHIEU-1" trên server có trạng thái:
+      """
+      {"opened":{"PHIẾU-A":true,"PHIẾU-B":true}}
+      """
+    And tôi đã đăng nhập là "havu" vào phòng "PHIEU-1"
     When tôi gõ "Đang viết dở" vào Phiếu A câu 4 nhưng chưa lưu
     And server phát cập nhật cho phòng "PHIEU-1":
       """

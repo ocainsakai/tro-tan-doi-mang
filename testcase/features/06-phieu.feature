@@ -1,11 +1,13 @@
 # Spec: 02 §6 · 03 — FORM · 07 — Phân quyền
 Feature: Phiếu A, Phiếu B và Phiếu năng lực — phiếu kín của từng người chơi
   Mỗi người chơi có Phiếu A, Phiếu B và PNL riêng; chỉ chính người đó và GM xem được.
+  Phiếu A và B chỉ hiện với người chơi sau khi GM phát (nội dung hai phiếu làm lộ đáp án).
   GM xem phiếu của từng người (chỉ đọc) và trả kết quả kín cho PNL.
   Các kịch bản đồng bộ nhiều máy của phiếu nằm ở 07-dong-bo.feature.
 
   Background:
     Given trình duyệt mới
+    And GM đã phát Phiếu A và Phiếu B
 
   # ---------- Người chơi điền phiếu của mình ----------
 
@@ -104,6 +106,30 @@ Feature: Phiếu A, Phiếu B và Phiếu năng lực — phiếu kín của t�
     Given tôi đã đăng nhập là "havu"
     When tôi mở tab phiếu "PNL"
     Then ô PNL "answer" không sửa được
+
+  # ---------- GM giữ phiếu tới Vòng 5 ----------
+
+  @smoke @p0 @FR-FORM-09
+  Scenario Outline: GM thu lại phiếu thì người chơi không đọc được nội dung
+    Given tôi đã đăng nhập là "gm"
+    When tôi mở tab phiếu "<phieu>"
+    And tôi bấm nút phát hoặc thu Phiếu "<phieu>"
+    Then thông báo nhanh "Đã thu lại Phiếu <phieu>" hiện ra
+    When tôi bấm Đăng xuất
+    And tôi đăng nhập là "bachsa"
+    And tôi mở tab phiếu "<phieu>"
+    Then khu phiếu báo Phiếu "<phieu>" chưa được phát
+
+    Examples:
+      | phieu |
+      | A     |
+      | B     |
+
+  @FR-FORM-10
+  Scenario: Hạ Vũ không bỏ Phiếu B
+    Given tôi đã đăng nhập là "havu"
+    When tôi mở tab phiếu "B"
+    Then khu phiếu báo Hạ Vũ không bỏ phiếu
 
   # ---------- Kín giữa các người chơi ----------
 

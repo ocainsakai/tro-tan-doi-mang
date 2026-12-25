@@ -123,6 +123,17 @@ Step('thiết bị {string} đã đăng nhập là {string} vào phòng {string}
   await login(page, id, room);
   await syncDone(ctx, page);
 });
+step('GM đã phát Phiếu A và Phiếu B', async (_c, page) => {                                                // G20
+  await ensureOpen(page);
+  const was = await isLoggedIn(page);
+  if (!was) await login(page, 'gm');
+  for (const f of ['a', 'b']) {
+    await click(page, `.form-tab[data-form="${f}"]`);
+    await click(page, `[data-issue="${f}"]`);
+  }
+  await click(page, '.form-tab[data-form="a"]');
+  if (!was) await click(page, '#logoutBtn');
+});
 step('kích thước màn hình là {int}x{int}', async (_c, page, w: number, h: number) => page.setViewportSize({ width: w, height: h })); // G12
 step('hàm in và clipboard được theo dõi', async (_c, page) => {                                            // G13
   const stub = () => {
@@ -209,6 +220,15 @@ step('tôi gõ {string} vào Phiếu A câu {int} nhưng chưa lưu', async (_c,
   const box = page.locator(`textarea[data-a="${n - 1}"]`);
   await reveal(page, box);
   await box.fill(s); await box.focus();
+});
+step('tôi bấm nút phát hoặc thu Phiếu {string}', async (_c, page, f: string) => click(page, `[data-issue="${f.toLowerCase()}"]`)); // W40
+step('khu phiếu báo Phiếu {string} chưa được phát', async (_c, page, f: string) => {                     // T113
+  await expect(page.locator('#formArea .form-locked')).toContainText(`Phiếu ${f} chưa được phát`);
+  await expect(page.locator('#formArea textarea, #formArea input, #formArea .save-form, #formArea [data-issue]')).toHaveCount(0);
+});
+step('khu phiếu báo Hạ Vũ không bỏ phiếu', async (_c, page) => {                                        // T114
+  await expect(page.locator('#formArea .form-no-vote')).toHaveCount(1);
+  await expect(page.locator('#formArea input[name=choiceB]')).toHaveCount(0);
 });
 step('tôi đợi đồng bộ xong', async (ctx, page) => syncDone(ctx, page));                                   // W29
 step('tôi bấm nút {string} trong cửa sổ chi tiết', async (_c, page, label: string) =>                     // W30

@@ -96,7 +96,7 @@ Cột: **ID** · **Vòng** · **Loại** · **Tiêu đề** · **Trường phụ
 | V4-08 | prop | Mẫu D — Bùn tro ẩm cửa xả | sample: MẪU D |
 | V4-09 | public | Vết bùn tro ẩm trên gấu áo Hạ Vũ | |
 | SĐ-4 | prop | Giấy can — Lớp ngầm Vòng 4: Đường tro | map: `assets/maps/so-do-vong-4.svg`; note: bỏ chung phong bì Vòng 4 |
-| KÍN-BS | secret | Ký ức khoảnh khắc chuông 12 | assignedTo: `bachsa`; trigger: trao ngay khi mở đầu Vòng 4 |
+| KÍN-BS | secret | Ký ức khoảnh khắc chuông 12 | assignedTo: `bachsa`; trigger: trao khi cả bàn đọc Màn 4 |
 | KÍN-NA | secret | Xác nhận hóa chất trên sổ cháy dở | assignedTo: `ninan`; trigger: chỉ trao khi Ninh An kiểm tra V4-04 |
 
 ### Vòng 5 — Lời đáp cuối
@@ -120,11 +120,13 @@ Cột: **ID** · **Vòng** · **Loại** · **Tiêu đề** · **Trường phụ
 
 > **Phiếu kín (2026-12-22):** cả 3 phiếu đều là phiếu riêng của từng người chơi. Chỉ chính người đó và GM xem được. GM xem từng phiếu và trả kết quả PNL.
 
+> **GM phát phiếu (2026-12-25):** người chơi chỉ thấy Phiếu A và B sau khi GM bấm phát ở Vòng 5. Phát Phiếu B sau khi đã nói tên người gài chốt. Hạ Vũ không bỏ Phiếu B; nếu hòa, Kiều Nhiên quyết định.
+
 ### Phiếu A — Khôi phục vụ án (mỗi người tự điền, 4 phút)
 
 5 câu tự luận và 1 ô đánh dấu:
 
-1. Người chết trong Miếu Tro là ai? Vì sao hắn chết trước khi bị thiêu?
+1. Người chết trong Miếu Tro là ai? Ai giết người đó, bằng cách nào và để làm gì?
 2. Hạc Văn Thịnh chết ở đâu và bằng cơ chế nào?
 3. Ai đã gài chốt hãm cửa xả ngoài? Chiếc chuông bị phá ra sao để tạo khoảng lặng?
 4. Vai trò thật của Thẩm Độ trong đêm biến cố 13 năm trước là gì?

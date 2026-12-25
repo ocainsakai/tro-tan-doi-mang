@@ -36,6 +36,8 @@ body,button,input,textarea{font-family:'Momo Trust Sans',Inter,ui-sans-serif,sys
 .form-owner{margin-bottom:12px}
 .form-owner .muted{margin-bottom:8px}
 .form-owner strong{color:var(--ink)}
+.form-issue{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.form-issue .muted{flex:1 1 220px}
 .form-panel textarea[readonly],.form-panel input:disabled{opacity:.8;cursor:default}
 .form-panel textarea[readonly]{background:#1b1514}
 

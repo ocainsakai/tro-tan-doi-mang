@@ -45,7 +45,7 @@ interface Account { id: PlayerId | 'gm'; label: string; pin: string; }
 interface AppState {
   // ── Chung của phòng (được đồng bộ) ──
   roomCode: string;                       // "TRO-130409"
-  opened: Record<CardId, true>;           // Thẻ đã mở/trao
+  opened: Record<CardId, true>;           // Thẻ đã mở/trao; thêm "PHIẾU-A", "PHIẾU-B" khi GM đã phát phiếu
   round: 0|1|2|3|4|5;                     // Vòng đang chọn (0 = Tổng quan)
   playerNames: Partial<Record<PlayerId, string>>;
   notes: { title: string; body: string; time: string }[];   // time: chuỗi toLocaleString('vi-VN')

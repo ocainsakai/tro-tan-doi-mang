@@ -705,7 +705,10 @@
           "steps": [
             "W18"
           ],
-          "note": "GM: disabled"
+          "note": "GM: disabled. Hạ Vũ: không có lựa chọn.",
+          "asserts": [
+            "T114"
+          ]
         },
         {
           "id": "E.form.player",
@@ -752,6 +755,25 @@
             "T96"
           ],
           "note": "Người chơi: Lưu Phiếu A / Lưu quyết định / Lưu Phiếu năng lực. GM: chỉ có \"Gửi kết quả cho …\" ở PNL."
+        },
+        {
+          "id": "E.form.issue",
+          "selector": "#formArea [data-issue=\"{f}\"]",
+          "kind": "button",
+          "param": "f = a|b",
+          "dynamic": true,
+          "steps": [
+            "W40",
+            "G20"
+          ],
+          "asserts": [
+            "T113"
+          ],
+          "roles": [
+            "gm"
+          ],
+          "label": "Phát Phiếu A/B | Thu lại Phiếu A/B",
+          "note": "Người chơi không có nút này; phiếu chưa phát thì chỉ thấy câu báo."
         },
         {
           "id": "E.nav.item",
@@ -1840,6 +1862,34 @@
       ],
       "roles": [
         "player"
+      ]
+    },
+    {
+      "id": "TR-41",
+      "from": "S-BOARD",
+      "to": "S-BOARD",
+      "trigger": {
+        "element": "E.form.issue",
+        "event": "click"
+      },
+      "guard": "activeForm = a|b",
+      "effects": [
+        "opened[\"PHIẾU-A\"|\"PHIẾU-B\"] bật/tắt",
+        "toast 'Đã phát Phiếu …' | 'Đã thu lại Phiếu …'"
+      ],
+      "sync": "push",
+      "steps": [
+        "W40"
+      ],
+      "asserts": [
+        "T33",
+        "T113"
+      ],
+      "spec": [
+        "FR-FORM-09"
+      ],
+      "roles": [
+        "gm"
       ]
     },
     {

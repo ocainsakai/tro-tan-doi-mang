@@ -23,16 +23,16 @@ Mã phòng mặc định: `TRO-130409`.
 | Nhóm | Mã thẻ |
 |------|--------|
 | Vòng 1 (8) | V1-01, V1-02, V1-03, V1-04, V1-05, V1-06, V1-07, V1-08 |
-| Vòng 2 (7) | V2-01, V2-02, V2-03, V2-04, V2-05, V2-06, SĐ-2 (bản đồ) |
+| Vòng 2 (9) | V2-01, V2-02, V2-03, V2-04, V2-05, V2-06, V2-07, V2-08, SĐ-2 (bản đồ) |
 | Vòng 3 (8) | SỚ-3B, 3B-1, 3B-2, 3B-3, 3B-4, V3-01, V3-02, V3-03 |
-| Vòng 4 (13) | ĐÈN-01, V4-01, V4-02, V4-03, V4-04, V4-05, V4-06, V4-07, V4-08, V4-09, SĐ-4 (giấy can), KÍN-BS, KÍN-NA |
+| Vòng 4 (14) | ĐÈN-01, V4-01, V4-02, V4-03, V4-04, V4-05, V4-06, V4-07, V4-08, V4-09, V4-10, SĐ-4 (giấy can), KÍN-BS, KÍN-NA |
 | Vòng 5 (1) | V5-01 |
 | `gm` (3) | V3-02, ĐÈN-01, V5-01 |
 | `secret` (2) | KÍN-BS → bachsa, KÍN-NA → ninan |
 | `prop` (7) | V1-07, V1-08, SỚ-3B, V4-07, V4-08, SĐ-2, SĐ-4 |
 | Có bản đồ (`map`) | SĐ-2 → `assets/maps/so-do-vong-2.svg`, SĐ-4 → `assets/maps/so-do-vong-4.svg` |
-| Có ảnh minh hoạ | 35 thẻ còn lại → `assets/cards/<mã không dấu>.svg` (ví dụ KÍN-BS → `kin-bs.svg`) |
-| `public` (25) | các thẻ còn lại |
+| Có ảnh minh hoạ | 38 thẻ còn lại → `assets/cards/<mã không dấu>.svg` (ví dụ KÍN-BS → `kin-bs.svg`) |
+| `public` (28) | các thẻ còn lại |
 | Có `trigger` | V3-01, V3-02, V3-03, ĐÈN-01, KÍN-BS, KÍN-NA, V5-01 |
 | Có `sample` | V1-07 (MẪU A), V1-08 (MẪU B), V4-07 (MẪU C), V4-08 (MẪU D) |
 
@@ -44,24 +44,24 @@ Mã phòng mặc định: `TRO-130409`.
 
 | Người xem | Tổng quan | V1 | V2 | V3 | V4 | V5 |
 |-----------|-----------|----|----|----|----|----|
-| GM (Chế độ GM bật) | 37 | 8 | 7 | 8 | 13 | 1 |
-| kieunhien / havu / lamtich / thamdo | 32 | 8 | 7 | 7 | 10 | 0 |
-| bachsa / ninan | 33 | 8 | 7 | 7 | 11 | 0 |
-| Chưa đăng nhập (sau lớp đăng nhập) | 32 | | | | | |
+| GM (Chế độ GM bật) | 40 | 8 | 9 | 8 | 14 | 1 |
+| kieunhien / havu / lamtich / thamdo | 35 | 8 | 9 | 7 | 11 | 0 |
+| bachsa / ninan | 36 | 8 | 9 | 7 | 12 | 0 |
+| Chưa đăng nhập (sau lớp đăng nhập) | 35 | | | | | |
 
 ### Theo tab lọc (vòng Tổng quan)
 
 | Người xem | Công khai | Trao kín | GM giữ | Đạo cụ |
 |-----------|-----------|----------|--------|--------|
-| GM | 25 | 2 | 3 | 7 |
-| bachsa | 25 | 1 (KÍN-BS) | 0 | 7 |
-| havu | 25 | 0 | 0 | 7 |
+| GM | 28 | 2 | 3 | 7 |
+| bachsa | 28 | 1 (KÍN-BS) | 0 | 7 |
+| havu | 28 | 0 | 0 | 7 |
 
 ### Tìm kiếm (GM, Tổng quan, tab Tất cả)
 
 | Từ khóa | Kết quả |
 |---------|---------|
-| `V2-0` | V2-01 … V2-06 (6 thẻ) |
+| `V2-0` | V2-01 … V2-08 (8 thẻ) |
 | `nhựa thông` hoặc `NHỰA THÔNG` | V2-03 |
 | `MẪU C` | V4-07 |
 | `zzzz` | trống |

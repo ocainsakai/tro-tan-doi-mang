@@ -24,7 +24,7 @@
 
 | Dữ liệu | Nằm ở | Ai đọc được |
 |---------|-------|-------------|
-| Toàn văn 35 thẻ, kể cả thẻ GM giữ và thẻ kín | `app.js` (repo GitHub công khai, web công khai) | **Bất kỳ ai** |
+| Toàn văn 38 thẻ, kể cả thẻ GM giữ và thẻ kín | `app.js` (repo GitHub công khai, web công khai) | **Bất kỳ ai** |
 | PIN của 7 tài khoản | `app.js` (nút hiện PIN đã bị bỏ — KI-05) | **Bất kỳ ai đọc source** (KI-06) |
 | Mã ổ khóa Hòm phụ 3B | `app.js` (`note` của SỚ-3B); trùng với PIN GM và mã phòng mặc định | **Bất kỳ ai** |
 | Supabase publishable key | `supabase-config.js` | Bất kỳ ai. Không sao, vì key này được thiết kế để công khai; quyền thật nằm ở RLS |

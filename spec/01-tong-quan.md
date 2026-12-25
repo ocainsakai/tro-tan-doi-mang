@@ -14,7 +14,7 @@ Khi chơi bằng thẻ giấy, GM phải tự nhớ thẻ nào đã mở và th�
 
 | # | Mục tiêu | Đo bằng |
 |---|----------|---------|
-| G1 | GM nắm được toàn bộ 35 thẻ, vòng hiện tại và thẻ nào đã mở | Thanh số liệu và bộ lọc |
+| G1 | GM nắm được toàn bộ 38 thẻ, vòng hiện tại và thẻ nào đã mở | Thanh số liệu và bộ lọc |
 | G2 | Thẻ kín chỉ đến tay đúng người | Người chơi khác không thấy thẻ kín không phải của mình trên giao diện |
 | G3 | 7 thiết bị (1 GM, 6 người chơi) thấy cùng một trạng thái | Dữ liệu đồng bộ qua Supabase Realtime trong vài giây |
 | G4 | Không cần cài đặt | Chạy bằng trình duyệt; host tĩnh miễn phí |
@@ -35,7 +35,7 @@ Sáu nhân vật: Kiều Nhiên, Hạ Vũ, Lâm Tích, Bạch Sa, Ninh An, Thẩ
 ### Trong phạm vi (MVP hiện tại)
 
 - Đăng nhập theo mã phòng, vai trò và PIN.
-- Bàn thẻ: 35 thẻ chia theo 5 vòng, lọc theo loại, tìm kiếm.
+- Bàn thẻ: 38 thẻ chia theo 5 vòng, lọc theo loại, tìm kiếm.
 - GM mở thẻ; người chơi chỉ đọc được thẻ đã mở.
 - Thẻ kín chỉ hiện với người được trao.
 - Đổi tên hiển thị của người chơi.

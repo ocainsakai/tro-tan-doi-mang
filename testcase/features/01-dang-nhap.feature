@@ -21,7 +21,7 @@ Feature: Đăng nhập và phiên làm việc
     Then tôi không thấy màn đăng nhập
     And nhãn phiên là "Đang vào: GM / Quản trò"
     And công tắc Chế độ GM đang hiện
-    And lưới thẻ có đúng 37 thẻ
+    And lưới thẻ có đúng 40 thẻ
 
   @smoke @FR-AUTH-04 @FR-AUTH-05
   Scenario Outline: Người chơi đăng nhập đúng PIN
@@ -87,7 +87,7 @@ Feature: Đăng nhập và phiên làm việc
     When tôi bấm Đăng xuất
     Then tôi thấy màn đăng nhập
     And nhãn phiên là ""
-    And lưới thẻ có đúng 32 thẻ
+    And lưới thẻ có đúng 35 thẻ
 
   @FR-ROOM-01 @FR-ROOM-02
   Scenario: Sao chép mã phòng

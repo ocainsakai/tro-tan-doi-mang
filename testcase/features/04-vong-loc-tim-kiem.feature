@@ -14,22 +14,22 @@ Feature: Chọn vòng, lọc theo loại thẻ và tìm kiếm
 
     Examples:
       | vong | so | tieude                          |
-      | 0    | 37 | Tất cả manh mối                 |
+      | 0    | 40 | Tất cả manh mối                 |
       | 1    | 8  | Vòng 1 · Tro còn ấm             |
-      | 2    | 7  | Vòng 2 · Chuông thiếu một tiếng |
+      | 2    | 9  | Vòng 2 · Chuông thiếu một tiếng |
       | 3    | 8  | Hòm phụ 3B & Vòng 3             |
-      | 4    | 13 | Vòng 4 · Đường tro              |
+      | 4    | 14 | Vòng 4 · Đường tro              |
       | 5    | 1  | Vòng 5 · Lời đáp cuối           |
 
   @FR-ROUND-02
   Scenario: Vòng 2 gồm đúng các thẻ V2 và bản đồ
     When tôi bấm vòng 2
-    Then lưới thẻ chỉ gồm các thẻ "V2-01, V2-02, V2-03, V2-04, V2-05, V2-06, SĐ-2"
+    Then lưới thẻ chỉ gồm các thẻ "V2-01, V2-02, V2-03, V2-04, V2-05, V2-06, V2-07, V2-08, SĐ-2"
 
   @FR-ROUND-05
   Scenario: Phụ đề cho biết số thẻ của vòng
     When tôi bấm vòng 4
-    Then phụ đề bảng là "Đang điều phối 13 thẻ của tiến trình này."
+    Then phụ đề bảng là "Đang điều phối 14 thẻ của tiến trình này."
     And số liệu "Đang ở" là "Vòng 4 · Đường tro"
 
   @FR-ROUND-05
@@ -53,8 +53,8 @@ Feature: Chọn vòng, lọc theo loại thẻ và tìm kiếm
 
     Examples:
       | tab       | so |
-      | Tất cả    | 37 |
-      | Công khai | 25 |
+      | Tất cả    | 40 |
+      | Công khai | 28 |
       | Trao kín  | 2  |
       | GM giữ    | 3  |
       | Đạo cụ    | 7  |
@@ -78,7 +78,7 @@ Feature: Chọn vòng, lọc theo loại thẻ và tìm kiếm
 
     Examples:
       | tu         | ket_qua                                    |
-      | V2-0       | V2-01, V2-02, V2-03, V2-04, V2-05, V2-06   |
+      | V2-0       | V2-01, V2-02, V2-03, V2-04, V2-05, V2-06, V2-07, V2-08   |
       | nhựa thông | V2-03                                      |
       | NHỰA THÔNG | V2-03                                      |
       | MẪU C      | V4-07                                      |
@@ -104,7 +104,7 @@ Feature: Chọn vòng, lọc theo loại thẻ và tìm kiếm
 
   @KI-15 @FR-ROUND-01
   Scenario: Số thẻ trên nút vòng khớp với dữ liệu
-    Then nút vòng 0 ghi số "37"
+    Then nút vòng 0 ghi số "40"
     And nút vòng 3 ghi số "8"
-    And nút vòng 4 ghi số "13"
-    And nút vòng 2 ghi số "7"
+    And nút vòng 4 ghi số "14"
+    And nút vòng 2 ghi số "9"

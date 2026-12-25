@@ -14,7 +14,7 @@ Spec mô tả **hành vi hiện tại** của app. Chỗ nào code làm khác v�
 | # | File | Nội dung | Người đọc chính |
 |---|------|----------|-----------------|
 | 01 | [Tổng quan sản phẩm](01-tong-quan.md) | Mục đích, người dùng, phạm vi, giả định | Mọi người |
-| 02 | [Nội dung trò chơi](02-noi-dung-tro-choi.md) | Nhân vật, vòng chơi, loại thẻ, danh mục 35 thẻ, các phiếu | GM, người viết kịch bản |
+| 02 | [Nội dung trò chơi](02-noi-dung-tro-choi.md) | Nhân vật, vòng chơi, loại thẻ, danh mục 38 thẻ, các phiếu | GM, người viết kịch bản |
 | 03 | [Yêu cầu chức năng](03-yeu-cau-chuc-nang.md) | Tính năng theo mô-đun, tiêu chí chấp nhận | Dev, tester |
 | 04 | [Giao diện](04-giao-dien.md) | Màn hình, bố cục, thành phần, responsive, in ấn | Dev, designer |
 | 05 | [Dữ liệu và trạng thái](05-du-lieu-va-trang-thai.md) | Mô hình thẻ, state, localStorage, bảng Supabase | Dev |

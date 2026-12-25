@@ -90,7 +90,7 @@ Feature: Mở thẻ, trao thẻ kín và cửa sổ chi tiết
       | the    | chan                                           |
       | KÍN-BS | Trao: Bạch Sa                                  |
       | V1-07  | MẪU A                                          |
-      | V3-01  | Chỉ phát khi nhóm đọc xong 3B và đòi khám lại xác. |
+      | V3-01  | Chỉ phát khi nhóm đọc xong 3B và đòi khám lại xác. Quá 3 phút chưa ai đòi: dùng dự phòng trong bản GM. |
       | V1-01  | Vòng 1 · Tro còn ấm                            |
 
   @FR-CARD-21

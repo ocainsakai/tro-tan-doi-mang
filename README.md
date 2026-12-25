@@ -4,7 +4,7 @@ Mở `index.html` bằng Chrome, Edge hoặc Firefox.
 
 ## Có sẵn
 
-- 35 thẻ/tờ theo tài liệu kịch bản: Vòng 1–5, Hòm phụ 3B, thẻ kín, thẻ GM giữ và 4 mẫu tro.
+- 38 thẻ/tờ theo tài liệu kịch bản: Vòng 1–5, Hòm phụ 3B, thẻ kín, thẻ GM giữ và 4 mẫu tro.
 - Chế độ GM để mở thẻ, trao thẻ kín, chuyển vòng và xuất trạng thái JSON.
 - Chế độ người chơi để chọn nhân vật và chỉ xem thẻ kín được trao cho mình.
 - Phiếu A, Phiếu B, Phiếu năng lực cho 6 người và ghi chú bàn chơi.
